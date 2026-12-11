@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pyoxigraph as ox
+import pytest
 
 from kg.index.build import build_index
 from kg.index.documents import SearchDoc, build_documents
@@ -112,3 +113,10 @@ def test_search_evaluation_metrics(tmp_path: Path) -> None:
     report = evaluate(index, queries)
     assert set(report["modes"]) == {"bm25", "dense", "hybrid"}
     assert 0 <= report["modes"]["hybrid"]["all"]["ndcg@10"] <= 1
+
+
+def test_mock_embedder_selected_by_environment(monkeypatch: pytest.MonkeyPatch) -> None:
+    from kg.index.search import get_embedder
+
+    monkeypatch.setenv("KG_EMBEDDINGS_MOCK", "1")
+    assert isinstance(get_embedder(), HashEmbedder)

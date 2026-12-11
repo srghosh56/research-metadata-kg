@@ -151,7 +151,7 @@ class GraphAgent:
 
     def _build(self) -> Any:
         # Node ids must differ from state keys, hence *_tool / respond.
-        g: StateGraph = StateGraph(AgentState)
+        g: StateGraph[AgentState] = StateGraph(AgentState)
         for name, fn in (
             ("scope", self._scope),
             ("refuse", self._refuse),

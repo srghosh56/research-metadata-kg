@@ -116,8 +116,12 @@ class HashEmbedder:
 
 
 def get_embedder(mock: bool | None = None) -> Embedder:
-    cfg = load_config().section("embeddings")
-    if bool(cfg.get("mock", False)) if mock is None else mock:
+    """The configured embedder. KG_EMBEDDINGS_MOCK=1 selects the hash embedder, so CI and
+    the end-to-end test need neither sentence-transformers nor a model download."""
+    if mock is None:
+        mock = os.environ.get("KG_EMBEDDINGS_MOCK") == "1"
+        mock = mock or bool(load_config().section("embeddings").get("mock", False))
+    if mock:
         return HashEmbedder()
     return SentenceTransformerEmbedder()
 

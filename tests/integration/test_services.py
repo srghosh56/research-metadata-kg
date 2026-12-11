@@ -99,4 +99,5 @@ def test_api_against_oxigraph_server(oxigraph_url: str, monkeypatch: pytest.Monk
     assert client.get("/ready").status_code == 200
     rows = client.post("/sparql", json={"query": "SELECT ?d WHERE { ?d a rmkg:Dataset }"}).json()["rows"]
     assert len(rows) == 3
-    assert client.get("/impact/output/local/cblas", params={"second_ring": False}).json()["count"] == 2
+    params: dict[str, str | int] = {"depth": 2, "second_ring": "false"}
+    assert client.get("/impact/output/local/cblas", params=params).json()["count"] == 2
