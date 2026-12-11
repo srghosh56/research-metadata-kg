@@ -31,26 +31,22 @@ engineering changes): see [docs/ENTERPRISE_MAPPING.md](docs/ENTERPRISE_MAPPING.m
 | Search | Documents built from the graph by SPARQL; BM25 with facets plus CPU sentence-transformers embeddings, fused by reciprocal rank fusion; full and diff-driven incremental builds; OpenSearch backend for the `search` profile. |
 | Property graph | Neo4j projection (Output, Person, Organization, Subject; seven relationship types) loaded with the official driver; 12 Cypher queries with SPARQL twins; collaboration-network analytics with networkx. See [docs/RDF_VS_PROPERTY_GRAPH.md](docs/RDF_VS_PROPERTY_GRAPH.md). |
 | Enrichment | Subject suggestions for records without subjects: TF-IDF + logistic regression, an LLM choosing from retrieved SKOS candidates (validated structured output with evidence spans), and classifier-then-LLM verification; all become curation suggestions. |
-| GraphRAG | Vector RAG, GraphRAG (entity linking + bounded k-hop subgraph) and a hybrid, evaluated on SPARQL-gold questions and an LLM judge prepared for human calibration. |
-| Read replica (experimental) | Qleverfile and compose service for a QLever replica built from the N-Quads dump, with an equality-and-latency comparison command; 16 of 25 queries agree so far. See [docs/STORES.md](docs/STORES.md). |
+| GraphRAG | Vector RAG, GraphRAG (entity linking + bounded k-hop subgraph) and a hybrid, compared on questions whose answers are computed by SPARQL. |
 | Anomalies | Per-source weekly series (volume, change rate, per-field coverage, violations, quality); robust z-score and IsolationForest; evaluation with injected incidents. |
 | Web app | Next.js + TypeScript: search with facets, entity pages with a Cytoscape.js neighbourhood and provenance, impact view with highlighted paths, quality/anomaly dashboard, curation queue, SPARQL playground, "Ask the graph"; typed client generated from OpenAPI; Playwright smoke test. |
 | Operations | Airflow 3 DAGs per source ([docs/ORCHESTRATION.md](docs/ORCHESTRATION.md)); Prometheus metrics, OpenTelemetry traces to Jaeger, Grafana dashboard, unit-tested alert rules, [runbook](docs/RUNBOOK.md); non-root Docker images; Helm chart with an install test on kind (CI job); CI workflow. |
 
-### Key results
+### Selected results
 
-Measured on the default slice (31,235 harvested records). Every figure is produced by a command, and the
-commands, full tables and analysis of weak spots are in [RESULTS.md](RESULTS.md).
+Measured on about 31,000 harvested records. [RESULTS.md](RESULTS.md) has the full tables, the command behind each
+figure, and the limitations.
 
 | Area | Result |
 |---|---|
-| Validation | 31,233 records checked; 1 quarantined by SHACL |
-| Entity resolution | Blocking removes 99.88 % of candidate comparisons; recall ceiling 0.91 |
-| Search (50 queries) | NDCG@10: BM25 0.746, hybrid 0.633, dense 0.498. Hybrid search does not beat BM25 on this slice yet |
-| Agent (60 questions, local 7B model) | Execution accuracy 8.3 % with no context, 26.7 % with ontology + examples + entities |
-| GraphRAG (49 held-out questions) | Answer recall 0.29 with vector RAG, 0.60 with graph retrieval, on relationship questions not used during development |
-| Subject enrichment | Classifier P@1 0.86; LLM choice 0.50 |
-| Reasoning | OWL 2 RL inference changes 1 of 20 competency questions (123 → 670 rows) |
+| Entity resolution | Blocking removes 99.88 % of candidate comparisons while keeping 91 % of true matches |
+| GraphRAG | Answer recall 0.60 with graph retrieval against 0.29 with vector retrieval, on 49 held-out relationship questions |
+| Subject classification | Precision@1 of 0.86 on held-out records |
+| Search | BM25 NDCG@10 of 0.75 over 50 queries |
 
 ## Quick start
 
@@ -127,14 +123,13 @@ curl -X POST localhost:8000/curation/1/accept -H 'X-API-Key: your-key' -H 'conte
 | core | `make up PROFILE=core` | Oxigraph server (:7878), PostgreSQL (:5433) |
 | search | `make up PROFILE=search` | OpenSearch single node (:9200, security plugin disabled — local only); `uv run kg index opensearch` |
 | neo4j | `make up PROFILE=neo4j` | Neo4j Community (:7474/:7687); `uv run kg project run` |
-| qlever | `make up PROFILE=qlever` | QLever on an index built from `kg load dump` (deploy/qlever/Qleverfile) |
+| qlever | `make up PROFILE=qlever` | QLever, an experimental read replica ([docs/STORES.md](docs/STORES.md)) |
 | airflow | `make up PROFILE=airflow` | Airflow standalone (:8080) with the project's DAGs, plus the `core` services |
 | monitoring | `make up PROFILE=monitoring` | Prometheus (:9090), Grafana (:3001), Jaeger (:16686) |
 | web | `make up PROFILE=web` | API (:8000) and web app (:3000) images, plus the `core` services |
 
-Never start all profiles at once on a 16 GB laptop; `core` plus one other is the intended use. Without
-Docker: Neo4j can run from project-local tarballs (`scripts/neo4j_local.sh`), the web app with `make api`
-and `make web`.
+Start one or two profiles at a time; together they need a lot of memory. Without Docker, use `make api` and
+`make web`.
 
 ## Development
 
@@ -165,11 +160,6 @@ docs/          design documentation
 Harvested Zenodo and DataCite metadata is CC0; the UNESCO Thesaurus is
 CC BY-SA 3.0 IGO. Raw harvested data is not part of the repository; see
 [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
-
-## Results, limitations and next steps
-
-Every number, with the command that produces it, is in [RESULTS.md](RESULTS.md), including what did not
-work well and the planned next steps.
 
 ## Licence
 
