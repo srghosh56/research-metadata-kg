@@ -144,16 +144,6 @@ make docs        # documentation site (mkdocs)
 uv run pytest -m docker tests/integration   # testcontainers: Oxigraph server, PostgreSQL
 ```
 
-## Screenshots to take
-
-1. Search page with facets for "covid" (hybrid mode).
-2. An entity page for a dataset showing the neighbourhood graph and provenance table.
-3. The impact view for `10.5281/zenodo.7473756` with one path highlighted.
-4. The quality and anomaly dashboard.
-5. The curation queue with an accepted suggestion.
-6. "Ask the graph" answering a question, with the generated SPARQL expanded.
-7. The Grafana dashboard and a Jaeger trace of `POST /ask` (agent nodes and SPARQL spans).
-
 ## Layout
 
 ```

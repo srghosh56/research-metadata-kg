@@ -17,7 +17,7 @@ embedded Oxigraph and SQLite (no Docker).
   pages and 30 CodeMeta/CFF files; **no harvest failures**.
 - DataCite returned 9,073 of the 10,876 DOIs seen via OAI-PMH. Of the 1,803 it did not return, 1,802 are
   publisher (Crossref) DOIs that DataCite does not hold; one Zenodo DOI (`10.5281/zenodo.5831924`) was not
-  returned. (Computed by comparing the record-state tables; see PROGRESS notes and docs/DECISIONS.md D-005.)
+  returned. (Computed by comparing the record-state tables; see docs/DECISIONS.md D-005.)
 - After the second, incremental pipeline run, **1 record** is quarantined (no creator) and **31,233**
   validate.
 
