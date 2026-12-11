@@ -56,12 +56,30 @@ print(n, 'triples on the server')"
     uv run kg load compare-replica --repeats 1
     ;;
   airflow)
+    # run one whole DAG, with the recorded fixtures in place of the live harvest
+    export RMKG_HARVEST_COMMAND="kg pipeline fixtures"
+    docker compose --profile neo4j up -d
     up
+    wait_for "http://localhost:7474" 120
     wait_for "http://localhost:8080/api/v2/monitor/health" 240
-    docker compose exec -T airflow airflow dags reserialize
-    docker compose exec -T airflow airflow dags list | tee /tmp/dags.txt
+    af() { docker compose exec -T airflow airflow "$@"; }
+    af dags reserialize
+    af dags list | tee /tmp/dags.txt
     for dag in rmkg_zenodo rmkg_datacite rmkg_web; do grep -q "$dag" /tmp/dags.txt; done
-    docker compose exec -T -w /opt/rmkg airflow kg pipeline fixtures > /dev/null
+    af pools set rmkg_store_writer 1 "single writer for the SPARQL store"
+    af dags unpause rmkg_zenodo
+    af dags trigger rmkg_zenodo --run-id smoke
+    state=""
+    for _ in $(seq 1 60); do
+      state="$(docker compose exec -T postgres psql -U kg -d airflow -tAc "select state from dag_run where run_id='smoke'")"
+      case "$state" in success|failed) break ;; esac
+      sleep 10
+    done
+    docker compose exec -T postgres psql -U kg -d airflow -c "select task_id, state, try_number from task_instance where run_id='smoke' order by start_date"
+    if [ "$state" != success ]; then
+      docker compose exec -T airflow bash -c 'find /opt/airflow/logs -path "*smoke*" -name "*.log" | sort | tail -3 | xargs -I{} sh -c "echo == {}; tail -c 3000 {}"' >&2
+      exit 1
+    fi
     ;;
   monitoring)
     up

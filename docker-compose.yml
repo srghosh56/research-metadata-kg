@@ -83,6 +83,8 @@ services:
       DATABASE_URL: postgresql+psycopg2://kg:kg@postgres:5432/kg
       # the `project` task needs the `neo4j` profile running too
       NEO4J_URL: bolt://neo4j:7687
+      RMKG_HARVEST_COMMAND: ${RMKG_HARVEST_COMMAND:-}
+      KG_EMBEDDINGS_MOCK: ${KG_EMBEDDINGS_MOCK:-}
     command: standalone
     ports:
       - "8080:8080"
