@@ -29,7 +29,7 @@ engineering changes): see [docs/ENTERPRISE_MAPPING.md](docs/ENTERPRISE_MAPPING.m
 | Agent | LangGraph agent: scope check, entity lookup, ontology context, few-shot examples, SPARQL generation, guard (read-only, known terms, LIMIT), timeout, repair loop, answers citing IRIs; impact tool; `propose_curation` creates pending suggestions only. LLM responses cached on disk; deterministic mock for tests. |
 | API & MCP | FastAPI: entities, search, guarded SPARQL, impact, ask, quality, runs, curation (hashed API keys), DCAT catalogue (JSON-LD/Turtle), examples, anomalies, health/ready/metrics. MCP server with six tools, none of which can change the graph. |
 | Search | Documents built from the graph by SPARQL; BM25 with facets plus CPU sentence-transformers embeddings, fused by reciprocal rank fusion; full and diff-driven incremental builds; OpenSearch backend for the `search` profile. |
-| Property graph | Neo4j projection (Output, Person, Organization, Subject; seven relationship types) loaded with the official driver; 12 Cypher queries with SPARQL twins; collaboration-network analytics with networkx. See [docs/RDF_VS_PROPERTY_GRAPH.md](docs/RDF_VS_PROPERTY_GRAPH.md). |
+| Property graph | Neo4j projection (Output, Person, Organization, Subject; seven relationship types) loaded with the official driver; 12 Cypher queries, 11 with SPARQL twins; collaboration-network analytics with networkx. See [docs/RDF_VS_PROPERTY_GRAPH.md](docs/RDF_VS_PROPERTY_GRAPH.md). |
 | Enrichment | Subject suggestions for records without subjects: TF-IDF + logistic regression, an LLM choosing from retrieved SKOS candidates (validated structured output with evidence spans), and classifier-then-LLM verification; all become curation suggestions. |
 | GraphRAG | Vector RAG, GraphRAG (entity linking + bounded k-hop subgraph) and a hybrid, compared on questions whose answers are computed by SPARQL. |
 | Anomalies | Per-source weekly series (volume, change rate, per-field coverage, violations, quality); robust z-score and IsolationForest; evaluation with injected incidents. |
@@ -54,7 +54,7 @@ Requirements: [uv](https://docs.astral.sh/uv/) (Python 3.12 is provisioned by uv
 
 ```bash
 make setup                 # uv sync --all-extras into ./.venv
-cp .env.example .env       # contact email, LLM endpoint, optional tokens
+cp .env.example .env       # contact email, LLM endpoint
 
 # Offline tiny slice from the recorded fixtures (no network, ~15 s)
 uv run kg pipeline fixtures
