@@ -74,8 +74,8 @@ robust z-score detector flags it in the first affected week (RESULTS.md, anomaly
    - **LLM endpoint failures** (`/ask` slow or erroring): the agent absorbs endpoint errors and counts them
      (`llm_errors` in the response); check the model server and `LLM_BASE_URL`.
    - **Store unavailable** (`/ready` returns 503): the embedded store is opened read-only by the API —
-     if the pipeline is writing at the same time, restart the API after the load finishes or use the
-     Oxigraph server profile (D-012).
+     if the pipeline is writing at the same time, restart the API after the load finishes, or serve a
+     dump from the Oxigraph server profile (D-012).
 4. Verify: 5xx rate back to zero; p95 latency back to baseline.
 
 **Drill exercise:** send `POST /sparql` with a deliberately heavy query

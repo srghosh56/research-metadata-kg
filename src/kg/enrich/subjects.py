@@ -92,6 +92,11 @@ class SubjectClassifier:
         from sklearn.multiclass import OneVsRestClassifier
         from sklearn.preprocessing import MultiLabelBinarizer
 
+        if len(labels) < 2:
+            raise ValueError(
+                "not enough subject data: at least two subjects must each be used by 20 or more records "
+                "(the fixture slice is too small; harvest a larger one)"
+            )
         self.labels = labels
         self.vectorizer = TfidfVectorizer(
             sublinear_tf=True, min_df=2, max_features=50_000, ngram_range=(1, 2)

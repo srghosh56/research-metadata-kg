@@ -7,7 +7,7 @@ flowchart LR
     D[DataCite REST]
     L[Landing pages<br/>schema.org JSON-LD]
     G[GitHub<br/>CodeMeta · CFF]
-    A[Authorities<br/>ORCID · ROR · Wikidata · UNESCO]
+    A[Identifiers and vocabulary<br/>ORCID · ROR · UNESCO]
   end
   subgraph Pipeline["Pipeline (kg CLI, idempotent; Airflow DAGs)"]
     H[harvest<br/>marks · hashes · rate limits] --> M[map<br/>YAML crosswalks]

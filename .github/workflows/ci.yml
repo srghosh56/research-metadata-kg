@@ -50,9 +50,9 @@ jobs:
         with:
           version: ${{ env.UV_VERSION }}
           python-version: ${{ env.PYTHON_VERSION }}
-      - run: uv sync --extra dev --extra ml --extra agent --extra api
-      # testcontainers: Oxigraph server + PostgreSQL (Alembic migrations)
-      - run: uv run pytest -q -m docker tests/integration
+      - run: uv sync --extra dev --extra ml --extra agent --extra api --extra graph
+      # testcontainers: Oxigraph server, PostgreSQL (Alembic migrations), Neo4j (Cypher = SPARQL)
+      - run: uv run pytest -q -m docker
 
   tiny-slice:
     runs-on: ubuntu-24.04
@@ -146,6 +146,22 @@ jobs:
         run: |
           test "$(docker inspect -f '{{.Config.User}}' rmkg-api:ci)" = "10001"
           test "$(docker inspect -f '{{.Config.User}}' rmkg-web:ci)" = "node"
+
+  profiles:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [core, search, neo4j, qlever, airflow, monitoring, web]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: astral-sh/setup-uv@0c5e2b8115b80b4c7c5ddf6ffdd634974642d182 # v5.4.1
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: uv sync --extra dev --extra ml --extra agent --extra api --extra search --extra graph
+      # start the compose profile and use it with the fixture slice
+      - run: ./scripts/profile_test.sh ${{ matrix.profile }}
 
   helm:
     runs-on: ubuntu-24.04

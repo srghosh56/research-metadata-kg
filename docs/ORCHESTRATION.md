@@ -18,7 +18,7 @@ harvest → map → link → validate → load → reason ─┬─ index ──
   `airflow pools set rmkg_store_writer 1 "single writer for the SPARQL store"`.
 - Task-level logs are Airflow's; the pipeline's own JSON logs carry the run id of each CLI invocation.
 - Integrity: `tests/unit/test_dags.py` checks the specification everywhere, and loads the DAG files in a
-  real Airflow `DagBag` where Airflow is installed (CI job `airflow`), verified with Airflow 3.3.2.
+  real Airflow `DagBag` where Airflow is installed (CI job `dags`), verified with Airflow 3.3.2.
 
 Versions: Airflow 3.3.2 (`apache/airflow:3.3.2-python3.12`), imports from `airflow.sdk` and
 `airflow.providers.standard.operators.bash` as in the Airflow 3 documentation.

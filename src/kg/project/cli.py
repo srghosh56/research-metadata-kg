@@ -18,10 +18,11 @@ PAIRS = PROJECT_ROOT / "queries" / "cypher" / "pairs.yaml"
 
 def _neo4j() -> tuple[str, str, str]:
     cfg = load_config().section("neo4j")
+    env = load_env()
     return (
-        str(cfg.get("url", "bolt://localhost:7687")),
+        env.neo4j_url or str(cfg.get("url", "bolt://localhost:7687")),
         str(cfg.get("user", "neo4j")),
-        load_env().neo4j_password,
+        env.neo4j_password,
     )
 
 
