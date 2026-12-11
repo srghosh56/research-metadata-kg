@@ -48,7 +48,7 @@ commands, full tables and analysis of weak spots are in [RESULTS.md](RESULTS.md)
 | Entity resolution | Blocking removes 99.88 % of candidate comparisons; recall ceiling 0.91 |
 | Search (50 queries) | NDCG@10: BM25 0.746, hybrid 0.633, dense 0.498. Hybrid search does not beat BM25 on this slice yet |
 | Agent (60 questions, local 7B model) | Execution accuracy 8.3 % with no context, 26.7 % with ontology + examples + entities |
-| GraphRAG (50 questions) | Answer recall 0.28 with vector RAG, 0.66 with graph retrieval; judged faithful 0.64 vs 0.86. Retrieval was tuned on these questions, so expect less on new ones |
+| GraphRAG (49 held-out questions) | Answer recall 0.29 with vector RAG, 0.60 with graph retrieval, on relationship questions not used during development |
 | Subject enrichment | Classifier P@1 0.86; LLM choice 0.50 |
 | Reasoning | OWL 2 RL inference changes 1 of 20 competency questions (123 → 670 rows) |
 

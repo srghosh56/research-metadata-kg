@@ -270,6 +270,10 @@ Each entry: context, options, choice, consequences.
   - Answer latency was measured as wall time, so answers replayed from the LLM cache reported about 0 s.
     It is now retrieval time plus the original model latency stored in the cache.
 
+- **Held-out check.** The fixes were found on the 50 questions above, so they were re-tested on 49 new ones with the
+  code unchanged. Gold-in-context rose from 0.21 to 0.52 there, so the gain is not specific to the questions it was
+  developed on. RESULTS.md reports the held-out answer scores.
+
 ## D-023 — Keeping the image scan green
 
 - **Context.** The first CI run failed the HIGH/CRITICAL image scan: the pinned base images and several

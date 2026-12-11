@@ -376,15 +376,33 @@ Command: `uv run kg enrich eval` — 60 subject labels, 3235 training / 683 held
 
 ### GraphRAG vs vector RAG
 
-Command: `uv run kg graphrag eval` — 50 templated questions (gold by SPARQL), model `mistral:latest`.
+**Held-out questions (the result to quote).** Command: `uv run kg graphrag eval --held-out` — 49 questions that were not used while retrieval was developed, gold answers by SPARQL, model `mistral:latest`.
 
-| system | correctness (gold-name recall) | gold in context | citation precision (context) | citation precision (gold) | faithful (LLM judge) | median s | tokens |
-|---|---|---|---|---|---|---|---|
-| vector | 0.28 | 0.0 | 0.993 | 0.0 | 0.64 | 7.54 | 1581.74 |
-| graph | 0.66 | 0.536 | 1.0 | 0.0 | 0.86 | 13.47 | 2228.02 |
-| hybrid | 0.619 | 0.536 | 1.0 | 0.0 | 0.82 | 12.84 | 2224.4 |
+| system | gold-name recall | gold in context | citation precision (context) | faithful (LLM judge) | median s | tokens |
+|---|---|---|---|---|---|---|
+| vector | 0.293 | 0.0 | 0.727 | 0.49 | 7.19 | 1511.735 |
+| graph | 0.598 | 0.52 | 0.75 | 0.816 | 12.55 | 2236.816 |
+| hybrid | 0.583 | 0.52 | 1.0 | 0.796 | 13.22 | 2255.367 |
 
-Correctness (gold-name recall) by question template:
+Gold-name recall by question template:
+
+| template | vector | graph | hybrid |
+|---|---|---|---|
+| affiliations | 0.056 | 0.755 | 0.616 |
+| coauthors | 0.2 | 0.733 | 0.733 |
+| orgs_by_subject | 0.067 | 0.333 | 0.333 |
+| orgs_of_output | 0.95 | 0.75 | 0.867 |
+| subjects_by_org | 0.167 | 0.433 | 0.367 |
+
+**Development questions.** Command: `uv run kg graphrag eval` — 50 questions on which the retrieval problems were found and fixed, so these scores are not a fair test.
+
+| system | gold-name recall | gold in context | citation precision (context) | faithful (LLM judge) | median s | tokens |
+|---|---|---|---|---|---|---|
+| vector | 0.28 | 0.0 | 0.993 | 0.64 | 7.54 | 1581.74 |
+| graph | 0.66 | 0.536 | 1.0 | 0.86 | 13.47 | 2228.02 |
+| hybrid | 0.619 | 0.536 | 1.0 | 0.82 | 12.84 | 2224.4 |
+
+Gold-name recall by question template:
 
 | template | vector | graph | hybrid |
 |---|---|---|---|
@@ -393,8 +411,6 @@ Correctness (gold-name recall) by question template:
 | orgs_by_subject | 0.1 | 0.267 | 0.367 |
 | orgs_of_output | 0.563 | 0.7 | 0.53 |
 | subjects_by_org | 0.1 | 0.533 | 0.533 |
-
-Free-form questions judged correct by the LLM judge (uncalibrated until docs/labels/graphrag_judge.csv is labelled): vector 0.667, graph 0.6, hybrid 0.8
 
 ### QLever read replica
 
@@ -489,53 +505,36 @@ Volume enters both detectors as log(1 + volume). **Next steps:** per-feature thr
 are stable, volume is not), requiring agreement between detectors, and seasonal baselines.
 
 ### GraphRAG vs vector RAG
-**Graph retrieval more than doubles answer quality.** Name recall rises from 0.28 (vector) to 0.66
-(graph), and the judged-faithful rate from 0.64 to 0.86, with the same model and prompt. The gain is
-largest where the answer is a relationship rather than text:
+**Graph retrieval roughly doubles answer quality on held-out questions.** Retrieval was first improved on 50
+development questions, so those scores are not a fair test. The comparison was then run once, with the retrieval
+code unchanged, on 49 questions that had not been used before. Recall of the gold names was 0.60 with graph
+retrieval and 0.29 with vector retrieval: a difference of 0.31 (95 % bootstrap interval 0.16 to 0.44). On the
+development questions graph retrieval scored 0.66, so the drop on unseen questions is small.
 
-| Question type | Vector | Graph |
-|---|---|---|
-| Affiliations | 0.14 | 0.87 |
-| Co-authors | 0.50 | 0.93 |
-| Subjects of an organisation | 0.10 | 0.53 |
+The retrieval fixes (docs/DECISIONS.md D-022) carry over as well: on the held-out questions they raise the share
+of gold entities that reach the model's context from 0.21 to 0.52, against 0.21 to 0.54 in development.
 
-Vector retrieval never puts the gold entities into the context (gold in context 0.0). Record passages
-mention organisations only as text, so a vector-RAG answer is right only when a retrieved passage happens
-to name them. Graph context costs about 40 % more tokens and roughly doubles the median latency (13.5 s
-against 7.5 s). The extra time is the model reading the longer context; retrieval itself takes about
-0.5 s.
+**Where vector retrieval wins.** On "which organisations do the creators of <title> belong to?", vector retrieval
+scores 0.95 and graph 0.75: the title finds the right record directly, and the record text names the
+organisations.
 
-**Where GraphRAG does not help yet.**
-- *Three-hop questions.* Organisations of the creators of outputs about a subject, and the reverse,
-  need three hops. Retrieval stops at two, so the gold is almost never in context (0.03 and 0.0). The
-  0.27–0.53 recall there comes from organisation and subject names that appear in record passages.
-- *Hybrid.* Adding the top vector passages to the graph context helped on organisations-by-subject
-  (0.37 against 0.27) and on the small free-form set. It hurt on title questions (0.53 against 0.70),
-  probably because the extra passages are similar-titled records that compete with the right one (an
-  untested explanation). Overall it is slightly below graph (0.62 against 0.66).
-- *Citations.* The model cites the supporting record IRIs (outputs) rather than the organisation or
-  person IRIs that the gold set uses, and often cites nothing. Nearly every citation points into the
-  context (precision 0.99–1.0), but "citation precision (gold)" is 0 for all systems. The metric as defined
-  does not credit citing the record that carries the fact.
+**How to read these numbers.**
+- The questions ask about relationships and their answers come from the same graph that graph retrieval searches.
+  That favours graph retrieval; the result says nothing about questions over free text.
+- The held-out questions use the same five templates and come from the same slice. They test new entities, not new
+  kinds of question, and several share a topic.
+- Recall does not penalise extra wrong names in an answer.
+- "Gold in context" is 0 for vector retrieval by construction, because it retrieves records and the gold entities
+  are people, organisations and subjects.
+- The "faithful" judge is the same 7B model that writes the answers, and has not been checked against human labels.
+- Few answers cite anything, so citation precision rests on a handful of citations.
 
-These numbers come after three retrieval fixes found by measuring gold-in-context per question type
-(docs/DECISIONS.md D-022):
-1. Quoted titles now outrank generic labels when picking seeds.
-2. ORCID/ROR-identified entities now outrank the unresolved duplicates that share their name.
-3. The fan-out budget is now shared across edge types.
+**Limits.** Questions between subjects and organisations need three hops, and retrieval stops at two, so their gold
+is almost never in context (0.0–0.03). Graph retrieval takes about 12.6 s per answer against 7.2 s, mostly
+the model reading about 50 % more context.
 
-Before them, graph retrieval had the gold in context for 21 % of questions, and its name recall was
-0.48. The fixes were developed on the same 50 questions they are scored on, so the 0.66 is optimistic; a fresh
-question set would be the fair test. The "faithful" judge is the same 7B model that writes the answers. The free-form figures (15 questions) are uncalibrated LLM-judge verdicts until
-docs/labels/graphrag_judge.csv is labelled.
-
-**Next steps:**
-- A fresh, held-out question set.
-- Question-type-aware expansion (or `hops=3` with a tighter fan-out) for subject–organisation
-  questions.
-- Seeding through the entity-resolution clusters instead of labels.
-- Scoring citations against the records that carry the gold facts.
-- Calibrating the judge with the labelled file.
+**Next steps:** expansion that depends on the question type; seeding from entity-resolution clusters; questions
+written by people; and a judge checked against `docs/labels/graphrag_judge.csv`.
 
 ### QLever read replica
 Latency has not been measured on the full slice. On the fixture graph, run in CI, 16 of the 25 example queries
@@ -564,4 +563,4 @@ context; few-shot examples that cover aggregates and property paths; a "count" v
 - Competency questions should get slice-anchored twins so inference effects are visible on real data.
 - The QLever replica agrees with Oxigraph on only 16 of 25 queries on the fixture graph.
 - CI starts every Docker profile on the small fixture slice. The full slice has only been run without Docker,
-  and the Airflow DAGs have not been run end to end on a schedule.
+  and the Airflow DAG is run end to end on recorded data, not on a live harvest.

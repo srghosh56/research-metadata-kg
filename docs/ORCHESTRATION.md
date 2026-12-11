@@ -23,6 +23,12 @@ harvest → map → link → validate → load → reason ─┬─ index ──
 Versions: Airflow 3.3.2 (`apache/airflow:3.3.2-python3.12`), imports from `airflow.sdk` and
 `airflow.providers.standard.operators.bash` as in the Airflow 3 documentation.
 
+## Tested end to end
+
+CI runs the whole `rmkg_zenodo` DAG in Airflow on every change (`scripts/profile_test.sh airflow`): all ten tasks,
+started by the scheduler. `RMKG_HARVEST_COMMAND` replaces the live harvest with recorded data, so that CI does not
+query Zenodo. The `project` task needs the `neo4j` profile running.
+
 ## Backfill
 
 The harvest is driven by high-water marks, not by Airflow's data intervals, so re-running a past interval
