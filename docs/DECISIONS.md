@@ -4,17 +4,17 @@ Each entry: context, options, choice, consequences.
 
 ## D-001 — Run without Docker on the development laptop
 
-- **Context.** The plan assumes Docker Compose profiles for Oxigraph, PostgreSQL, OpenSearch, Neo4j,
-  QLever, Airflow and monitoring. The development machine has no Docker installed, and installing it is a
-  system-wide change outside this project's scope.
+- **Context.** The services (Oxigraph, PostgreSQL, OpenSearch, Neo4j, QLever, Airflow, monitoring) are
+  defined as Docker Compose profiles, but requiring Docker to try the project is a high bar, and the
+  development machine had none when this was decided.
 - **Options.** (a) Stop and require Docker; (b) make every service optional with an embedded/local
   fallback and keep the compose files as the documented deployment path; (c) drop the services entirely.
 - **Choice.** (b). The SPARQL store defaults to embedded pyoxigraph (same engine as the Oxigraph server
   image) under `data/oxigraph/`; the operational store defaults to SQLite via SQLAlchemy, with the same
   models and Alembic migrations targeting PostgreSQL. Tests needing real services are marked `docker` and
-  run only where Docker exists (CI). Compose files are structurally validated here, not executed.
-- **Consequences.** Everything in the pipeline runs on a bare laptop; the Docker path is exercised by CI
-  and documented in the README. Behaviour differences between SQLite and PostgreSQL are limited by using
+  run only where Docker exists (CI).
+- **Consequences.** Everything in the pipeline runs on a bare laptop; CI exercises Oxigraph,
+  PostgreSQL, the images and the Helm chart in containers. Behaviour differences between SQLite and PostgreSQL are limited by using
   only portable SQLAlchemy constructs.
 
 ## D-002 — uv-managed Python 3.12 interpreter
@@ -26,7 +26,7 @@ Each entry: context, options, choice, consequences.
 
 ## D-003 — Zenodo rate limit: 0.4 requests/second
 
-- **Context.** The plan's draft config used 1 req/s for Zenodo. Verified response headers show
+- **Context.** The first configuration used 1 req/s for Zenodo. Verified response headers show
   `x-ratelimit-limit: 30` per minute with `retry-after` on every response.
 - **Options.** (a) Keep 1 req/s and rely on 429 retries; (b) stay under the published limit.
 - **Choice.** (b): 0.4 req/s for OAI-PMH *and* landing pages (same host), plus Retry-After honouring.
@@ -44,8 +44,8 @@ Each entry: context, options, choice, consequences.
 
 ## D-005 — DataCite harvested for the OAI DOIs, in batched queries, with `affiliation=true`
 
-- **Context.** Scoping DataCite to `client-id=cern.zenodo` would mean millions of records; the plan
-  wants DataCite "for the same DOIs". Default DataCite JSON returns affiliations as bare strings.
+- **Context.** Scoping DataCite to `client-id=cern.zenodo` would mean millions of records; only
+  the DOIs already found through OAI-PMH are wanted. Default DataCite JSON returns affiliations as bare strings.
 - **Choice.** Batched `doi:("…" OR "…")` queries (50 DOIs) with cursor paging; DOIs new to the
   pipeline are fetched without the `updated` filter, known DOIs with it (otherwise a newly harvested
   DOI last updated before the mark would never be fetched). `affiliation=true` (verified) returns
@@ -55,9 +55,9 @@ Each entry: context, options, choice, consequences.
 ## D-006 — GitHub token not sent to raw.githubusercontent.com
 
 - **Context.** With the configured token, public raw files returned 404; without it, 200 (verified).
-- **Choice.** Fetch public `codemeta.json`/`CITATION.cff` unauthenticated; the token is reserved for
-  `api.github.com` calls.
-- **Consequences.** Works regardless of token scope/expiry. Raw-host limits are generous at 0.5 req/s.
+- **Choice.** Fetch public `codemeta.json`/`CITATION.cff` unauthenticated. No GitHub
+  token is used anywhere.
+- **Consequences.** Nothing to configure. Raw-host limits are generous at 0.5 req/s.
 
 ## D-007 — Real-data mapping fixes
 
@@ -118,9 +118,10 @@ Each entry: context, options, choice, consequences.
   process writes is undefined behaviour (pyoxigraph docs).
 - **Choice.** The pipeline writes the embedded store; the API and MCP server open it read-only, or talk to
   an Oxigraph server through `RemoteStore` (SPARQL Protocol + Graph Store Protocol) when `OXIGRAPH_URL`
-  is set (compose `core` profile).
-- **Consequences.** On a laptop: run the pipeline, then serve. For concurrent writes and reads, use the
-  server profile.
+  is set (compose `core` profile). The pipeline does not write to the server: it is filled from a dump
+  (README, "With Docker").
+- **Consequences.** On a laptop: run the pipeline, then serve. To keep serving while the pipeline
+  writes, serve a dump from the server profile.
 
 ## D-013 — Rate for GitHub raw files: 2 requests/second
 
@@ -132,8 +133,8 @@ Each entry: context, options, choice, consequences.
 
 ## D-014 — Search: OpenSearch backend plus an in-process backend
 
-- **Context.** The plan uses OpenSearch (Docker `search` profile); Docker is unavailable on the development
-  machine (D-001), and the search evaluation must still run.
+- **Context.** OpenSearch needs Docker (`search` profile), but search and its evaluation must also run
+  without it (D-001).
 - **Options.** (a) Skip search until Docker exists; (b) only an in-process engine; (c) one interface, two
   backends sharing the same documents, embedder and fusion code.
 - **Choice.** (c). `OpenSearchIndex` (BM25 multi-match with field boosts, keyword facets, `knn_vector`)
@@ -146,7 +147,7 @@ Each entry: context, options, choice, consequences.
 
 ## D-015 — Neo4j from project-local tarballs
 
-- **Context.** Part 12 needs Neo4j; Docker is unavailable (D-001) and no Java runtime is installed.
+- **Context.** The projection needs Neo4j, which must also run without Docker (D-001) or a system Java.
 - **Options.** (a) Skip the projection's live comparison; (b) install Java and Neo4j system-wide; (c) unpack
   an Eclipse Temurin JDK 21 and the Neo4j Community 5.26.4 tarball under the git-ignored `data/tools/`.
 - **Choice.** (c): `scripts/neo4j_local.sh start|stop|status` sets JAVA_HOME/NEO4J_HOME to those folders.
@@ -192,11 +193,11 @@ Each entry: context, options, choice, consequences.
 
 ## D-019 — Documentation site: MkDocs + Material
 
-- **Context.** The plan asks for an mkdocs-material site. Material 9.8.1 announces end of life on
+- **Context.** The documentation site uses MkDocs with Material. Material 9.8.1 announces end of life on
   2027-05-05 (critical fixes until then) and names Zensical as its successor with mkdocs.yml compatibility.
 - **Choice.** Material 9.8.1 on MkDocs 1.6.1 now (`uv run mkdocs build --strict` passes); migrate before
   the end-of-life date.
-- **Consequences.** Local-only notes are excluded through `exclude_docs`; the cookbook and mapping pages
+- **Consequences.** The cookbook and mapping pages
   are generated from the repository (`scripts/make_cookbook.py`, `kg map docs`).
 
 ## D-020 — Multi-hop aggregations as anchored VALUES lookups

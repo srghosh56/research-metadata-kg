@@ -3,7 +3,7 @@ name: rmkg
 services:
   oxigraph:
     image: ghcr.io/oxigraph/oxigraph:0.4.9
-    profiles: [core]
+    profiles: [core, airflow, web]
     command: serve --location /data --bind 0.0.0.0:7878
     ports:
       - "7878:7878"
@@ -12,7 +12,7 @@ services:
 
   postgres:
     image: postgres:16.8-alpine
-    profiles: [core]
+    profiles: [core, airflow, web]
     environment:
       POSTGRES_USER: kg
       POSTGRES_PASSWORD: kg
@@ -56,15 +56,19 @@ services:
       - neo4j-data:/data
 
   qlever:
-    # Index first (see deploy/qlever/Qleverfile): qlever-index -i rmkg -F nq -f rmkg_*.nq
+    # Index a dump before the first start:
+    #   mkdir -p data/qlever && cp data/dumps/rmkg_*.nq data/qlever/rmkg.nq
+    #   docker compose --profile qlever run --rm qlever -c "qlever-index -i rmkg -F nq -f rmkg.nq"
+    # The image's entrypoint only runs commands from /data.
     image: adfreiburg/qlever@sha256:22bada6032ee54e80aabd94b745143f9e753ecc5921b2e2f3bd0796e75eb8c94
     profiles: [qlever]
-    working_dir: /index
-    command: ["qlever-server", "-i", "rmkg", "-j", "4", "-p", "7001", "-m", "2G", "-c", "1G", "-a", "rmkg_local_only"]
+    user: "${UID:-1000}:${GID:-1000}"
+    working_dir: /data
+    command: ["-c", "qlever-server -i rmkg -j 4 -p 7001 -m 2G -c 1G -a rmkg_local_only"]
     ports:
       - "7001:7001"
     volumes:
-      - ./data/qlever:/index
+      - ./data/qlever:/data
 
   airflow:
     build:
@@ -77,6 +81,8 @@ services:
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
       OXIGRAPH_URL: http://oxigraph:7878
       DATABASE_URL: postgresql+psycopg2://kg:kg@postgres:5432/kg
+      # the `project` task needs the `neo4j` profile running too
+      NEO4J_URL: bolt://neo4j:7687
     command: standalone
     ports:
       - "8080:8080"

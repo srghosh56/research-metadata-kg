@@ -31,7 +31,11 @@ def run(
     from kg.agent.llm import get_llm
     from kg.enrich.evaluate import propose
 
-    typer.echo(json.dumps({"suggestions": propose(_docs(), get_llm(mock=mock or None), limit=limit)}))
+    try:
+        n = propose(_docs(), get_llm(mock=mock or None), limit=limit)
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    typer.echo(json.dumps({"suggestions": n}))
 
 
 @cli_app.command("eval")
@@ -45,4 +49,8 @@ def evaluate(
     from kg.enrich.evaluate import evaluate as run_eval
 
     llm = None if no_llm else get_llm(mock=mock or None)
-    typer.echo(json.dumps(run_eval(_docs(), llm, llm_sample=sample), indent=2))
+    try:
+        report = run_eval(_docs(), llm, llm_sample=sample)
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    typer.echo(json.dumps(report, indent=2))

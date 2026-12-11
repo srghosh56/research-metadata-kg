@@ -23,10 +23,10 @@ class EnvSettings(BaseSettings):
     llm_api_key: str = ""
     llm_model: str = ""
     contact_email: str = "nobody@example.org"
-    github_token: str = ""
     database_url: str = ""
     oxigraph_url: str = ""
     api_key_hashes: str = ""
+    neo4j_url: str = ""
     neo4j_password: str = "localdevpassword"
 
     @field_validator(

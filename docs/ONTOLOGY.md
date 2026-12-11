@@ -2,7 +2,8 @@
 
 `ontology/rmkg.ttl` — OWL 2, namespace `https://w3id.org/rmkg/ontology#` (prefix `rmkg:`),
 instances under `https://w3id.org/rmkg/id/`. A JSON-LD context for the model is published at
-`ontology/context.jsonld`.
+`ontology/context.jsonld`. The w3id.org namespace is not registered yet, so these IRIs identify things but do
+not resolve in a browser.
 
 ## Model
 
@@ -62,7 +63,7 @@ classDiagram
 
 - `rmkg:hasPart owl:inverseOf rmkg:isPartOf` — sources state either direction; queries can use one.
 - `rmkg:isPartOf`, `rmkg:dependsOn` are `owl:TransitiveProperty` — part-of rollups and dependency
-  chains are the backbone of impact analysis; materialised by OWL 2 RL reasoning (part 7).
+  chains are the backbone of impact analysis; materialised by OWL 2 RL reasoning.
 - `owl:FunctionalProperty` on `doi`/`orcid`/`ror` — two values on one node signal a merge error.
 - Disjointness (`ResearchOutput` ⊥ `Person` ⊥ `Organization`) — catches mapping bugs where an agent
   IRI lands in a creator position of the wrong kind.
@@ -76,7 +77,7 @@ classDiagram
 OWL assumes an open world: "no licence triple" never *implies* "unlicensed", so the ontology cannot
 enforce "every output must have a licence" — stating it as an axiom would just trigger inference of
 an unknown licence individual, not an error. Completeness rules are closed-world checks and live in
-SHACL (part 6): `sh:minCount 1` on `rmkg:license` *reports* the missing triple. Rule of thumb used
+SHACL: `sh:minCount 1` on `rmkg:license` *reports* the missing triple. Rule of thumb used
 throughout: **OWL to infer what must be true, SHACL to reject what must not be stored.**
 
 ## Versioning and safe change

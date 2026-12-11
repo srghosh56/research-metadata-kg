@@ -20,7 +20,7 @@ sources:
     metadata_prefixes: [oai_dc, oai_datacite]
     # Zenodo community sets (user-<community-id>), verified to exist on
     # 2026-11-22. Themes: research software and open research data.
-    # max_records caps a set inside the slice limit (sizes in DATA_SOURCES.md).
+    # max_records caps a set inside the slice limit (sizes in DECISIONS D-004).
     sets:
       - {spec: user-rse, max_records: 1000}
       - {spec: user-pyopensci, max_records: 1000}
@@ -53,9 +53,6 @@ sources:
     rate_limit_per_second: 2.0
 
 authorities:
-  orcid:
-    base_url: "https://pub.orcid.org/v3.0"
-    rate_limit_per_second: 2.0
   ror:
     base_url: "https://api.ror.org/v2"
     rate_limit_per_second: 2.0

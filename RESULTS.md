@@ -8,8 +8,8 @@ uv run kg eval report --out RESULTS.md
 ```
 
 Each table states the command that produced its underlying data. The analysis text outside the markers
-refers only to numbers shown in those tables. Machine: laptop, 16 GB RAM budget, no GPU for Python;
-embedded Oxigraph and SQLite (no Docker).
+refers only to numbers shown in those tables. Machine: Apple-silicon laptop; embedded
+Oxigraph and SQLite, without Docker. Python runs on the CPU.
 
 ## Summary of the slice
 
@@ -18,8 +18,8 @@ embedded Oxigraph and SQLite (no Docker).
 - DataCite returned 9,073 of the 10,876 DOIs seen via OAI-PMH. Of the 1,803 it did not return, 1,802 are
   publisher (Crossref) DOIs that DataCite does not hold; one Zenodo DOI (`10.5281/zenodo.5831924`) was not
   returned. (Computed by comparing the record-state tables; see docs/DECISIONS.md D-005.)
-- After the second, incremental pipeline run, **1 record** is quarantined (no creator) and **31,233**
-  validate.
+- After the second, incremental pipeline run, 31,233 mapped records were checked: **1 record** is
+  quarantined (no creator) and **31,232** pass.
 
 <!-- generated:start (kg eval report --out RESULTS.md) -->
 
@@ -398,7 +398,7 @@ Free-form questions judged correct by the LLM judge (uncalibrated until docs/lab
 
 ### QLever read replica
 
-Not measured: QLever needs Docker or a native build, neither available on the development machine. Run `uv run kg load dump`, index with deploy/qlever/Qleverfile, then `uv run kg load compare-replica`.
+Not measured on the full slice. Run `uv run kg load dump`, index with deploy/qlever/Qleverfile, then `uv run kg load compare-replica`.
 
 ### Anomaly detection
 
@@ -511,11 +511,11 @@ against 7.5 s). The extra time is the model reading the longer context; retrieva
   0.27–0.53 recall there comes from organisation and subject names that appear in record passages.
 - *Hybrid.* Adding the top vector passages to the graph context helped on organisations-by-subject
   (0.37 against 0.27) and on the small free-form set. It hurt on title questions (0.53 against 0.70),
-  probably because the extra passages are similar-titled records that compete with the right one (not yet verified). Overall it is slightly
-  below graph (0.62 against 0.66).
+  probably because the extra passages are similar-titled records that compete with the right one (an
+  untested explanation). Overall it is slightly below graph (0.62 against 0.66).
 - *Citations.* The model cites the supporting record IRIs (outputs) rather than the organisation or
-  person IRIs that the gold set uses, and often cites nothing. Every citation it makes points into the
-  context (precision 1.0), but "citation precision (gold)" is 0 for all systems. The metric as defined
+  person IRIs that the gold set uses, and often cites nothing. Nearly every citation points into the
+  context (precision 0.99–1.0), but "citation precision (gold)" is 0 for all systems. The metric as defined
   does not credit citing the record that carries the fact.
 
 These numbers come after three retrieval fixes found by measuring gold-in-context per question type
@@ -525,10 +525,12 @@ These numbers come after three retrieval fixes found by measuring gold-in-contex
 3. The fan-out budget is now shared across edge types.
 
 Before them, graph retrieval had the gold in context for 21 % of questions, and its name recall was
-0.48. The free-form figures (15 questions) are uncalibrated LLM-judge verdicts until
+0.48. The fixes were developed on the same 50 questions they are scored on, so the 0.66 is optimistic; a fresh
+question set would be the fair test. The "faithful" judge is the same 7B model that writes the answers. The free-form figures (15 questions) are uncalibrated LLM-judge verdicts until
 docs/labels/graphrag_judge.csv is labelled.
 
 **Next steps:**
+- A fresh, held-out question set.
 - Question-type-aware expansion (or `hops=3` with a tighter fan-out) for subject–organisation
   questions.
 - Seeding through the entity-resolution clusters instead of labels.
@@ -536,8 +538,8 @@ docs/labels/graphrag_judge.csv is labelled.
 - Calibrating the judge with the labelled file.
 
 ### QLever read replica
-Not measured on the development machine (no Docker or native QLever build); the comparison command and
-its test are in place (docs/STORES.md).
+Latency has not been measured on the full slice. On the fixture graph, run in CI, 16 of the 25 example queries
+return the same results as Oxigraph; docs/STORES.md has the details.
 
 ### Agent (NL → SPARQL)
 With a local 7B model (`mistral:latest` through Ollama), context is what makes the agent usable: going
@@ -560,5 +562,6 @@ context; few-shot examples that cover aggregates and property paths; a "count" v
 
 - Entity-resolution precision needs human-labelled hard negatives (label file provided).
 - Competency questions should get slice-anchored twins so inference effects are visible on real data.
-- Docker-based profiles (Oxigraph server, PostgreSQL, OpenSearch, Neo4j, QLever, Airflow, monitoring)
-  are defined and covered by CI integration tests, but were not run on the development machine.
+- The QLever replica agrees with Oxigraph on only 16 of 25 queries on the fixture graph.
+- CI starts every Docker profile on the small fixture slice. The full slice has only been run without Docker,
+  and the Airflow DAGs have not been run end to end on a schedule.

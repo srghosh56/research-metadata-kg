@@ -53,7 +53,7 @@ alternate for part P") become pending master-data change proposals for a data st
 
 ## What changes at 1000× scale
 
-| Concern | This project | At 1000× (tens of billions of triples, hundreds of sources) |
+| Concern | This project | At 1000× (billions of triples, hundreds of sources) |
 |---|---|---|
 | Bulk loading | Named-graph replace per record | Bulk loaders (Oxigraph `bulk_load`, Virtuoso bulk loader, cloud store import) for initial loads; per-record replace only for deltas |
 | Harvesting | One process per source, token buckets | Partitioned harvests (by source × date window × shard), a work queue, back-pressure, per-source SLAs |

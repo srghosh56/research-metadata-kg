@@ -1,7 +1,13 @@
-# Airflow with the project installed, so DAG tasks can call the `kg` CLI. Runs as the image's airflow user.
+# Airflow plus the project's `kg` CLI. The CLI lives in its own virtual environment, so its pinned
+# dependencies cannot conflict with Airflow's. Runs as the image's airflow user.
 FROM apache/airflow:3.3.2-python3.12@sha256:9df9c8be4096b9cc626bd7cb1f2b8c712eef66c59c615f8c7e6200871ca10bd1
 USER airflow
 COPY --chown=airflow:root . /opt/rmkg
-RUN pip install --no-cache-dir "/opt/rmkg[ml,search,graph]"
-ENV RMKG_PROJECT_DIR=/opt/rmkg KG_DATA_DIR=/opt/rmkg/data
+# editable: the CLI reads config.yaml, mappings/, shapes/ and ontology/ from the project folder
+RUN python -m venv /home/airflow/kg-venv \
+    && /home/airflow/kg-venv/bin/pip install --no-cache-dir \
+        --extra-index-url https://download.pytorch.org/whl/cpu \
+        -e "/opt/rmkg[api,ml,search,graph,embeddings]"
+# appended, so `python` and `airflow` still come from the base image
+ENV PATH="${PATH}:/home/airflow/kg-venv/bin" RMKG_PROJECT_DIR=/opt/rmkg KG_DATA_DIR=/opt/rmkg/data
 COPY --chown=airflow:root dags /opt/airflow/dags

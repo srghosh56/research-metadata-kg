@@ -26,13 +26,14 @@ latest curation decision go to the write store.
 
 ## Where Virtuoso or a commercial platform fits
 
-At roughly 1000x this slice (tens of billions of triples, many writers, per-tenant access control), the
+At roughly 1000x this slice (billions of triples, many writers, per-tenant access control), the
 choice moves to a clustered store: Virtuoso (column store, SQL/SPARQL, mature bulk loader), GraphDB or
 Stardog (reasoning and access control), or a managed service. The pipeline's contracts stay the same:
 named graph per record, PROV-O lineage, SHACL gates, SPARQL as the query interface.
 
 ## Status in this repository
 
-The comparison code is tested against a mock endpoint (`tests/unit/test_load_reason.py`). QLever itself
-needs Docker or a native build (Homebrew), neither of which is installed on the development machine, so
-the Oxigraph-vs-QLever latency numbers are **not measured** here (see RESULTS.md).
+CI starts QLever on the fixture graph and runs the comparison (`scripts/profile_test.sh qlever`). Currently
+**16 of the 25** example queries return the same results as Oxigraph, so the replica is experimental. Some
+differences are expected: Oxigraph's union default graph repeats a fact once per source graph, which changes row
+counts. The rest have not been investigated. Latency on the full slice has not been measured.
