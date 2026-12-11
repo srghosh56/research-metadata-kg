@@ -44,6 +44,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "additionalProperties": true,
                   "type": "object",
                   "title": "Response Ready Ready Get"
                 }
@@ -109,6 +110,7 @@
               "application/json": {
                 "schema": {
                   "type": "object",
+                  "additionalProperties": true,
                   "title": "Response Get Entity Entities  Entity Id  Get"
                 }
               }
@@ -247,6 +249,7 @@
               "application/json": {
                 "schema": {
                   "type": "object",
+                  "additionalProperties": true,
                   "title": "Response Search Search Get"
                 }
               }
@@ -279,6 +282,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "additionalProperties": true,
                   "type": "object",
                   "title": "Response Examples Examples Get"
                 }
@@ -302,6 +306,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "additionalProperties": true,
                   "type": "object",
                   "title": "Response Anomalies Anomalies Get"
                 }
@@ -345,6 +350,7 @@
               "application/json": {
                 "schema": {
                   "type": "object",
+                  "additionalProperties": true,
                   "title": "Response Sparql Get"
                 }
               }
@@ -395,6 +401,7 @@
               "application/json": {
                 "schema": {
                   "type": "object",
+                  "additionalProperties": true,
                   "title": "Response Sparql Post"
                 }
               }
@@ -472,6 +479,7 @@
               "application/json": {
                 "schema": {
                   "type": "object",
+                  "additionalProperties": true,
                   "title": "Response Impact Impact  Entity Id  Get"
                 }
               }
@@ -531,6 +539,7 @@
               "application/json": {
                 "schema": {
                   "type": "object",
+                  "additionalProperties": true,
                   "title": "Response Impact Changes Impact Changes  Entity Id  Get"
                 }
               }
@@ -572,6 +581,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "additionalProperties": true,
                   "type": "object",
                   "title": "Response Ask Ask Post"
                 }
@@ -604,6 +614,7 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "additionalProperties": true,
                   "type": "object",
                   "title": "Response Quality Quality Get"
                 }
@@ -657,6 +668,7 @@
               "application/json": {
                 "schema": {
                   "type": "object",
+                  "additionalProperties": true,
                   "title": "Response Runs Runs Get"
                 }
               }
@@ -714,6 +726,7 @@
               "application/json": {
                 "schema": {
                   "type": "object",
+                  "additionalProperties": true,
                   "title": "Response Curation List Curation Get"
                 }
               }
@@ -783,6 +796,7 @@
               "application/json": {
                 "schema": {
                   "type": "object",
+                  "additionalProperties": true,
                   "title": "Response Curation Accept Curation  Suggestion Id  Accept Post"
                 }
               }
@@ -852,6 +866,7 @@
               "application/json": {
                 "schema": {
                   "type": "object",
+                  "additionalProperties": true,
                   "title": "Response Curation Reject Curation  Suggestion Id  Reject Post"
                 }
               }
@@ -1019,6 +1034,13 @@
           "type": {
             "type": "string",
             "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
           }
         },
         "type": "object",

@@ -268,3 +268,13 @@ Each entry: context, options, choice, consequences.
     first.
   - Answer latency was measured as wall time, so answers replayed from the LLM cache reported about 0 s.
     It is now retrieval time plus the original model latency stored in the cache.
+
+## D-023 — Keeping the image scan green
+
+- **Context.** The first CI run failed the HIGH/CRITICAL image scan: the pinned base images and several
+  Python libraries had published fixes.
+- **Choice.** Upgrade the affected libraries and base images instead of suppressing findings. The API image
+  also applies Debian's pending security updates at build time, and the web image drops the package
+  managers bundled with Node, which the server never uses.
+- **Consequences.** Builds of the API image are no longer byte-for-byte reproducible. New advisories will
+  turn the scan red again over time; the fix is to refresh the pins.
