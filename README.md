@@ -162,7 +162,7 @@ docs/          design documentation
 
 ## Data and licences
 
-Harvested metadata is CC0 (Zenodo, DataCite, ROR, ORCID public data, Wikidata); the UNESCO Thesaurus is
+Harvested Zenodo and DataCite metadata is CC0; the UNESCO Thesaurus is
 CC BY-SA 3.0 IGO. Raw harvested data is not part of the repository; see
 [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
 
