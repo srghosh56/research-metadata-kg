@@ -164,6 +164,9 @@ jobs:
 
   secrets-scan:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pull-requests: read # the action lists the commits of a pull request
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -171,3 +174,4 @@ jobs:
       - uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: "false" # findings fail the job; no PR write access needed
