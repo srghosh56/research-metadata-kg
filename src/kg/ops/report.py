@@ -539,5 +539,6 @@ def write(path: Path, sections: list[str] | None = None) -> Path:
             after = text[text.index(END) + len(END) :]
             path.write_text(before + generated + after, encoding="utf-8")
             return path
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(generated + "\n", encoding="utf-8")
     return path
