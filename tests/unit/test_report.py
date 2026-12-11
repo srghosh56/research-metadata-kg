@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 from kg.ops import db
 from kg.ops.report import build
@@ -41,3 +42,9 @@ def test_write_keeps_text_outside_markers(tmp_path) -> None:  # type: ignore[no-
     write(target, ["reasoning"])
     text = target.read_text()
     assert text.startswith("# Intro") and text.endswith("## Analysis\nkept\n") and "old" not in text
+
+
+def test_write_creates_missing_folder(tmp_path: Path) -> None:
+    from kg.ops.report import write
+
+    assert write(tmp_path / "new" / "report.md", ["harvest"]).exists()

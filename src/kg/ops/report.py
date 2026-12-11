@@ -386,52 +386,61 @@ def enrichment_section() -> str:
     )
 
 
-def graphrag_section() -> str:
-    r = _load("graphrag_report.json")
-    if not isinstance(r, dict):
-        return "### GraphRAG vs vector RAG\n\nNot measured yet.\n"
-    rows = []
-    for system, m in r["by_system"].items():
-        rows.append(
-            [
-                system,
-                m["correctness"],
-                m["gold_in_context"],
-                m["citation_precision_context"],
-                m["citation_precision_gold"],
-                m["faithful_rate"],
-                m["latency_median_s"],
-                m["tokens_mean"],
-            ]
-        )
-    templates = []
-    for template, systems in r["by_template"].items():
-        templates.append([template] + [systems[s]["correctness"] for s in ("vector", "graph", "hybrid")])
+def _graphrag_tables(r: dict[str, Any]) -> str:
+    rows = [
+        [
+            system,
+            m["correctness"],
+            m["gold_in_context"],
+            m["citation_precision_context"],
+            m["faithful_rate"],
+            m["latency_median_s"],
+            m["tokens_mean"],
+        ]
+        for system, m in r["by_system"].items()
+    ]
+    templates = [
+        [template, *(systems[s]["correctness"] for s in ("vector", "graph", "hybrid"))]
+        for template, systems in r["by_template"].items()
+    ]
     return (
-        "### GraphRAG vs vector RAG\n\n"
-        f"Command: `uv run kg graphrag eval` — {r['templated_questions']} templated questions "
-        "(gold by SPARQL), "
-        f"model `{r.get('model')}`.\n\n"
-        + _table(
+        _table(
             [
                 "system",
-                "correctness (gold-name recall)",
+                "gold-name recall",
                 "gold in context",
                 "citation precision (context)",
-                "citation precision (gold)",
                 "faithful (LLM judge)",
                 "median s",
                 "tokens",
             ],
             rows,
         )
-        + "\n\nCorrectness (gold-name recall) by question template:\n\n"
+        + "\n\nGold-name recall by question template:\n\n"
         + _table(["template", "vector", "graph", "hybrid"], templates)
-        + "\n\nFree-form questions judged correct by the LLM judge (uncalibrated until "
-        "docs/labels/graphrag_judge.csv is labelled): "
-        + ", ".join(f"{k} {v}" for k, v in r.get("free_form", {}).items())
         + "\n"
     )
+
+
+def graphrag_section() -> str:
+    dev = _load("graphrag_report.json")
+    held = _load("graphrag_report_heldout.json")
+    out = "### GraphRAG vs vector RAG\n\n"
+    if not isinstance(dev, dict) and not isinstance(held, dict):
+        return out + "Not measured yet.\n"
+    if isinstance(held, dict):
+        out += (
+            f"**Held-out questions (the result to quote).** Command: `uv run kg graphrag eval --held-out` — "
+            f"{held['templated_questions']} questions that were not used while retrieval was developed, gold "
+            f"answers by SPARQL, model `{held.get('model')}`.\n\n" + _graphrag_tables(held) + "\n"
+        )
+    if isinstance(dev, dict):
+        out += (
+            f"**Development questions.** Command: `uv run kg graphrag eval` — {dev['templated_questions']} "
+            "questions on which the retrieval problems were found and fixed, so these scores are not a fair "
+            "test.\n\n" + _graphrag_tables(dev)
+        )
+    return out
 
 
 def anomaly_section() -> str:
@@ -539,5 +548,6 @@ def write(path: Path, sections: list[str] | None = None) -> Path:
             after = text[text.index(END) + len(END) :]
             path.write_text(before + generated + after, encoding="utf-8")
             return path
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(generated + "\n", encoding="utf-8")
     return path

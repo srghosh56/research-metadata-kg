@@ -27,10 +27,24 @@ def name_recall(answer: str, gold: list[str], top: int) -> float:
 
 
 def evaluate(
-    store: GraphStore, index: LocalIndex, llm: LLM, limit: int | None = None, free_form: bool = True
+    store: GraphStore,
+    index: LocalIndex,
+    llm: LLM,
+    limit: int | None = None,
+    free_form: bool = True,
+    held_out: bool = False,
 ) -> dict[str, Any]:
+    """`held_out` scores new questions, disjoint from the set retrieval was developed on.
+    It writes its own report and leaves the label file alone."""
     systems = Systems(store, index, llm)
     questions = cached_questions(store, data_dir("eval") / "graphrag_questions.json")
+    suffix = ""
+    if held_out:
+        seen = frozenset(q.question for q in questions)
+        questions = cached_questions(
+            store, data_dir("eval") / "graphrag_questions_heldout.json", seen_questions=seen
+        )
+        suffix, free_form = "_heldout", False
     if limit:
         questions = questions[:limit]
     meter = UsageMeter()
@@ -132,10 +146,12 @@ def evaluate(
         else {},
         "judge_calls": meter.calls,
         "llm_errors": meter.errors + systems.meter.errors,
-        "calibration_rows": write_calibration(calibration, CALIBRATION_CSV),
+        "calibration_rows": 0 if held_out else write_calibration(calibration, CALIBRATION_CSV),
     }
-    (data_dir("eval") / "graphrag_details.json").write_text(
+    (data_dir("eval") / f"graphrag_details{suffix}.json").write_text(
         json.dumps(details + free, indent=1), encoding="utf-8"
     )
-    (data_dir("eval") / "graphrag_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    (data_dir("eval") / f"graphrag_report{suffix}.json").write_text(
+        json.dumps(report, indent=2), encoding="utf-8"
+    )
     return report

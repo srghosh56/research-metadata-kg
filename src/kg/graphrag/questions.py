@@ -91,19 +91,25 @@ def _subjects_by_org(store: GraphStore, org: str) -> list[dict[str, str]]:
     return [{"s": s_, "label": labels[s_], "n": str(len(xs))} for s_, xs in outputs_of.items()]
 
 
-def build_questions(store: GraphStore, per_template: int = 10) -> list[Question]:
+def build_questions(
+    store: GraphStore, per_template: int = 10, seen_questions: frozenset[str] = frozenset()
+) -> list[Question]:
     """Entities are chosen by cheap aggregations over one triple pattern, then
     each gold answer comes from a query anchored on that entity. Whole-graph
     multi-join aggregations are avoided: on the embedded store they take
-    minutes (RESULTS.md, Cypher vs SPARQL)."""
+    minutes (RESULTS.md, Cypher vs SPARQL).
+
+    ``seen_questions`` builds a held-out set: those questions are skipped and the
+    next entities in each ranking are used instead."""
     qs: list[Question] = []
+    held_out = bool(seen_questions)
 
     # T1: organisations co-creating outputs about a subject
     subjects = _candidates(
         store,
         """SELECT ?s (COUNT(DISTINCT ?o) AS ?n) WHERE { ?o rmkg:about ?s }
           GROUP BY ?s ORDER BY DESC(?n) ?s""",
-        per_template * 4,
+        per_template * (8 if held_out else 4),
     )
     for s in subjects:
         if sum(q.template == "orgs_by_subject" for q in qs) >= per_template:
@@ -112,14 +118,16 @@ def build_questions(store: GraphStore, per_template: int = 10) -> list[Question]
         label = _gold(store, f"SELECT ?l WHERE {{ <{s['s']}> skos:prefLabel ?l }} LIMIT 1")
         if len(rows) < 4 or not label:
             continue
+        text = f'Which organisations most often co-create outputs about "{label[0]["l"]}", and how many each?'
+        if text in seen_questions:
+            continue
         gold = _top_with_ties(rows, "org", "n", 3)
         i = sum(q.template == "orgs_by_subject" for q in qs)
         qs.append(
             Question(
                 f"t1-{i:02d}",
                 "orgs_by_subject",
-                f'Which organisations most often co-create outputs about "{label[0]["l"]}", '
-                "and how many each?",
+                text,
                 [g["label"] for g in gold],
                 3,
                 [g["org"] for g in gold],
@@ -133,7 +141,8 @@ def build_questions(store: GraphStore, per_template: int = 10) -> list[Question]
         "https://w3id.org/rmkg/id/person/orcid/")) } GROUP BY ?p ORDER BY DESC(?n) ?p""",
         per_template * 6,
     )
-    people = candidates[::3][:per_template]
+    # every third person, so the held-out people rank just below the development ones
+    people = candidates[1 if held_out else 0 :: 3][:per_template]
     for i, p in enumerate(people):
         name = _gold(store, f"SELECT ?n WHERE {{ <{p['p']}> rmkg:name ?n }} LIMIT 1")
         person_name = name[0]["n"] if name else p["p"]
@@ -142,7 +151,7 @@ def build_questions(store: GraphStore, per_template: int = 10) -> list[Question]
             f"""SELECT ?c (SAMPLE(?nm) AS ?label) (COUNT(DISTINCT ?o) AS ?n) WHERE {{
               ?o rmkg:creator <{p["p"]}> , ?c . ?c rmkg:name ?nm FILTER(?c != <{p["p"]}>) }} GROUP BY ?c""",
         )
-        if rows:
+        if rows and f"Who most often co-creates research outputs with {person_name}?" not in seen_questions:
             gold = _top_with_ties(rows, "c", "n", 3)
             qs.append(
                 Question(
@@ -159,7 +168,7 @@ def build_questions(store: GraphStore, per_template: int = 10) -> list[Question]
             f"""SELECT ?org (SAMPLE(?nm) AS ?label) WHERE {{
               <{p["p"]}> rmkg:affiliation ?org . ?org rmkg:name ?nm }} GROUP BY ?org""",
         )
-        if affs:
+        if affs and f"Which organisations is {person_name} affiliated with?" not in seen_questions:
             qs.append(
                 Question(
                     f"t3-{i:02d}",
@@ -177,7 +186,7 @@ def build_questions(store: GraphStore, per_template: int = 10) -> list[Question]
         """SELECT ?org (COUNT(DISTINCT ?p) AS ?n) WHERE { ?p rmkg:affiliation ?org .
           FILTER(STRSTARTS(STR(?org),
         "https://w3id.org/rmkg/id/org/ror/")) } GROUP BY ?org ORDER BY DESC(?n) ?org""",
-        per_template * 3,
+        per_template * (6 if held_out else 3),
     )
     t4 = 0
     for o in orgs:
@@ -187,12 +196,15 @@ def build_questions(store: GraphStore, per_template: int = 10) -> list[Question]
         rows = _subjects_by_org(store, o["org"])
         if len(rows) < 5 or not name:
             continue
+        text = f"Which subjects does {name[0]['n']} produce the most research outputs about?"
+        if text in seen_questions:
+            continue
         gold = _top_with_ties(rows, "s", "n", 3)
         qs.append(
             Question(
                 f"t4-{t4:02d}",
                 "subjects_by_org",
-                f"Which subjects does {name[0]['n']} produce the most research outputs about?",
+                text,
                 [g["label"] for g in gold],
                 3,
                 [g["s"] for g in gold],
@@ -225,11 +237,14 @@ def build_questions(store: GraphStore, per_template: int = 10) -> list[Question]
             title = _gold(store, f"SELECT ?t WHERE {{ <{out['x']}> rmkg:title ?t }} LIMIT 1")
             if not (2 <= len(rows) <= 6) or not title:
                 continue
+            text = f'Which organisations do the creators of "{title[0]["t"][:150]}" belong to?'
+            if text in seen_questions or any(q.question == text for q in qs):
+                continue
             qs.append(
                 Question(
                     f"t5-{t5:02d}",
                     "orgs_of_output",
-                    f'Which organisations do the creators of "{title[0]["t"][:150]}" belong to?',
+                    text,
                     sorted({r["label"] for r in rows}),
                     len(rows),
                     [r["org"] for r in rows],
@@ -239,11 +254,13 @@ def build_questions(store: GraphStore, per_template: int = 10) -> list[Question]
     return qs
 
 
-def cached_questions(store: GraphStore, path: Path, per_template: int = 10) -> list[Question]:
+def cached_questions(
+    store: GraphStore, path: Path, per_template: int = 10, seen_questions: frozenset[str] = frozenset()
+) -> list[Question]:
     """Build once, then reuse (the gold answers belong to the current slice)."""
     if path.exists():
         return [Question(**q) for q in json.loads(path.read_text(encoding="utf-8"))]
-    questions = build_questions(store, per_template)
+    questions = build_questions(store, per_template, seen_questions)
     path.write_text(json.dumps(as_dicts(questions), indent=1), encoding="utf-8")
     return questions
 

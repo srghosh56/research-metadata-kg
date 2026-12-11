@@ -14,6 +14,7 @@ def evaluate(
     limit: int = typer.Option(0, help="Only the first N templated questions"),
     no_free_form: bool = typer.Option(False),
     mock: bool = typer.Option(False, help="Mock LLM and hash embeddings (smoke test)"),
+    held_out: bool = typer.Option(False, help="New questions, unseen while retrieval was developed"),
 ) -> None:
     """Templated (gold by SPARQL) + free-form (LLM judge) questions → data/eval/graphrag_report.json."""
     from kg.agent.llm import get_llm
@@ -28,6 +29,7 @@ def evaluate(
         get_llm(mock=mock or None),
         limit=limit or None,
         free_form=not no_free_form,
+        held_out=held_out,
     )
     typer.echo(json.dumps(report, indent=2))
 

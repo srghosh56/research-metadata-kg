@@ -8,6 +8,7 @@ break if it were not).
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass, field
 
 SOURCES = {
@@ -33,7 +34,8 @@ class Stage:
 
 
 def stages_for(source: str) -> list[Stage]:
-    harvest = SOURCES[source]["harvest"]
+    # RMKG_HARVEST_COMMAND replaces the live harvest, e.g. with recorded data in CI
+    harvest = os.environ.get("RMKG_HARVEST_COMMAND") or SOURCES[source]["harvest"]
     return [
         Stage("harvest", harvest, timeout_minutes=180, retries=3),
         Stage("map", "kg pipeline run --stages map", 60, upstream=("harvest",)),

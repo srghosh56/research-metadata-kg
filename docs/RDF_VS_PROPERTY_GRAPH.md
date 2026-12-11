@@ -1,7 +1,7 @@
 # RDF vs property graph: trade-offs seen in this project
 
 The graph exists twice: as RDF in Oxigraph (system of record) and as a Neo4j property-graph projection
-(`kg project run`). Twelve Cypher queries in `queries/cypher/pairs.yaml` have SPARQL twins whose results
+(`kg project run`). Eleven of the twelve Cypher queries in `queries/cypher/pairs.yaml` have SPARQL twins whose results
 must agree (`kg project compare`, and a testcontainers test).
 
 ## What each model does well here
@@ -22,7 +22,7 @@ must agree (`kg project compare`, and a testcontainers test).
 
 - **Typed outputs collapse to one label.** RDF lets a node be `rmkg:OtherOutput` (from oai_dc) and
   `rmkg:Dataset` (from DataCite) at once; the projection keeps one `Output` node with the most specific
-  `kind`. Two of the twelve queries have no exact SPARQL twin for this reason (documented in the pairs
+  `kind`. One of the twelve queries has no SPARQL twin for this reason (documented in the pairs
   file).
 - **Generic relations keep their type as a property.** `RELATED_TO {link}` carries `supplementTo`,
   `references`, `newVersionOf`, `isVersionOf`; the dependency, derivation and part-of relations get their
