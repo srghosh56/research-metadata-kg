@@ -68,16 +68,21 @@ print(n, 'triples on the server')"
     for dag in rmkg_zenodo rmkg_datacite rmkg_web; do grep -q "$dag" /tmp/dags.txt; done
     af pools set rmkg_store_writer 1 "single writer for the SPARQL store"
     af dags unpause rmkg_zenodo
-    af dags trigger rmkg_zenodo --run-id smoke
+    # unpausing already schedules the latest interval; that run is the one checked
+    sql() { docker compose exec -T postgres psql -U kg -d airflow "$@"; }
     state=""
     for _ in $(seq 1 60); do
-      state="$(docker compose exec -T postgres psql -U kg -d airflow -tAc "select state from dag_run where run_id='smoke'")"
+      state="$(sql -tAc "select state from dag_run where dag_id='rmkg_zenodo' order by id limit 1")"
+      retrying="$(sql -tAc "select count(*) from task_instance where dag_id='rmkg_zenodo' and state in ('failed','up_for_retry')")"
       case "$state" in success|failed) break ;; esac
+      [ "$retrying" = 0 ] || break
       sleep 10
     done
-    docker compose exec -T postgres psql -U kg -d airflow -c "select task_id, state, try_number from task_instance where run_id='smoke' order by start_date"
+    sql -c "select run_id, state from dag_run"
+    sql -c "select run_id, task_id, state, try_number, round(duration) as seconds from task_instance where dag_id='rmkg_zenodo' order by run_id, start_date"
     if [ "$state" != success ]; then
-      docker compose exec -T airflow bash -c 'find /opt/airflow/logs -path "*smoke*" -name "*.log" | sort | tail -3 | xargs -I{} sh -c "echo == {}; tail -c 3000 {}"' >&2
+      docker compose exec -T airflow bash -c 'find /opt/airflow/logs -name "*.log" -path "*rmkg_zenodo*" -printf "%T@ %p\n" | sort -n | tail -2 | cut -d" " -f2- | while read -r f; do echo "== $f"; tail -c 4000 "$f"; done' >&2
+      docker compose logs --tail 60 airflow >&2
       exit 1
     fi
     ;;
