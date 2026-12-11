@@ -1,0 +1,127 @@
+# Central pipeline configuration. Environment variables (see .env.example)
+# override secrets and connection URLs; everything else lives here.
+
+project:
+  name: research-metadata-kg
+  namespace: "https://w3id.org/rmkg/"
+  user_agent: "research-metadata-kg/0.1 (mailto:{contact_email})"
+
+slice:
+  # Default working slice. `tiny` is used by CI and smoke tests.
+  default:
+    max_records_per_source: 15000
+  tiny:
+    max_records_per_source: 100
+
+sources:
+  zenodo_oai:
+    kind: oai_pmh
+    base_url: "https://zenodo.org/oai2d"
+    metadata_prefixes: [oai_dc, oai_datacite]
+    # Zenodo community sets (user-<community-id>), verified to exist on
+    # 2026-11-22. Themes: research software and open research data.
+    # max_records caps a set inside the slice limit (sizes in DATA_SOURCES.md).
+    sets:
+      - {spec: user-rse, max_records: 1000}
+      - {spec: user-pyopensci, max_records: 1000}
+      - {spec: user-nfdi4ing, max_records: 1000}
+      - {spec: user-astropy, max_records: 1000}
+      - {spec: user-ropensci, max_records: 1000}
+      - {spec: user-openaire, max_records: 1000}
+      - {spec: user-covid-19, max_records: 4000}
+      - {spec: user-eu, max_records: 6000}
+    # Zenodo enforces 30 requests/minute (x-ratelimit-limit: 30).
+    rate_limit_per_second: 0.4
+  datacite:
+    kind: datacite_rest
+    base_url: "https://api.datacite.org"
+    client_id: cern.zenodo
+    # Fetch exactly the DOIs the OAI-PMH harvest found, in batched queries.
+    doi_batch_size: 50
+    page_size: 100
+    rate_limit_per_second: 2.0
+  landing_jsonld:
+    kind: jsonld_landing
+    sample_size: 300
+    # Landing pages are served by Zenodo: same 30 requests/minute limit.
+    rate_limit_per_second: 0.4
+  codemeta:
+    kind: github_files
+    files: [codemeta.json, CITATION.cff]
+    # raw.githubusercontent.com serves static files; 2 req/s is well within
+    # its limits (DECISIONS D-013).
+    rate_limit_per_second: 2.0
+
+authorities:
+  orcid:
+    base_url: "https://pub.orcid.org/v3.0"
+    rate_limit_per_second: 2.0
+  ror:
+    base_url: "https://api.ror.org/v2"
+    rate_limit_per_second: 2.0
+  wikidata:
+    sparql_url: "https://query.wikidata.org/sparql"
+    rate_limit_per_second: 0.5
+  skos_vocabulary:
+    name: "UNESCO Thesaurus"
+    download_url: "https://vocabularies.unesco.org/exports/thesaurus/latest/unesco-thesaurus.ttl"
+    licence: "CC-BY-SA-3.0-IGO"
+
+harvest:
+  raw_cache_dir: data/raw
+  request_timeout_seconds: 30
+  max_retries: 5
+  backoff_base_seconds: 1.0
+  backoff_max_seconds: 60.0
+
+link:
+  person:
+    blocking:
+      require_shared_affiliation_or_coauthor: true
+    rule_threshold: 0.82
+    # Rule matches at or above this are applied directly (like ORCID matches);
+    # matches between the two thresholds go to the human curation queue.
+    high_confidence_threshold: 0.95
+    classifier_threshold: 0.5
+  organisation:
+    ror_match_min_score: 0.9
+
+validate:
+  shapes_dir: shapes
+  quarantine_dir: data/quarantine
+
+load:
+  dumps_dir: data/dumps
+
+llm:
+  cache_dir: data/llm_cache
+  # Used when the configured LLM_MODEL is not served by the endpoint
+  # (checked against GET /models). First available wins.
+  model_fallbacks: ["mistral:latest", "llama3.2:latest"]
+  request_timeout_seconds: 180
+  temperature: 0.0
+  max_output_tokens: 2000
+  mock: false   # true forces the deterministic mock (always used in tests)
+
+embeddings:
+  model: sentence-transformers/all-MiniLM-L6-v2
+  mock: false
+
+search:
+  opensearch_url: "http://localhost:9200"
+  index_name: rmkg-outputs
+
+neo4j:
+  url: "bolt://localhost:7687"
+  user: neo4j
+  password_env: NEO4J_PASSWORD
+
+agent:
+  max_repair_attempts: 3
+  step_budget: 12
+  sparql_timeout_seconds: 20
+  result_limit: 200
+
+impact:
+  max_depth: 4
+  max_results: 200

@@ -1,0 +1,11 @@
+# CQ: How many known people does each organisation have?
+PREFIX rmkg: <https://w3id.org/rmkg/ontology#>
+PREFIX id:   <https://w3id.org/rmkg/id/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX spdx: <https://spdx.org/licenses/>
+SELECT ?org ?name (COUNT(DISTINCT ?p) AS ?people) WHERE {
+  ?p rmkg:affiliation ?org . ?org rmkg:name ?name .
+} GROUP BY ?org ?name ORDER BY DESC(?people)

@@ -1,0 +1,115 @@
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix rmkg:   <https://w3id.org/rmkg/ontology#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Closed-world data-quality rules. sh:Violation quarantines the record;
+# sh:Warning lowers its quality score but lets it load.
+
+rmkg:ResearchOutputShape a sh:NodeShape ;
+    sh:targetClass rmkg:ResearchOutput , rmkg:Dataset , rmkg:Software , rmkg:Publication , rmkg:OtherOutput ;
+    sh:property [
+        sh:path rmkg:title ;
+        sh:minCount 1 ;
+        sh:severity sh:Violation ;
+        sh:message "Every research output needs at least one title." ;
+    ] ;
+    sh:property [
+        sh:path rmkg:creator ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:severity sh:Violation ;
+        sh:message "Every research output needs at least one creator." ;
+    ] ;
+    sh:property [
+        sh:path rmkg:doi ;
+        sh:maxCount 1 ;
+        sh:pattern "^10\\.\\d{4,9}/\\S+$" ;
+        sh:datatype xsd:string ;
+        sh:severity sh:Violation ;
+        sh:message "DOI must be a single bare lowercase identifier like 10.5281/zenodo.1001." ;
+    ] ;
+    sh:property [
+        sh:path rmkg:license ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:severity sh:Warning ;
+        sh:message "Output has no (recognised) licence IRI." ;
+    ] ;
+    sh:property [
+        sh:path rmkg:description ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "Output has no description." ;
+    ] ;
+    sh:property [
+        sh:path rmkg:about ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:severity sh:Warning ;
+        sh:message "Output has no subject." ;
+    ] ;
+    sh:property [
+        sh:path rmkg:publicationYear ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:gYear ;
+        sh:severity sh:Violation ;
+        sh:message "publicationYear must be a single xsd:gYear." ;
+    ] ;
+    sh:property [
+        sh:path rmkg:dateIssued ;
+        sh:datatype xsd:date ;
+        sh:severity sh:Violation ;
+        sh:message "dateIssued must be xsd:date." ;
+    ] .
+
+rmkg:PersonShape a sh:NodeShape ;
+    sh:targetClass rmkg:Person ;
+    sh:property [
+        sh:path rmkg:name ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "Person has no display name." ;
+    ] ;
+    sh:property [
+        sh:path rmkg:orcid ;
+        sh:maxCount 1 ;
+        sh:pattern "^\\d{4}-\\d{4}-\\d{4}-\\d{3}[\\dX]$" ;
+        sh:severity sh:Violation ;
+        sh:message "ORCID must be bare 0000-0000-0000-000X form, at most one." ;
+    ] .
+
+rmkg:OrganizationShape a sh:NodeShape ;
+    sh:targetClass rmkg:Organization ;
+    sh:property [
+        sh:path rmkg:ror ;
+        sh:maxCount 1 ;
+        sh:pattern "^0[a-z0-9]{8}$" ;
+        sh:severity sh:Violation ;
+        sh:message "ROR ID must be the bare 9-character form, at most one." ;
+    ] ;
+    sh:property [
+        sh:path rmkg:name ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "Organisation has no name." ;
+    ] .
+
+rmkg:SubjectShape a sh:NodeShape ;
+    sh:targetClass skos:Concept ;
+    sh:property [
+        sh:path skos:prefLabel ;
+        sh:minCount 1 ;
+        sh:severity sh:Violation ;
+        sh:message "Every subject concept needs a prefLabel." ;
+    ] .
+
+# IRI hygiene: instance IRIs must come from the project namespace or a known
+# authority namespace.
+rmkg:OutputIriShape a sh:NodeShape ;
+    sh:targetClass rmkg:Dataset , rmkg:Software , rmkg:Publication , rmkg:OtherOutput ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://w3id\\.org/rmkg/id/output/" ;
+    sh:severity sh:Violation ;
+    sh:message "Output IRIs are minted under https://w3id.org/rmkg/id/output/." .

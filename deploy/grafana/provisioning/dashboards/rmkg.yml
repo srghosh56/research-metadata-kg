@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: rmkg
+    folder: Research Metadata KG
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

@@ -1,0 +1,120 @@
+@prefix rmkg:   <https://w3id.org/rmkg/ontology#> .
+@prefix id:     <https://w3id.org/rmkg/id/> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix spdx:   <https://spdx.org/licenses/> .
+
+# ---- named graph: the ds1 record as harvested from one source -------------
+<https://w3id.org/rmkg/id/graph/test/ds1> {
+    <https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.1001> a rmkg:Dataset ;
+        rmkg:doi "10.5281/zenodo.1001" ;
+        rmkg:title "Ocean temperature dataset 2023"@en ;
+        rmkg:description "Daily sea surface temperatures from moored buoys."@en ;
+        rmkg:publicationYear "2024"^^xsd:gYear ;
+        rmkg:license spdx:CC-BY-4.0 ;
+        rmkg:creator <https://w3id.org/rmkg/id/person/orcid/0000-0002-1825-0097> , <https://w3id.org/rmkg/id/person/local/chen01> ;
+        rmkg:about <https://w3id.org/rmkg/id/subject/oceanography> ;
+        rmkg:publisher <https://w3id.org/rmkg/id/org/ror/04rrcya72> .
+}
+
+# ---- named graph: the sw1 record ------------------------------------------
+<https://w3id.org/rmkg/id/graph/test/sw1> {
+    <https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.1002> a rmkg:Software ;
+        rmkg:doi "10.5281/zenodo.1002" ;
+        rmkg:title "wavetool: spectral analysis software"@en ;
+        rmkg:version "2.1.0" ;
+        rmkg:license spdx:MIT ;
+        rmkg:creator <https://w3id.org/rmkg/id/person/local/chen01> ;
+        rmkg:dependsOn <https://w3id.org/rmkg/id/output/local/numpy> ;
+        rmkg:newVersionOf <https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.0902> ;
+        rmkg:supplementTo <https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.1001> .
+}
+
+# ---- default graph: everything else ----------------------------------------
+<https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.0902> a rmkg:Software ;
+    rmkg:doi "10.5281/zenodo.0902" ;
+    rmkg:title "wavetool: spectral analysis software"@en ;
+    rmkg:version "2.0.0" ;
+    rmkg:newVersionOf <https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.0801> .
+
+<https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.0801> a rmkg:Software ;
+    rmkg:doi "10.5281/zenodo.0801" ;
+    rmkg:title "wavetool: spectral analysis software"@en ;
+    rmkg:version "1.0.0" .
+
+<https://w3id.org/rmkg/id/output/local/numpy> a rmkg:Software ;
+    rmkg:title "numpy"@en ;
+    rmkg:dependsOn <https://w3id.org/rmkg/id/output/local/cblas> .
+
+<https://w3id.org/rmkg/id/output/local/cblas> a rmkg:Software ;
+    rmkg:title "cblas"@en .
+
+<https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.2001> a rmkg:Publication ;
+    rmkg:doi "10.5281/zenodo.2001" ;
+    rmkg:title "Warming trends in coastal waters"@en ;
+    rmkg:publicationYear "2024"^^xsd:gYear ;
+    rmkg:license spdx:CC-BY-4.0 ;
+    rmkg:creator <https://w3id.org/rmkg/id/person/orcid/0000-0002-1825-0097> ;
+    rmkg:references <https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.1001> ;
+    rmkg:about <https://w3id.org/rmkg/id/subject/oceanography> .
+
+<https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.3001> a rmkg:Dataset ;
+    rmkg:doi "10.5281/zenodo.3001" ;
+    rmkg:title "Gridded climatology of sea surface temperature"@en ;
+    rmkg:publicationYear "2025"^^xsd:gYear ;
+    rmkg:license spdx:CC0-1.0 ;
+    rmkg:creator <https://w3id.org/rmkg/id/person/local/smith01> ;
+    rmkg:derivedFrom <https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.1001> ;
+    rmkg:about <https://w3id.org/rmkg/id/subject/climatology> .
+
+<https://w3id.org/rmkg/id/output/local/coll1> a rmkg:Dataset ;
+    rmkg:title "Coastal observations collection"@en ;
+    rmkg:hasPart <https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.1001> .
+<https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.1001> rmkg:isPartOf <https://w3id.org/rmkg/id/output/local/coll1> .
+
+# Persons
+<https://w3id.org/rmkg/id/person/orcid/0000-0002-1825-0097> a rmkg:Person ;
+    rmkg:name "Maria Garcia" ;
+    rmkg:givenName "Maria" ;
+    rmkg:familyName "Garcia" ;
+    rmkg:orcid "0000-0002-1825-0097" ;
+    rmkg:affiliation <https://w3id.org/rmkg/id/org/ror/04rrcya72> .
+
+<https://w3id.org/rmkg/id/person/local/chen01> a rmkg:Person ;
+    rmkg:name "Wei Chen" ;
+    rmkg:givenName "Wei" ;
+    rmkg:familyName "Chen" ;
+    rmkg:affiliation <https://w3id.org/rmkg/id/org/ror/04rrcya72> , <https://w3id.org/rmkg/id/org/ror/02abcde99> .
+
+<https://w3id.org/rmkg/id/person/local/smith01> a rmkg:Person ;
+    rmkg:name "Ana Smith" ;
+    rmkg:affiliation <https://w3id.org/rmkg/id/org/ror/02abcde99> .
+
+# Organisations
+<https://w3id.org/rmkg/id/org/ror/04rrcya72> a rmkg:Organization ;
+    rmkg:name "Marine Institute" ;
+    rmkg:ror "04rrcya72" .
+
+<https://w3id.org/rmkg/id/org/ror/02abcde99> a rmkg:Organization ;
+    rmkg:name "Coastal University" ;
+    rmkg:ror "02abcde99" .
+
+# Subjects
+<https://w3id.org/rmkg/id/subject/oceanography> a skos:Concept , rmkg:Subject ;
+    skos:prefLabel "Oceanography"@en .
+
+<https://w3id.org/rmkg/id/subject/climatology> a skos:Concept , rmkg:Subject ;
+    skos:prefLabel "Climatology"@en ;
+    skos:broader <https://w3id.org/rmkg/id/subject/oceanography> .
+
+# Provenance of the named graphs
+<https://w3id.org/rmkg/id/run/run0001> a prov:Activity ;
+    prov:startedAtTime "2024-05-01T10:00:00Z"^^xsd:dateTime ;
+    prov:endedAtTime "2024-05-01T10:05:00Z"^^xsd:dateTime .
+
+<https://w3id.org/rmkg/id/graph/test/ds1> prov:wasGeneratedBy <https://w3id.org/rmkg/id/run/run0001> ;
+    prov:wasDerivedFrom <https://zenodo.example/records/1001> .
+<https://w3id.org/rmkg/id/graph/test/sw1> prov:wasGeneratedBy <https://w3id.org/rmkg/id/run/run0001> .

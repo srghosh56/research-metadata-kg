@@ -1,0 +1,40 @@
+site_name: Research Metadata Knowledge Graph
+site_description: Harvesting, ontology mapping, entity resolution, SHACL, provenance, impact analysis and agents over open research metadata.
+docs_dir: docs
+exclude_docs: |
+  labels/
+theme:
+  name: material
+  features: [navigation.sections, navigation.top, content.code.copy, search.highlight]
+  palette:
+    - scheme: default
+      toggle: {icon: material/brightness-7, name: Dark mode}
+    - scheme: slate
+      toggle: {icon: material/brightness-4, name: Light mode}
+markdown_extensions:
+  - admonition
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+nav:
+  - Home: index.md
+  - Architecture: ARCHITECTURE.md
+  - Model:
+      - Ontology: ONTOLOGY.md
+      - Mappings: MAPPING.md
+      - Data sources: DATA_SOURCES.md
+  - Quality & curation: QUALITY.md
+  - Impact analysis: IMPACT.md
+  - Query cookbook: COOKBOOK.md
+  - Stores:
+      - RDF vs property graph: RDF_VS_PROPERTY_GRAPH.md
+      - Write store and read replica: STORES.md
+  - Operations:
+      - Orchestration: ORCHESTRATION.md
+      - Runbook: RUNBOOK.md
+  - Enterprise mapping: ENTERPRISE_MAPPING.md
+  - Decisions: DECISIONS.md

@@ -1,0 +1,4 @@
+Research Metadata KG installed.
+  API:  kubectl port-forward svc/{{ .Release.Name }}-api {{ .Values.api.port }}  → http://localhost:{{ .Values.api.port }}/docs
+  Web:  kubectl port-forward svc/{{ .Release.Name }}-web {{ .Values.web.port }}  → http://localhost:{{ .Values.web.port }}
+Load data into Oxigraph from an N-Quads dump (`kg load dump`) via its /store endpoint.

@@ -1,0 +1,56 @@
+# Crosswalk: codemeta.json (CodeMeta 2.0/3.0) -> rmkg ontology.
+format: codemeta
+kind: json
+doc: >
+  CodeMeta describes software repositories in schema.org terms plus software
+  specifics. softwareRequirements become rmkg:dependsOn edges so dependency
+  chains reach the impact analysis.
+
+iri:
+  doi_path: identifier
+  fallback_path: codeRepository
+
+record_type:
+  path: "@type"
+  map:
+    SoftwareSourceCode: Software
+    SoftwareApplication: Software
+  default: Software
+
+fields:
+  - target: title
+    path: name
+    transforms: [strip]
+  - target: description
+    path: description
+    transforms: [strip]
+  - target: version
+    path: version
+    transforms: [strip]
+  - target: license
+    path: license
+    transforms: [spdx]
+    is_iri: true
+  - target: dateIssued
+    path: datePublished
+    datatype: date
+
+agents:
+  creators:
+    path: author.*
+    name: name
+    given: givenName
+    family: familyName
+    orcid: "@id"
+    affiliations:
+      path: affiliation.*
+      name: name
+      ror: "@id"
+
+subjects:
+  path: keywords.*
+
+relations:
+  path: softwareRequirements.*
+  fixed: dependsOn
+  value_key: ""

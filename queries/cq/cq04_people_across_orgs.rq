@@ -1,0 +1,11 @@
+# CQ: Which people are affiliated with more than one organisation?
+PREFIX rmkg: <https://w3id.org/rmkg/ontology#>
+PREFIX id:   <https://w3id.org/rmkg/id/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX spdx: <https://spdx.org/licenses/>
+SELECT ?person ?name (COUNT(DISTINCT ?org) AS ?orgs) WHERE {
+  ?person a rmkg:Person ; rmkg:name ?name ; rmkg:affiliation ?org .
+} GROUP BY ?person ?name HAVING(COUNT(DISTINCT ?org) > 1)

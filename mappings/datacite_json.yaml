@@ -1,0 +1,77 @@
+# Crosswalk: DataCite REST JSON (one JSON:API `data` item) -> rmkg ontology.
+format: datacite_json
+kind: json
+doc: >
+  DataCite is the richest source: creators carry ORCID name identifiers and
+  ROR-identified affiliations, subjects are explicit, relatedIdentifiers map
+  to typed relations, and rightsList usually names an SPDX identifier.
+
+iri:
+  doi_path: attributes.doi
+
+record_type:
+  path: attributes.types.resourceTypeGeneral
+  map:
+    Dataset: Dataset
+    Software: Software
+    Text: Publication
+    JournalArticle: Publication
+    Preprint: Publication
+    Report: Publication
+    Dissertation: Publication
+  default: OtherOutput
+
+fields:
+  - target: title
+    path: attributes.titles.*.title
+    lang_path: attributes.titles.*.lang
+    transforms: [html]
+  - target: description
+    path: attributes.descriptions.*.description
+    transforms: [html]
+  - target: publicationYear
+    path: attributes.publicationYear
+    datatype: date
+  - target: version
+    path: attributes.version
+    transforms: [strip]
+  - target: license
+    path: attributes.rightsList.*.rightsIdentifier
+    transforms: [spdx]
+    is_iri: true
+  - target: license
+    path: attributes.rightsList.*.rightsUri
+    transforms: [spdx]
+    is_iri: true
+
+agents:
+  creators:
+    path: attributes.creators.*
+    name: name
+    given: givenName
+    family: familyName
+    orcid: nameIdentifiers.*.nameIdentifier
+    affiliations:
+      path: affiliation.*
+      name: name
+      ror: affiliationIdentifier
+
+subjects:
+  path: attributes.subjects.*.subject
+
+relations:
+  path: attributes.relatedIdentifiers.*
+  type_key: relationType
+  value_key: relatedIdentifier
+  skip_url_patterns:
+    - 'zenodo\.org/communities/'
+  map:
+    IsSupplementTo: supplementTo
+    IsDerivedFrom: derivedFrom
+    IsNewVersionOf: newVersionOf
+    IsVersionOf: isVersionOf
+    IsPartOf: isPartOf
+    HasPart: hasPart
+    References: references
+    Cites: references
+    Requires: dependsOn

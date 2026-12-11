@@ -1,0 +1,142 @@
+name: rmkg
+
+services:
+  oxigraph:
+    image: ghcr.io/oxigraph/oxigraph:0.4.9
+    profiles: [core]
+    command: serve --location /data --bind 0.0.0.0:7878
+    ports:
+      - "7878:7878"
+    volumes:
+      - oxigraph-data:/data
+
+  postgres:
+    image: postgres:16.8-alpine
+    profiles: [core]
+    environment:
+      POSTGRES_USER: kg
+      POSTGRES_PASSWORD: kg
+      POSTGRES_DB: kg
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./deploy/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kg"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  opensearch:
+    image: opensearchproject/opensearch:2.19.1
+    profiles: [search]
+    environment:
+      discovery.type: single-node
+      # Local development only: the security plugin is disabled so no TLS or
+      # credentials are needed. Never run this configuration on a network
+      # reachable by others.
+      DISABLE_SECURITY_PLUGIN: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms512m -Xmx512m"
+    ports:
+      - "9200:9200"
+    volumes:
+      - opensearch-data:/usr/share/opensearch/data
+
+  neo4j:
+    image: neo4j:5.26.4-community
+    profiles: [neo4j]
+    environment:
+      NEO4J_AUTH: neo4j/localdevpassword
+      NEO4J_server_memory_heap_max__size: 1G
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - neo4j-data:/data
+
+  qlever:
+    # Index first (see deploy/qlever/Qleverfile): qlever-index -i rmkg -F nq -f rmkg_*.nq
+    image: adfreiburg/qlever@sha256:22bada6032ee54e80aabd94b745143f9e753ecc5921b2e2f3bd0796e75eb8c94
+    profiles: [qlever]
+    working_dir: /index
+    command: ["qlever-server", "-i", "rmkg", "-j", "4", "-p", "7001", "-m", "2G", "-c", "1G", "-a", "rmkg_local_only"]
+    ports:
+      - "7001:7001"
+    volumes:
+      - ./data/qlever:/index
+
+  airflow:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.airflow
+    profiles: [airflow]
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://kg:kg@postgres:5432/airflow
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      OXIGRAPH_URL: http://oxigraph:7878
+      DATABASE_URL: postgresql+psycopg2://kg:kg@postgres:5432/kg
+    command: standalone
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/opt/rmkg/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    profiles: [monitoring]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./deploy/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./deploy/prometheus/alerts.yml:/etc/prometheus/alerts.yml
+
+  grafana:
+    image: grafana/grafana:11.5.2
+    profiles: [monitoring]
+    ports:
+      - "3001:3000"
+    volumes:
+      - ./deploy/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/grafana/dashboards:/var/lib/grafana/dashboards:ro
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.66.0
+    profiles: [monitoring]
+    ports:
+      - "16686:16686"
+      - "4318:4318"
+
+  api:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.api
+    profiles: [web]
+    environment:
+      OXIGRAPH_URL: http://oxigraph:7878
+      DATABASE_URL: postgresql+psycopg2://kg:kg@postgres:5432/kg
+    ports:
+      - "8000:8000"
+
+  web:
+    build:
+      context: ./web
+      dockerfile: ../deploy/Dockerfile.web
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    profiles: [web]
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+
+volumes:
+  oxigraph-data:
+  postgres-data:
+  opensearch-data:
+  neo4j-data:

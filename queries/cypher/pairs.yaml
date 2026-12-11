@@ -1,0 +1,51 @@
+# 12 Cypher queries and the SPARQL queries they must agree with.
+- id: count_outputs
+  description: Number of research outputs
+  cypher: MATCH (o:Output) RETURN count(o) AS n
+  sparql: SELECT (COUNT(DISTINCT ?o) AS ?n) WHERE { ?o a ?k FILTER(?k IN (rmkg:Dataset, rmkg:Software, rmkg:Publication, rmkg:OtherOutput)) }
+- id: outputs_by_kind
+  description: Outputs per kind (most specific type wins)
+  cypher: MATCH (o:Output) RETURN o.kind AS kind, count(o) AS n
+  note: projection-specific (kind is resolved to the most specific type); no 1:1 SPARQL
+- id: count_people
+  description: Number of people
+  cypher: MATCH (p:Person) RETURN count(p) AS n
+  sparql: SELECT (COUNT(DISTINCT ?p) AS ?n) WHERE { ?p a rmkg:Person }
+- id: count_orgs_ror
+  description: Organisations with a ROR id
+  cypher: MATCH (o:Organization) WHERE o.ror IS NOT NULL RETURN count(o) AS n
+  sparql: SELECT (COUNT(DISTINCT ?o) AS ?n) WHERE { ?o a rmkg:Organization ; rmkg:ror ?r }
+- id: created_edges
+  description: CREATED relationships (person, output pairs)
+  cypher: MATCH (:Person)-[r:CREATED]->(:Output) RETURN count(r) AS n
+  sparql: SELECT (COUNT(*) AS ?n) WHERE { SELECT DISTINCT ?p ?o WHERE { ?o rmkg:creator ?p . ?p a rmkg:Person } }
+- id: affiliation_edges
+  description: AFFILIATED_WITH relationships
+  cypher: MATCH (:Person)-[r:AFFILIATED_WITH]->(:Organization) RETURN count(r) AS n
+  sparql: SELECT (COUNT(*) AS ?n) WHERE { SELECT DISTINCT ?p ?o WHERE { ?p rmkg:affiliation ?o . ?p a rmkg:Person . ?o a rmkg:Organization } }
+- id: top_orgs
+  description: Top 5 organisations by outputs of affiliated creators
+  cypher: MATCH (o:Output)<-[:CREATED]-(:Person)-[:AFFILIATED_WITH]->(org:Organization) RETURN org.iri AS org, count(DISTINCT o) AS n ORDER BY n DESC, org LIMIT 5
+  sparql: SELECT ?org (COUNT(DISTINCT ?o) AS ?n) WHERE { ?o rmkg:creator ?p . ?p a rmkg:Person ; rmkg:affiliation ?org . ?org a rmkg:Organization } GROUP BY ?org ORDER BY DESC(?n) ?org LIMIT 5
+- id: dependency_closure
+  description: Transitive dependencies (variable-length path vs property path)
+  cypher: MATCH (a:Output)-[:DEPENDS_ON*1..]->(b:Output) RETURN DISTINCT a.iri AS a, b.iri AS b
+  sparql: SELECT DISTINCT ?a ?b WHERE { ?a rmkg:dependsOn+ ?b . ?a a ?ka . ?b a ?kb FILTER(?ka IN (rmkg:Dataset, rmkg:Software, rmkg:Publication, rmkg:OtherOutput) && ?kb IN (rmkg:Dataset, rmkg:Software,
+    rmkg:Publication, rmkg:OtherOutput)) }
+- id: derived_count
+  description: Outputs derived from another output
+  cypher: MATCH (a:Output)-[:DERIVED_FROM]->(:Output) RETURN count(DISTINCT a) AS n
+  sparql: SELECT (COUNT(DISTINCT ?a) AS ?n) WHERE { ?a rmkg:derivedFrom ?b . ?b a ?k FILTER(?k IN (rmkg:Dataset, rmkg:Software, rmkg:Publication, rmkg:OtherOutput)) }
+- id: software_without_licence_subject
+  description: Subjects of software, top 5
+  cypher: 'MATCH (o:Output {kind: ''Software''})-[:ABOUT]->(s:Subject) RETURN s.iri AS s, count(DISTINCT o) AS n ORDER BY n DESC, s LIMIT 5'
+  sparql: SELECT ?s (COUNT(DISTINCT ?o) AS ?n) WHERE { ?o a rmkg:Software ; rmkg:about ?s } GROUP BY ?s ORDER BY DESC(?n) ?s LIMIT 5
+- id: coauthor_pairs_top
+  description: Top 5 co-author pairs by shared outputs
+  cypher: MATCH (a:Person)-[:CREATED]->(o:Output)<-[:CREATED]-(b:Person) WHERE a.iri < b.iri RETURN a.iri AS a, b.iri AS b, count(DISTINCT o) AS n ORDER BY n DESC, a, b LIMIT 5
+  sparql: SELECT ?a ?b (COUNT(DISTINCT ?o) AS ?n) WHERE { ?o rmkg:creator ?a , ?b . ?a a rmkg:Person . ?b a rmkg:Person FILTER(STR(?a) < STR(?b)) } GROUP BY ?a ?b ORDER BY DESC(?n) ?a ?b LIMIT 5
+- id: version_siblings
+  description: Largest version families (RELATED_TO isVersionOf)
+  cypher: 'MATCH (v:Output)-[:RELATED_TO {link: ''isVersionOf''}]->(c:Output) RETURN c.iri AS concept, count(DISTINCT v) AS n ORDER BY n DESC, concept LIMIT 5'
+  sparql: SELECT ?concept (COUNT(DISTINCT ?v) AS ?n) WHERE { ?v rmkg:isVersionOf ?concept . ?v a ?k1 . ?concept a ?k2 FILTER(?k1 IN (rmkg:Dataset, rmkg:Software, rmkg:Publication, rmkg:OtherOutput) && ?k2
+    IN (rmkg:Dataset, rmkg:Software, rmkg:Publication, rmkg:OtherOutput)) } GROUP BY ?concept ORDER BY DESC(?n) ?concept LIMIT 5

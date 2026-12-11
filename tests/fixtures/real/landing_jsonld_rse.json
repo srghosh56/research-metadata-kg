@@ -1,0 +1,4722 @@
+{
+ "https://zenodo.org/doi/10.5281/zenodo.10593141": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.10593141",
+   "@type": "https://schema.org/ScholarlyArticle",
+   "author": [
+    {
+     "@type": "Organization",
+     "affiliation": [
+      {
+       "@id": "https://ror.org/03angcq70",
+       "@type": "Organization",
+       "name": "University of Birmingham"
+      }
+     ],
+     "familyName": "Research Software Group, Advanced Research Computing",
+     "name": "Research Software Group, Advanced Research Computing"
+    }
+   ],
+   "contentSize": "10.91 MB",
+   "creator": [
+    {
+     "@type": "Organization",
+     "affiliation": [
+      {
+       "@id": "https://ror.org/03angcq70",
+       "@type": "Organization",
+       "name": "University of Birmingham"
+      }
+     ],
+     "familyName": "Research Software Group, Advanced Research Computing",
+     "name": "Research Software Group, Advanced Research Computing"
+    }
+   ],
+   "dateCreated": "2024-01-30T17:11:18.992733+00:00",
+   "dateModified": "2024-07-07T09:10:57.863975+00:00",
+   "datePublished": "2024-01",
+   "description": "<p>University of Birmingham, UK, Advanced Research Computing, Research Software Group, Annual Report 2023.</p>",
+   "identifier": "https://doi.org/10.5281/zenodo.10593141",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "University of Birmingham Research Software Group Annual Report 2023",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "10.91 MB",
+   "url": "https://zenodo.org/records/10593141"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.13693009": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.13693009",
+   "@type": "https://schema.org/thesis",
+   "author": [
+    {
+     "@id": "https://orcid.org/0009-0008-7972-7160",
+     "@type": "Person",
+     "familyName": "Dellaiera",
+     "givenName": "Pol",
+     "name": "Dellaiera, Pol"
+    }
+   ],
+   "contentSize": "2.62 MB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0009-0008-7972-7160",
+     "@type": "Person",
+     "familyName": "Dellaiera",
+     "givenName": "Pol",
+     "name": "Dellaiera, Pol"
+    }
+   ],
+   "dateCreated": "2024-09-05T12:32:37.838126+00:00",
+   "dateModified": "2026-04-23T02:24:35.274335+00:00",
+   "datePublished": "2024-09-05",
+   "description": "<p>The concept of reproducibility has long been a cornerstone in scientific research, ensuring that results are robust, repeatable, and can be independently verified. This concept has been extended to computer science, focusing on the ability to recreate identical software artefacts. However, the importance of reproducibility in software engineering is often overlooked, leading to challenges in the validation, security, and reliability of software products.</p>\n<p>This master's thesis aims to investigate the current state of reproducibility in software engineering, exploring both the barriers and potential solutions to making software more reproducible and raising awareness. It identifies key factors that impede reproducibility such as inconsistent environments, lack of standardisation, and incomplete documentation. To tackle these issues, I propose an empirical comparison of tools facilitating software reproducibility.</p>\n<p>To provide a comprehensive assessment of reproducibility in software engineering, this study adopts a methodology that involves a hands-on evaluation of four different methods and tools. Through a systematic evaluation of these tools, this research seeks to determine their effectiveness in establishing and maintaining identical software environments and builds.</p>\n<p>This study contributes to academic knowledge and offers practical insights that could influence future software development protocols and standards.</p>",
+   "editor": [
+    {
+     "@id": "https://orcid.org/0000-0003-3636-5020",
+     "@type": "Person",
+     "familyName": "Mens",
+     "givenName": "Tom",
+     "name": "Mens, Tom"
+    }
+   ],
+   "identifier": "https://doi.org/10.5281/zenodo.13693009",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "reproducibility, software engineering",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Reproducibility in Software Engineering",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "2.62 MB",
+   "temporal": [
+    "2024-06-12",
+    "2024-07-05"
+   ],
+   "url": "https://zenodo.org/records/13693009"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.13871183": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.13871183",
+   "@type": "https://schema.org/CreativeWork",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0003-1766-456X",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@id": "https://ror.org/0356fgm10",
+       "@type": "Organization",
+       "name": "The Carpentries"
+      }
+     ],
+     "familyName": "Hodges",
+     "givenName": "Toby",
+     "name": "Hodges, Toby"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-2269-3894",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@id": "https://ror.org/027m9bs27",
+       "@type": "Organization",
+       "name": "University of Manchester"
+      }
+     ],
+     "familyName": "Nenadic",
+     "givenName": "Aleksandra",
+     "name": "Nenadic, Aleksandra"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-7040-548X",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@id": "https://ror.org/01y2jtd41",
+       "@type": "Organization",
+       "name": "University of Wisconsin\u2013Madison"
+      }
+     ],
+     "familyName": "Stevens",
+     "givenName": "Sarah",
+     "name": "Stevens, Sarah"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-6832-0233",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@id": "https://ror.org/0356fgm10",
+       "@type": "Organization",
+       "name": "The Carpentries"
+      }
+     ],
+     "familyName": "Becker",
+     "givenName": "Erin",
+     "name": "Becker, Erin"
+    }
+   ],
+   "contentSize": "632.63 KB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0003-1766-456X",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@id": "https://ror.org/0356fgm10",
+       "@type": "Organization",
+       "name": "The Carpentries"
+      }
+     ],
+     "familyName": "Hodges",
+     "givenName": "Toby",
+     "name": "Hodges, Toby"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-2269-3894",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@id": "https://ror.org/027m9bs27",
+       "@type": "Organization",
+       "name": "University of Manchester"
+      }
+     ],
+     "familyName": "Nenadic",
+     "givenName": "Aleksandra",
+     "name": "Nenadic, Aleksandra"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-7040-548X",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@id": "https://ror.org/01y2jtd41",
+       "@type": "Organization",
+       "name": "University of Wisconsin\u2013Madison"
+      }
+     ],
+     "familyName": "Stevens",
+     "givenName": "Sarah",
+     "name": "Stevens, Sarah"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-6832-0233",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@id": "https://ror.org/0356fgm10",
+       "@type": "Organization",
+       "name": "The Carpentries"
+      }
+     ],
+     "familyName": "Becker",
+     "givenName": "Erin",
+     "name": "Becker, Erin"
+    }
+   ],
+   "dateCreated": "2024-10-01T16:15:21.706551+00:00",
+   "dateModified": "2024-10-01T16:16:12.940200+00:00",
+   "datePublished": "2024-10-01",
+   "description": "<div>\n<div>\n<h4>Abstract</h4>\n<p><a href=\"https://carpentries.org/\" target=\"_blank\" rel=\"noopener\">The Carpentries</a> is a community building global capacity in essential data and computational skills for conducting efficient, open, and reproducible research. In addition to certified Instructors teaching <a href=\"https://datacarpentry.org/\" target=\"_blank\" rel=\"noopener\">Data Carpentry</a>, <a href=\"https://librarycarpentry.org/\" target=\"_blank\" rel=\"noopener\">Library Carpentry</a>, and <a href=\"https://software-carpentry.org/\" target=\"_blank\" rel=\"noopener\">Software Carpentry</a> workshops around the world, the community also includes many people contributing to and maintaining Open Source lessons.</p>\n<p>Recent years have seen enormous growth in the number and diversity of <a href=\"https://carpentries.org/community-lessons/\" target=\"_blank\" rel=\"noopener\">lessons the community is creating</a>, including many teaching skills and concepts essential to Research Software Engineering: software packaging and publication, environment and workflow management, containerised computing, etc. As this curriculum community has developed, demand has been growing for training opportunities, teaching how to design and develop Open Source curriculum effectively and in collaboration with others.</p>\n<p>A new program launched in 2023, <a href=\"https://carpentries.github.io/lesson-development-training/\" target=\"_blank\" rel=\"noopener\">The Carpentries Collaborative Lesson Development Training</a> teaches good practices in lesson design and development, and open source collaboration skills, using <a href=\"https://carpentries.github.io/workbench/\" target=\"_blank\" rel=\"noopener\">The Carpentries Workbench</a>, an Open Source infrastructure for building accessible lesson websites.</p>\n<p>As the discipline of Research Software Engineering continues to develop and mature, there is an increasing need for high-quality, Open Source and community-maintained training, and for the expertise to develop those resources. This poster will provide an overview of the training, explain how it meets this need, and describe how it fits into The Carpentries ecosystem for lesson development. It will also explain how RSEs can enroll in the training, and give examples of lesson projects that have benefited from it already.</p>\n<p>&nbsp;</p>\n</div>\n</div>\n<div>\n<h4>Prerequisites</h4>\n<p>Although the poster will assume no prior knowledge of The Carpentries and/or curriculum design, it will be even more accessible to conference participants familiar with either/both. The poster will be particularly relevant to conference attendees who teach (RSEng) skills and concepts as part of their work, and/or who need to write accessible tutorials and other documentation for their Research Software.</p>\n</div>",
+   "identifier": "https://doi.org/10.5281/zenodo.13871183",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "curriculum design, open source, accessibility, The Carpentries, training, Research Software Engineering, RSECon24",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Collaborative Lesson Development Training for RSEs",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "632.63 KB",
+   "url": "https://zenodo.org/records/13871183"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.13894231": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.13894231",
+   "@type": "https://schema.org/thesis",
+   "author": [
+    {
+     "@id": "https://orcid.org/0009-0008-7972-7160",
+     "@type": "Person",
+     "familyName": "Dellaiera",
+     "givenName": "Pol",
+     "name": "Dellaiera, Pol"
+    }
+   ],
+   "contentSize": "2.62 MB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0009-0008-7972-7160",
+     "@type": "Person",
+     "familyName": "Dellaiera",
+     "givenName": "Pol",
+     "name": "Dellaiera, Pol"
+    }
+   ],
+   "dateCreated": "2024-10-05T20:14:32.790779+00:00",
+   "dateModified": "2026-04-23T02:24:31.003584+00:00",
+   "datePublished": "2024-10-05",
+   "description": "<p>The concept of reproducibility has long been a cornerstone in scientific research, ensuring that results are robust, repeatable, and can be independently verified. This concept has been extended to computer science, focusing on the ability to recreate identical software artefacts. However, the importance of reproducibility in software engineering is often overlooked, leading to challenges in the validation, security, and reliability of software products.</p>\n<p>This master's thesis aims to investigate the current state of reproducibility in software engineering, exploring both the barriers and potential solutions to making software more reproducible and raising awareness. It identifies key factors that impede reproducibility such as inconsistent environments, lack of standardisation, and incomplete documentation. To tackle these issues, I propose an empirical comparison of tools facilitating software reproducibility.</p>\n<p>To provide a comprehensive assessment of reproducibility in software engineering, this study adopts a methodology that involves a hands-on evaluation of four different methods and tools. Through a systematic evaluation of these tools, this research seeks to determine their effectiveness in establishing and maintaining identical software environments and builds.</p>\n<p>This study contributes to academic knowledge and offers practical insights that could influence future software development protocols and standards.</p>",
+   "editor": [
+    {
+     "@id": "https://orcid.org/0000-0003-3636-5020",
+     "@type": "Person",
+     "familyName": "Mens",
+     "givenName": "Tom",
+     "name": "Mens, Tom"
+    }
+   ],
+   "identifier": "https://doi.org/10.5281/zenodo.13894231",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "reproducibility, software engineering",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Reproducibility in Software Engineering",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "2.62 MB",
+   "temporal": [
+    "2024-06-12",
+    "2024-07-05"
+   ],
+   "url": "https://zenodo.org/records/13894231"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.14290299": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.14290299",
+   "@type": "https://schema.org/CreativeWork",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0001-8604-6904",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-8604-6904"
+      }
+     ],
+     "familyName": "Pattinson",
+     "givenName": "Liam",
+     "name": "Pattinson, Liam"
+    },
+    {
+     "@id": "https://orcid.org/0000-0003-3092-1858",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-3092-1858"
+      }
+     ],
+     "familyName": "Hill",
+     "givenName": "Peter",
+     "name": "Hill, Peter"
+    }
+   ],
+   "contentSize": "1.06 MB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0001-8604-6904",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-8604-6904"
+      }
+     ],
+     "familyName": "Pattinson",
+     "givenName": "Liam",
+     "name": "Pattinson, Liam"
+    },
+    {
+     "@id": "https://orcid.org/0000-0003-3092-1858",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-3092-1858"
+      }
+     ],
+     "familyName": "Hill",
+     "givenName": "Peter",
+     "name": "Hill, Peter"
+    }
+   ],
+   "dateCreated": "2024-12-06T17:00:35.465579+00:00",
+   "dateModified": "2024-12-06T17:00:35.965784+00:00",
+   "datePublished": "2024-12-06",
+   "description": "<p><span>The PlasmaFAIR project provides free software support to researchers at all career stages within the plasma science community. Our ethos is centred on the FAIR principles[1], which state that data and software should be Findable, Accessible, Interoperable, and Reusable. We aim to improve the ease-of-use, robustness and sustainability of plasma software by reviewing projects and making recommendations via our software &lsquo;health checks&rsquo; and by working alongside scientists to provide direct software engineering support.</span></p><p><span>Our projects often include the addition of testing and documentation frameworks, the implementation of automation techniques, and the packaging of software for wider distribution. We also provide longer-term support for some projects. One example is Pyrokinetics[2], which acts as a translation layer between multiple plasma physics simulation codes to enable easier cross-code comparisons and parameter scans. Following work to redesign and simplify some of its core procedures, Pyrokinetics has rapidly become a community tool supported across multiple institutions. Similarly, our work on Scotty[3], a synthetic diagnostic for plasma experiments developed as a PhD project at the University of York and the Culham Centre for Fusion Energy, has resulted in fully-fledged research software with an international user base spanning from Singapore to San Diego.</span></p><p><span>Beyond our work supporting plasma physics software projects, we also contribute to open-source community tools such as <span>netCDF and FAIRDataPipeline[4]</span>, and we develop new tools where the need arises.</span></p><p><span>More information is available at https://plasmafair.github.io.</span></p><p><span>[1] <a href=\"https://doi.org/10.1038/sdata.2016.18\">https://doi.org/10.1038/sdata.2016.18</a></span><span></span><br></p><p><span>[2] <a href=\"https://doi.org/10.5281/zenodo.10276528\">https://doi.org/10.5281/zenodo.10276528</a></span><span></span><br></p><p><span>[3] <a href=\"https://doi.org/10.1088/1361-6587/ac57a1\">https://doi.org/10.1088/1361-6587/ac57a1</a></span><span></span><br></p><p><span>[4] <a href=\"https://www.fairdatapipeline.org\">https://www.fairdatapipeline.org</a></span><span></span><br></p>\nA recording of this session is available on YouTube: <a href=\"https://youtu.be/MjhhCI0GOU8\">https://youtu.be/MjhhCI0GOU8</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.14290299",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "PlasmaFAIR: Improving the Sustainability of Software in Plasma Science",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "1.06 MB",
+   "url": "https://zenodo.org/records/14290299",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.14290301": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.14290301",
+   "@type": "https://schema.org/PresentationDigitalDocument",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0003-0784-6909",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-0784-6909"
+      }
+     ],
+     "familyName": "P\u00e9rez-Su\u00e1rez",
+     "givenName": "David",
+     "name": "P\u00e9rez-Su\u00e1rez, David"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-7218-2873",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-7218-2873"
+      }
+     ],
+     "familyName": "Giordano",
+     "givenName": "Mos\u00e8",
+     "name": "Giordano, Mos\u00e8"
+    },
+    {
+     "@id": "https://orcid.org/0000-0001-6009-3542",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-6009-3542"
+      }
+     ],
+     "familyName": "Cooper",
+     "givenName": "Jonathan",
+     "name": "Cooper, Jonathan"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-1365-1908",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-1365-1908"
+      }
+     ],
+     "familyName": "Stansby",
+     "givenName": "David",
+     "name": "Stansby, David"
+    },
+    {
+     "@id": "https://orcid.org/0000-0001-7286-1326",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-7286-1326"
+      }
+     ],
+     "familyName": "Thompson",
+     "givenName": "Stephen",
+     "name": "Thompson, Stephen"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-8225-7517",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-8225-7517"
+      }
+     ],
+     "familyName": "Xochicale",
+     "givenName": "Miguel",
+     "name": "Xochicale, Miguel"
+    },
+    {
+     "@id": "https://orcid.org/0000-0003-3225-1130",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-3225-1130"
+      }
+     ],
+     "familyName": "Tyson",
+     "givenName": "Adam",
+     "name": "Tyson, Adam"
+    }
+   ],
+   "contentSize": "1.52 MB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0003-0784-6909",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-0784-6909"
+      }
+     ],
+     "familyName": "P\u00e9rez-Su\u00e1rez",
+     "givenName": "David",
+     "name": "P\u00e9rez-Su\u00e1rez, David"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-7218-2873",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-7218-2873"
+      }
+     ],
+     "familyName": "Giordano",
+     "givenName": "Mos\u00e8",
+     "name": "Giordano, Mos\u00e8"
+    },
+    {
+     "@id": "https://orcid.org/0000-0001-6009-3542",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-6009-3542"
+      }
+     ],
+     "familyName": "Cooper",
+     "givenName": "Jonathan",
+     "name": "Cooper, Jonathan"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-1365-1908",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-1365-1908"
+      }
+     ],
+     "familyName": "Stansby",
+     "givenName": "David",
+     "name": "Stansby, David"
+    },
+    {
+     "@id": "https://orcid.org/0000-0001-7286-1326",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-7286-1326"
+      }
+     ],
+     "familyName": "Thompson",
+     "givenName": "Stephen",
+     "name": "Thompson, Stephen"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-8225-7517",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-8225-7517"
+      }
+     ],
+     "familyName": "Xochicale",
+     "givenName": "Miguel",
+     "name": "Xochicale, Miguel"
+    },
+    {
+     "@id": "https://orcid.org/0000-0003-3225-1130",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-3225-1130"
+      }
+     ],
+     "familyName": "Tyson",
+     "givenName": "Adam",
+     "name": "Tyson, Adam"
+    }
+   ],
+   "dateCreated": "2024-12-06T17:00:38.494933+00:00",
+   "dateModified": "2024-12-06T17:00:38.849237+00:00",
+   "datePublished": "2024-12-06",
+   "description": "<p>Much of our research runs thanks to open source software! Our university infrastructure also depends on open source tools. However, this is usually forgotten and considered as a given. We do not even know how much we depend on it. Equally, we know very little about the social, research, and economic impact that the open source code generated within universities has.<br><br>An <strong>Open Source Programme Office</strong> (OSPO) is a body within an organisation to look after their open source strategy and operations. OSPOs has been widely adopted in the commercial world, governmental institutions and world organisations. More recently, various academic and research institutions have also found the value of having OSPOs.<br>Though the goals of organisations across these domains differ when establishing an OSPO, they create a fabric that helps those organisations to collaborate and combine efforts to maximise the impact (and support) of open source software.<br><br>In this talk we will discuss how we are creating an OSPO at UCL to enable us:</p><ul><li>to measure our dependencies on open (and closed!) source code and combine efforts to increase impact and reduce risks;</li><li>to increase community engagement and collaboration within UCL and with external organisations;</li><li>to promote, guide and educate staff and students about open source culture from technical, social, political and economical perspectives;</li><li>to push policy forward that safeguards open source and protects technological sovereignty.</li></ul><p>We hope that sharing our experiences will inspire others to create OSPOs and engage in future collaborations.</p>\nA recording of this session is available on YouTube: <a href=\"https://youtu.be/W2JATZT_MdE\">https://youtu.be/W2JATZT_MdE</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.14290301",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "What is an OSPO and how are we creating one at UCL?",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "1.52 MB",
+   "url": "https://zenodo.org/records/14290301",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.14290305": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.14290305",
+   "@type": "https://schema.org/PresentationDigitalDocument",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0003-0267-3033",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-0267-3033"
+      }
+     ],
+     "familyName": "Vaillant",
+     "givenName": "Ghislain",
+     "name": "Vaillant, Ghislain"
+    }
+   ],
+   "contentSize": "390.29 KB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0003-0267-3033",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-0267-3033"
+      }
+     ],
+     "familyName": "Vaillant",
+     "givenName": "Ghislain",
+     "name": "Vaillant, Ghislain"
+    }
+   ],
+   "dateCreated": "2024-12-06T17:00:45.654856+00:00",
+   "dateModified": "2024-12-06T17:00:46.027503+00:00",
+   "datePublished": "2024-12-06",
+   "description": "<p>Software documentation is often perceived as important by developers, yet insufficiently written or maintained over time [1]. Although it is accepted that good documentation is essential to both users and developers of research software, it is challenged by insufficient training, periodic staff turnover and minimal resources dedicated to knowledge sharing [2]. In this context, the Di\u00e1taxis framework [3] offers a valuable proposition for achieving an optimal and quality design for software documentation.<br><br>This talk provides a practical introduction to the Di\u00e1taxis framework, using the Sphinx documentation tool coupled with the MyST ecosystem. The core principles behind the framework are first explained, followed by their application using Sphinx and MyST to produce quality materials, such as tutorials, cookbooks, user guides or developer references. The talk ends with some tips to automate and publish documentation alongside research code.</p><p><br></p><p>[1]: <a href=\"https://doi.org/10.1145/2038476.2038509\">https://doi.org/10.1145/2038476.2038509</a><br>[2]: <a href=\"https://doi.org/10.1038/467775a\">https://doi.org/10.1038/467775a</a><br>[3]: <a href=\"https://diataxis.fr\">https://diataxis.fr</a></p>\nA recording of this session is available on YouTube: <a href=\"https://youtu.be/hdjb4rffEjM\">https://youtu.be/hdjb4rffEjM</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.14290305",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Modern, interactive and impactful software documentation with Sphinx, MyST and the Di\u00e1taxis framework",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "390.29 KB",
+   "url": "https://zenodo.org/records/14290305",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.14290309": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.14290309",
+   "@type": "https://schema.org/PresentationDigitalDocument",
+   "author": [
+    {
+     "@id": "https://orcid.org/0009-0000-5112-8969",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0009-0000-5112-8969"
+      }
+     ],
+     "familyName": "Gasser",
+     "givenName": "Linus",
+     "name": "Gasser, Linus"
+    },
+    {
+     "@id": "https://orcid.org/0000-0001-7113-4370",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-7113-4370"
+      }
+     ],
+     "familyName": "Wixinger",
+     "givenName": "Roman",
+     "name": "Wixinger, Roman"
+    }
+   ],
+   "contentSize": "3.02 MB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0009-0000-5112-8969",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0009-0000-5112-8969"
+      }
+     ],
+     "familyName": "Gasser",
+     "givenName": "Linus",
+     "name": "Gasser, Linus"
+    },
+    {
+     "@id": "https://orcid.org/0000-0001-7113-4370",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-7113-4370"
+      }
+     ],
+     "familyName": "Wixinger",
+     "givenName": "Roman",
+     "name": "Wixinger, Roman"
+    }
+   ],
+   "dateCreated": "2024-12-06T17:01:06.053146+00:00",
+   "dateModified": "2024-12-06T17:01:06.651091+00:00",
+   "datePublished": "2024-12-06",
+   "description": "<p><span>Reproducibility is fundamental to scientific integrity but is increasingly compromised by the common practices of publishing papers without code, or sharing code that cannot be executed easily on another computer due to unmanaged dependencies and computing environments. This talk introduces the landscape of tools that enable researchers to overcome these barriers, with a focus on Devbox, a tool designed to encapsulate computing environments. With Devbox it is easy to ensure that scientific code is not just runnable but also replicable across various systems. By highlighting specific case studies, this session demonstrates how Devbox and similar technologies can transform research workflows, dramatically saving time with automation, making it easier to collaborate, and enhancing the credibility of results. Attendees will gain actionable strategies to implement a culture of reproducibility, making their research transparent and reproducible with minimal effort.</span></p>\nA recording of this session is available on YouTube: <a href=\"https://youtu.be/YX90-ZoJ_T8\">https://youtu.be/YX90-ZoJ_T8</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.14290309",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Re-runnable code is all you need",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "3.02 MB",
+   "url": "https://zenodo.org/records/14290309",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.14290321": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.14290321",
+   "@type": "https://schema.org/PresentationDigitalDocument",
+   "author": [
+    {
+     "@type": "Person",
+     "familyName": "FitzJohn",
+     "givenName": "Richard",
+     "name": "FitzJohn, Richard"
+    }
+   ],
+   "contentSize": "1.31 MB",
+   "creator": [
+    {
+     "@type": "Person",
+     "familyName": "FitzJohn",
+     "givenName": "Richard",
+     "name": "FitzJohn, Richard"
+    }
+   ],
+   "dateCreated": "2024-12-06T17:01:26.143037+00:00",
+   "dateModified": "2024-12-06T17:01:26.492828+00:00",
+   "datePublished": "2024-12-06",
+   "description": "<p>Have you ever tried version-controlling a data set with git and then using code from the same git repository to track it? Or tried to track different versions of outputs from one analysis as you use them in another? Or shared and collaborated on those analyses outputs as you might share code, docker containers or virtual machines? If so, you have probably run into limitations of our current tooling, just like all the other researchers who hit these problems every day.</p><p>In this talk we show how a multilingual distributed analysis approach we developed enables researchers to stop thinking about the details and facilitates collaboration and reproducibility. &nbsp;Our approach (\"orderly\") tries to address shortcomings in existing data-versioning and workflow tools to enable researchers to automatically track provenance in data and analysis products as they move from output of one analysis to inputs in another. Our tool is neither a workflow or data-versioning tool that forces data to behave like code. Instead, it leans on metaphors from containerisation by allowing researchers to compose together analyses from building blocks of previous analyses which expose a simple interface describing their inputs and outputs. &nbsp;Our system is designed to be progressive, scaling from a single user on a laptop to a distributed collection of researchers sharing \"packets\" of data via a web application.</p><p>The world probably does not need more workflow tools, but our experience indicates there are important researcher needs in data management that are still poorly met.</p>\nA recording of this session is available on YouTube: <a href=\"https://youtu.be/lkPgihFQbrk\">https://youtu.be/lkPgihFQbrk</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.14290321",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Reproducible distributed research in practice",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "1.31 MB",
+   "url": "https://zenodo.org/records/14290321",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.14290333": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.14290333",
+   "@type": "https://schema.org/CreativeWork",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0001-9770-1978",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-9770-1978"
+      }
+     ],
+     "familyName": "Peru",
+     "givenName": "Giacomo",
+     "name": "Peru, Giacomo"
+    },
+    {
+     "@id": "https://orcid.org/0000-0001-5565-7577",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@id": "https://ror.org/00rbjv475",
+       "@type": "Organization",
+       "name": "Netherlands eScience Center"
+      }
+     ],
+     "familyName": "Martinez-Ortiz",
+     "givenName": "Carlos",
+     "name": "Martinez-Ortiz, Carlos"
+    }
+   ],
+   "contentSize": "977.39 KB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0001-9770-1978",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-9770-1978"
+      }
+     ],
+     "familyName": "Peru",
+     "givenName": "Giacomo",
+     "name": "Peru, Giacomo"
+    },
+    {
+     "@id": "https://orcid.org/0000-0001-5565-7577",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@id": "https://ror.org/00rbjv475",
+       "@type": "Organization",
+       "name": "Netherlands eScience Center"
+      }
+     ],
+     "familyName": "Martinez-Ortiz",
+     "givenName": "Carlos",
+     "name": "Martinez-Ortiz, Carlos"
+    }
+   ],
+   "dateCreated": "2024-12-06T17:02:12.214965+00:00",
+   "dateModified": "2025-01-22T15:51:02.808736+00:00",
+   "datePublished": "2024-12-06",
+   "description": "<p>EVERSE (European Virtual Institute for Research Software Excellence) is an EC-funded project that aims to establish a framework for research software excellence. The project brings together a consortium of&nbsp;European research institutions, universities, and infrastructure providers&nbsp;to collaboratively design and champion best practices for high-quality, sustainable research software.&nbsp;You can learn more about the project at&nbsp;https://everse.software/</p><p>The primary objective of EVERSE is to create a community-driven framework that empowers researchers and developers to produce, maintain, and share high-quality research software. The project will achieve this by consolidating existing best practices, developing the Research Software Quality Kit (RSQkit), integrating tools and services for software quality assessment, and engaging with the research community through pilots, training, and recognition initiatives.</p><p>EVERSE will establish a European network for research software quality, fostering collaboration among researchers, developers, and infrastructure providers. The project will actively engage with five European science clusters, ensuring that the developed framework is tailored to the specific needs of each scientific domain.&nbsp;These are:&nbsp;ENVRI-FAIR (environmental research), EOSC-Life (life sciences), ESCAPE (astronomy and particle physics), PaNOSC (photon and neutron sciences), and SSHOC (social sciences and humanities).</p><p>By championing research software quality and providing a supportive ecosystem for sustainable software development, EVERSE will contribute to the advancement of open science and reproducible research across various scientific domains. The project's outcomes will benefit researchers, research software engineers, and the broader scientific community, ultimately enhancing the quality, reliability, and impact of research software in Europe and beyond.</p><p><br></p>\nA recording of this session is available on YouTube: <a href=\"https://youtu.be/MjhhCI0GOU8\">https://youtu.be/MjhhCI0GOU8</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.14290333",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "EVERSE: European Virtual Institute for Research Software Excellence",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "977.39 KB",
+   "url": "https://zenodo.org/records/14290333",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.14290341": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.14290341",
+   "@type": "https://schema.org/CreativeWork",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0002-0989-929X",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-0989-929X"
+      }
+     ],
+     "familyName": "Diblen",
+     "givenName": "Faruk",
+     "name": "Diblen, Faruk"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-8686-8550",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-8686-8550"
+      }
+     ],
+     "familyName": "Lyashevska",
+     "givenName": "Olga",
+     "name": "Lyashevska, Olga"
+    }
+   ],
+   "contentSize": "460.56 KB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0002-0989-929X",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-0989-929X"
+      }
+     ],
+     "familyName": "Diblen",
+     "givenName": "Faruk",
+     "name": "Diblen, Faruk"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-8686-8550",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-8686-8550"
+      }
+     ],
+     "familyName": "Lyashevska",
+     "givenName": "Olga",
+     "name": "Lyashevska, Olga"
+    }
+   ],
+   "dateCreated": "2024-12-06T17:02:22.397072+00:00",
+   "dateModified": "2024-12-06T17:02:22.794550+00:00",
+   "datePublished": "2024-12-06",
+   "description": "<p>In this interactive session we will be creating a Python package from scratch. In order to create the package, the Python template developed by the Netherlands eScience Center (NLeSC) will be used (<a href=\"https://research-software-directory.org/software/nlesc-python-template\">https://research-software-directory.org/software/nlesc-python-template</a>). This template is used by the Research Software Engineers (RSE) of NLeSC and well adopted by the community of RSEs. The generated package will include the good practices used at the Netherlands eScience Center. Such generated package will have necessary components right at the start of the development process. Some of the features of the generated package are listed below.</p><ul><li>Boilerplate unit tests and documentation</li><li>Python static analysis setup configuration</li><li>Open-source software license</li><li>Continuous integration with GitHub action workflows for building, testing, link checking and linting</li><li>Code style checking</li><li>Editor configuration</li><li>Usage and contribution documents:<ul><li>documentation for package users</li><li>documentation for package developers</li><li>extensive documentation about project setup</li><li>Code of Conduct</li><li>Contributing guidelines</li></ul></li><li>Continuous code quality and code coverage reporting using Sonarcloud</li><li>Automatic creation of issues with instructions how to pass all GitHub action workflows and integrate with services like Zenodo and Read the Docs</li><li>Instructions how to make package citable</li><li>FAIR software recommendation badge</li><li>Optional pre commit hook to catch lint errors early</li></ul>",
+   "identifier": "https://doi.org/10.5281/zenodo.14290341",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Effortlessly creating Python packages with good practices.",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "460.56 KB",
+   "url": "https://zenodo.org/records/14290341",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.14290357": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.14290357",
+   "@type": "https://schema.org/PresentationDigitalDocument",
+   "author": [
+    {
+     "@type": "Person",
+     "familyName": "Whybra",
+     "givenName": "Philip",
+     "name": "Whybra, Philip"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Packman",
+     "givenName": "Stephen",
+     "name": "Packman, Stephen"
+    }
+   ],
+   "contentSize": "16.69 MB",
+   "creator": [
+    {
+     "@type": "Person",
+     "familyName": "Whybra",
+     "givenName": "Philip",
+     "name": "Whybra, Philip"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Packman",
+     "givenName": "Stephen",
+     "name": "Packman, Stephen"
+    }
+   ],
+   "dateCreated": "2024-12-06T17:02:56.546642+00:00",
+   "dateModified": "2024-12-06T17:02:56.931252+00:00",
+   "datePublished": "2024-12-06",
+   "description": "<p>The Rainfall Rescue project was a remarkable effort to digitise historic UK monthly rainfall data. After scanning 66,000 pages of journals and weather logs dating back to the 17th century, the project, with the help of over 16,000 volunteers, transcribed 5.2 million observations stored in the Met Office National Meteorological Archive. This effort brought a wealth of historic data back to life.</p><p>Considering this newly recovered data, our project set out to create a comprehensive, fully traceable, <em>blended</em> monthly rainfall series for the UK that merged Rainfall Rescue with other primary sources, including MIDAS open (Met Office Integrated Data Archive System), which contains a large publicly available collection of UK mainland surface observations.</p><p>A key challenge when blending data sources is to <strong>avoid duplication</strong>. To tackle this, we developed efficient software to match combinations of gauge locations, station names and accumulated values. Once matched with certain criteria, we were able to extend back records of existing sites in our primary database, incorporating new data whilst preventing double counting.</p><p>As a Scientific Software Engineer (the Met Office equivalent of an RSE), I will present an overview of techniques and tooling we applied for this task, following the <em>Research Software Development Principles&nbsp;</em>to deliver <strong>maintainable</strong> and <strong>reproducible</strong> software. I will outline the methodologies and challenges of this work and emphasise steps we took to allow traceability and configurability. The preliminary results from this project have extended records for numerous sites, offering a richer monthly rainfall series to advance climate monitoring and research.</p><p><br></p>\nA recording of this session is available on YouTube: <a href=\"https://youtu.be/5MH7S1qL2IE\">https://youtu.be/5MH7S1qL2IE</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.14290357",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "A Data Downpour: Extending long-term UK climatological rainfall series by blending rescued historic data with current station sources.",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "16.69 MB",
+   "url": "https://zenodo.org/records/14290357",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.14290359": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.14290359",
+   "@type": "https://schema.org/CreativeWork",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0002-0035-6475",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-0035-6475"
+      }
+     ],
+     "familyName": "Chadwick",
+     "givenName": "Eli",
+     "name": "Chadwick, Eli"
+    },
+    {
+     "@id": "https://orcid.org/0000-0003-2705-1724",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-2705-1724"
+      }
+     ],
+     "familyName": "Yehudi",
+     "givenName": "Yo",
+     "name": "Yehudi, Yo"
+    },
+    {
+     "@id": "https://orcid.org/0000-0003-1766-456X",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-1766-456X"
+      }
+     ],
+     "familyName": "Hodges",
+     "givenName": "Toby",
+     "name": "Hodges, Toby"
+    }
+   ],
+   "contentSize": "579.91 KB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0002-0035-6475",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-0035-6475"
+      }
+     ],
+     "familyName": "Chadwick",
+     "givenName": "Eli",
+     "name": "Chadwick, Eli"
+    },
+    {
+     "@id": "https://orcid.org/0000-0003-2705-1724",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-2705-1724"
+      }
+     ],
+     "familyName": "Yehudi",
+     "givenName": "Yo",
+     "name": "Yehudi, Yo"
+    },
+    {
+     "@id": "https://orcid.org/0000-0003-1766-456X",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-1766-456X"
+      }
+     ],
+     "familyName": "Hodges",
+     "givenName": "Toby",
+     "name": "Hodges, Toby"
+    }
+   ],
+   "dateCreated": "2024-12-06T17:02:59.368012+00:00",
+   "dateModified": "2024-12-06T17:02:59.903857+00:00",
+   "datePublished": "2024-12-06",
+   "description": "<p><span>This session will bring together RSEs with an interest in equity, diversity, inclusion, and accessibility (EDIA) for discussions with an intersectional lens. We expressly invite anyone who comes from any background to share their stories, ideas, tips, or just a safe space, whether you're someone with one or more marginalised backgrounds or whether you're an Ally who wants to support others around you.&nbsp;</span></p><p><span>Our session will start with&nbsp;</span><span>quick</span><span>&nbsp;introductions, lightning talks, and pitches for breakout sessions, and we'll spend most of our time in smaller self-selected breakout groups, before reporting back as a larger group. In order to facilitate a safe space, we'll use the Chatham house rule (</span><a href=\"https://www.chathamhouse.org/about-us/chatham-house-rule\"><span>https://www.chathamhouse.org/about-us/chatham-house-rule</span></a><span>) to preserve anonymity of participants whilst still allowing reporting-back and future actions.&nbsp;</span></p><p><span>\ud83e\ude7c\ud83e\udd84\u267f\ufe0f\ud83c\udff3\ufe0f\u200d\ud83c\udf08\ud83e\udd44 Bring your unicorns, walking sticks, rainbows, or anything else you'd like to share and celebrate your identities with pride.&nbsp;</span></p>",
+   "identifier": "https://doi.org/10.5281/zenodo.14290359",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Intersectional EDIA and Allies: celebrating the highs and weathering the lows",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "579.91 KB",
+   "url": "https://zenodo.org/records/14290359",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.14290383": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.14290383",
+   "@type": "https://schema.org/CreativeWork",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0003-4312-2537",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-4312-2537"
+      }
+     ],
+     "familyName": "Cohen",
+     "givenName": "Jeremy",
+     "name": "Cohen, Jeremy"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Banerji",
+     "givenName": "Anita",
+     "name": "Banerji, Anita"
+    },
+    {
+     "@id": "https://orcid.org/0000-0001-6493-6850",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-6493-6850"
+      }
+     ],
+     "familyName": "Brown",
+     "givenName": "Louise",
+     "name": "Brown, Louise"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-1027-0165",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-1027-0165"
+      }
+     ],
+     "familyName": "Hardey",
+     "givenName": "Mariann (Maz)",
+     "name": "Hardey, Mariann (Maz)"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-1888-7098",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-1888-7098"
+      }
+     ],
+     "familyName": "Karmakharm",
+     "givenName": "Twin",
+     "name": "Karmakharm, Twin"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-1191-3492",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-1191-3492"
+      }
+     ],
+     "familyName": "O'Reilly",
+     "givenName": "Martin",
+     "name": "O'Reilly, Martin"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-3028-5292",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-3028-5292"
+      }
+     ],
+     "familyName": "Piatek",
+     "givenName": "Stefan",
+     "name": "Piatek, Stefan"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-1256-3375",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-1256-3375"
+      }
+     ],
+     "familyName": "Turner",
+     "givenName": "Heather",
+     "name": "Turner, Heather"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-2302-5476",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-2302-5476"
+      }
+     ],
+     "familyName": "Weinzierl",
+     "givenName": "Marion",
+     "name": "Weinzierl, Marion"
+    }
+   ],
+   "contentSize": "9.94 MB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0003-4312-2537",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-4312-2537"
+      }
+     ],
+     "familyName": "Cohen",
+     "givenName": "Jeremy",
+     "name": "Cohen, Jeremy"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Banerji",
+     "givenName": "Anita",
+     "name": "Banerji, Anita"
+    },
+    {
+     "@id": "https://orcid.org/0000-0001-6493-6850",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-6493-6850"
+      }
+     ],
+     "familyName": "Brown",
+     "givenName": "Louise",
+     "name": "Brown, Louise"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-1027-0165",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-1027-0165"
+      }
+     ],
+     "familyName": "Hardey",
+     "givenName": "Mariann (Maz)",
+     "name": "Hardey, Mariann (Maz)"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-1888-7098",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-1888-7098"
+      }
+     ],
+     "familyName": "Karmakharm",
+     "givenName": "Twin",
+     "name": "Karmakharm, Twin"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-1191-3492",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-1191-3492"
+      }
+     ],
+     "familyName": "O'Reilly",
+     "givenName": "Martin",
+     "name": "O'Reilly, Martin"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-3028-5292",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-3028-5292"
+      }
+     ],
+     "familyName": "Piatek",
+     "givenName": "Stefan",
+     "name": "Piatek, Stefan"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-1256-3375",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-1256-3375"
+      }
+     ],
+     "familyName": "Turner",
+     "givenName": "Heather",
+     "name": "Turner, Heather"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-2302-5476",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-2302-5476"
+      }
+     ],
+     "familyName": "Weinzierl",
+     "givenName": "Marion",
+     "name": "Weinzierl, Marion"
+    }
+   ],
+   "dateCreated": "2024-12-06T17:04:16.494686+00:00",
+   "dateModified": "2024-12-06T17:56:59.902961+00:00",
+   "datePublished": "2024-12-06",
+   "description": "<p>Have you ever wondered \"What can I, personally, do to make a difference?\" Are you keen to understand more about diversity and inclusion in the research software community? Maybe you have avoided Equity, Diversity, Inclusion and Accessibility (EDIA)-related activities and events because you don't feel that there's anything you can contribute? Do you want to help to support others and make the community more open, inclusive, welcoming and diverse? Whether any of the above resonate with you or not, we aim to ensure that this session will offer something practical, useful and interesting for you to take away.</p><p><br>The RSE community continues to develop and there is still much that we can do to make it more diverse, more inclusive and more accessible to people from a wide range of backgrounds and technical capabilities. As a community of people who help to solve research and technical challenges as a key part of our work, we know the value of different perspectives, ideas and approaches in supporting novel and effective solutions.</p><p><br>In this workshop, we'll hear from members of our community who are working to better understand and address EDIA challenges. We'll look at examples of practical approaches for helping to make a difference within your team or community, regardless of your role or level of experience. We'll also have various interactive activities, such as group discussions and an audience-led panel discussion, to help share ideas and experiences and provide practical options for developing a more diverse and inclusive community.</p>",
+   "funding": [
+    {
+     "funder": {
+      "@id": "0439y7842",
+      "@type": "Organization",
+      "name": "Engineering and Physical Sciences Research Council"
+     },
+     "name": "Sustainability and EDI (Equality, Diversity, and Inclusion) in the R Project (EP/V052128/1)",
+     "url": {
+      "identifier": "https://gtr.ukri.org/projects?ref=EP%2FV052128%2F1",
+      "scheme": "url"
+     }
+    }
+   ],
+   "identifier": "https://doi.org/10.5281/zenodo.14290383",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Practical diversity and inclusion for Research Technical Professionals: How you can help to make an impact",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "9.94 MB",
+   "url": "https://zenodo.org/records/14290383",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.14290385": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.14290385",
+   "@type": "https://schema.org/PresentationDigitalDocument",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0003-4066-8614",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-4066-8614"
+      }
+     ],
+     "familyName": "Wochner",
+     "givenName": "Pamela",
+     "name": "Wochner, Pamela"
+    },
+    {
+     "@type": "Person",
+     "familyName": "de Jong",
+     "givenName": "Jaap",
+     "name": "de Jong, Jaap"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Swinkels",
+     "givenName": "Bart",
+     "name": "Swinkels, Bart"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Hinnerichs",
+     "givenName": "Tilman",
+     "name": "Hinnerichs, Tilman"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Filat",
+     "givenName": "Nicolae",
+     "name": "Filat, Nicolae"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Gardos Reid",
+     "givenName": "Reuben",
+     "name": "Gardos Reid, Reuben"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Cicho\u0144",
+     "givenName": "Piotr",
+     "name": "Cicho\u0144, Piotr"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Hanou",
+     "givenName": "Issa",
+     "name": "Hanou, Issa"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Margirescu",
+     "givenName": "Tudor",
+     "name": "Margirescu, Tudor"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Janji\u0107",
+     "givenName": "Luka",
+     "name": "Janji\u0107, Luka"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Theunissen",
+     "givenName": "Lorenzo",
+     "name": "Theunissen, Lorenzo"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Bozhinov",
+     "givenName": "Ivan",
+     "name": "Bozhinov, Ivan"
+    },
+    {
+     "@id": "https://orcid.org/0000-0003-0915-8034",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-0915-8034"
+      }
+     ],
+     "familyName": "Duman\u010di\u0107",
+     "givenName": "Sebastijan",
+     "name": "Duman\u010di\u0107, Sebastijan"
+    }
+   ],
+   "contentSize": "9.06 MB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0003-4066-8614",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-4066-8614"
+      }
+     ],
+     "familyName": "Wochner",
+     "givenName": "Pamela",
+     "name": "Wochner, Pamela"
+    },
+    {
+     "@type": "Person",
+     "familyName": "de Jong",
+     "givenName": "Jaap",
+     "name": "de Jong, Jaap"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Swinkels",
+     "givenName": "Bart",
+     "name": "Swinkels, Bart"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Hinnerichs",
+     "givenName": "Tilman",
+     "name": "Hinnerichs, Tilman"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Filat",
+     "givenName": "Nicolae",
+     "name": "Filat, Nicolae"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Gardos Reid",
+     "givenName": "Reuben",
+     "name": "Gardos Reid, Reuben"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Cicho\u0144",
+     "givenName": "Piotr",
+     "name": "Cicho\u0144, Piotr"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Hanou",
+     "givenName": "Issa",
+     "name": "Hanou, Issa"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Margirescu",
+     "givenName": "Tudor",
+     "name": "Margirescu, Tudor"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Janji\u0107",
+     "givenName": "Luka",
+     "name": "Janji\u0107, Luka"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Theunissen",
+     "givenName": "Lorenzo",
+     "name": "Theunissen, Lorenzo"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Bozhinov",
+     "givenName": "Ivan",
+     "name": "Bozhinov, Ivan"
+    },
+    {
+     "@id": "https://orcid.org/0000-0003-0915-8034",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-0915-8034"
+      }
+     ],
+     "familyName": "Duman\u010di\u0107",
+     "givenName": "Sebastijan",
+     "name": "Duman\u010di\u0107, Sebastijan"
+    }
+   ],
+   "dateCreated": "2024-12-06T17:04:40.699718+00:00",
+   "dateModified": "2024-12-06T17:04:40.941123+00:00",
+   "datePublished": "2024-12-06",
+   "description": "<p>Wouldn't it be great if a computer could program itself? You simply tell it what you want, magic happens, and you have your program. While this is still a farfetched dream, here we will introduce you to Herb.jl, a Julia library that gets us a step closer to this big goal through program synthesis:&nbsp;the task of automatically generating programs from a given specification.<br><br>Herb.jl serves two main goals. First, it aims to provide a missing toolbox for developing new program synthesisers, which is currently missing in the community. Second, it aims to unify many different flavours of program synthesis under a joint framework, making existing program synthesisers easy to use on new problems.<br><br>In this talk we will give a high-level introduction to program synthesis. We will present Herb.jl and show how Julia facilitates the library development on one hand, but also algorithm speed and composability of the synthesis procedure.<br><br>We will also address the challenges of realising such a software project in an academic setting, where a mix of researchers, PhDs, students and RSEs contribute to the library.</p>\nA recording of this session is available on YouTube: <a href=\"https://youtu.be/HPnjDg77q-Y\">https://youtu.be/HPnjDg77q-Y</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.14290385",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Herb.jl: Teaching programs how to program",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "9.06 MB",
+   "url": "https://zenodo.org/records/14290385",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.14290394": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.14290394",
+   "@type": "https://schema.org/PresentationDigitalDocument",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0002-8503-2698",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-8503-2698"
+      }
+     ],
+     "familyName": "Seip",
+     "givenName": "Oscar",
+     "name": "Seip, Oscar"
+    }
+   ],
+   "contentSize": "2.3 MB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0002-8503-2698",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-8503-2698"
+      }
+     ],
+     "familyName": "Seip",
+     "givenName": "Oscar",
+     "name": "Seip, Oscar"
+    }
+   ],
+   "dateCreated": "2024-12-06T17:05:00.294166+00:00",
+   "dateModified": "2024-12-06T17:05:00.624341+00:00",
+   "datePublished": "2024-12-06",
+   "description": "<p><span>In the ever-evolving landscape of research, software sustainability stands as a cornerstone for progress. The Software Sustainability Institute (SSI) is at the forefront of this mission, advocating for the recognition of software's pivotal role and championing better practices in its development and usage. Central to the SSI's activities is its Fellowship Programme, which is aimed at cultivating a community of ambassadors who champion good computational practices across diverse research domains. Through the Fellowship Programme, professionals are empowered to drive sustainable software practices forward, fostering collaborations and innovations that transcend disciplinary boundaries. In this presentation, I'll delve deeper into the Fellowship Programme, outlining its objectives, discussing its impact, and providing insights on the application process. Furthermore, I'll shed light on the recently launched Mentorship Programme, which is designed to enhance the impact and leadership skills of our Fellows.</span></p>\nA recording of this session is available on YouTube: <a href=\"https://youtu.be/MCcQHMkps3c\">https://youtu.be/MCcQHMkps3c</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.14290394",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Empowering Ambassadors of Good Practice: The Software Sustainability Institute Fellowship Programme",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "2.3 MB",
+   "url": "https://zenodo.org/records/14290394",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.14290396": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.14290396",
+   "@type": "https://schema.org/CreativeWork",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0002-2269-3894",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-2269-3894"
+      }
+     ],
+     "familyName": "Nenadic",
+     "givenName": "Aleksandra",
+     "name": "Nenadic, Aleksandra"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Theodorakis",
+     "givenName": "Dimitrios",
+     "name": "Theodorakis, Dimitrios"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Grylls",
+     "givenName": "Pip",
+     "name": "Grylls, Pip"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Sauze",
+     "givenName": "Colin",
+     "name": "Sauze, Colin"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Hogan",
+     "givenName": "Emma",
+     "name": "Hogan, Emma"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Craddock",
+     "givenName": "Matt",
+     "name": "Craddock, Matt"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Wood",
+     "givenName": "Chris",
+     "name": "Wood, Chris"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Hodges",
+     "givenName": "Toby",
+     "name": "Hodges, Toby"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Thiele",
+     "givenName": "Jan Philipp",
+     "name": "Thiele, Jan Philipp"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Konovalov",
+     "givenName": "Olexandr",
+     "name": "Konovalov, Olexandr"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Herrera",
+     "givenName": "Juan",
+     "name": "Herrera, Juan"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Goel",
+     "givenName": "Aman",
+     "name": "Goel, Aman"
+    }
+   ],
+   "contentSize": "259.88 KB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0002-2269-3894",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-2269-3894"
+      }
+     ],
+     "familyName": "Nenadic",
+     "givenName": "Aleksandra",
+     "name": "Nenadic, Aleksandra"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Theodorakis",
+     "givenName": "Dimitrios",
+     "name": "Theodorakis, Dimitrios"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Grylls",
+     "givenName": "Pip",
+     "name": "Grylls, Pip"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Sauze",
+     "givenName": "Colin",
+     "name": "Sauze, Colin"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Hogan",
+     "givenName": "Emma",
+     "name": "Hogan, Emma"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Craddock",
+     "givenName": "Matt",
+     "name": "Craddock, Matt"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Wood",
+     "givenName": "Chris",
+     "name": "Wood, Chris"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Hodges",
+     "givenName": "Toby",
+     "name": "Hodges, Toby"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Thiele",
+     "givenName": "Jan Philipp",
+     "name": "Thiele, Jan Philipp"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Konovalov",
+     "givenName": "Olexandr",
+     "name": "Konovalov, Olexandr"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Herrera",
+     "givenName": "Juan",
+     "name": "Herrera, Juan"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Goel",
+     "givenName": "Aman",
+     "name": "Goel, Aman"
+    }
+   ],
+   "dateCreated": "2024-12-06T17:05:03.568843+00:00",
+   "dateModified": "2024-12-06T17:05:03.881570+00:00",
+   "datePublished": "2024-12-06",
+   "description": "<p><span>A community building session for a range of people who share an interest or are actively working in the area of <span>research software training</span> and professional development of RSEs. We are looking to review the work that has been already done, and explore the priorities around training needs. We will define a roadmap of activities for a potential SIG, and how the group could leverage the support of the RSE Society.</span></p><p><span>We will explore multiple existing strands of training foci within the community, identify what the main strands are, scope those different strands and attempt to find effort within the community for taking the lead on them.</span></p><p><br></p>",
+   "identifier": "https://doi.org/10.5281/zenodo.14290396",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "RSE training and professional development BoF",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "259.88 KB",
+   "url": "https://zenodo.org/records/14290396",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.14290398": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.14290398",
+   "@type": "https://schema.org/PresentationDigitalDocument",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0001-6044-164X",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-6044-164X"
+      }
+     ],
+     "familyName": "Madge",
+     "givenName": "Jim",
+     "name": "Madge, Jim"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Craddock",
+     "givenName": "Matthew",
+     "name": "Craddock, Matthew"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-2856-9413",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-2856-9413"
+      }
+     ],
+     "familyName": "Robinson",
+     "givenName": "James",
+     "name": "Robinson, James"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-0170-9009",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-0170-9009"
+      }
+     ],
+     "familyName": "Sarmiento Perez",
+     "givenName": "David",
+     "name": "Sarmiento Perez, David"
+    },
+    {
+     "@id": "https://orcid.org/0000-0003-1029-1510",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-1029-1510"
+      }
+     ],
+     "familyName": "Sood",
+     "givenName": "Hari",
+     "name": "Sood, Hari"
+    },
+    {
+     "@type": "Person",
+     "familyName": "O'Reilly",
+     "givenName": "Martin",
+     "name": "O'Reilly, Martin"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Whitaker",
+     "givenName": "Kirstie",
+     "name": "Whitaker, Kirstie"
+    }
+   ],
+   "contentSize": "11.56 MB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0001-6044-164X",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-6044-164X"
+      }
+     ],
+     "familyName": "Madge",
+     "givenName": "Jim",
+     "name": "Madge, Jim"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Craddock",
+     "givenName": "Matthew",
+     "name": "Craddock, Matthew"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-2856-9413",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-2856-9413"
+      }
+     ],
+     "familyName": "Robinson",
+     "givenName": "James",
+     "name": "Robinson, James"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-0170-9009",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-0170-9009"
+      }
+     ],
+     "familyName": "Sarmiento Perez",
+     "givenName": "David",
+     "name": "Sarmiento Perez, David"
+    },
+    {
+     "@id": "https://orcid.org/0000-0003-1029-1510",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-1029-1510"
+      }
+     ],
+     "familyName": "Sood",
+     "givenName": "Hari",
+     "name": "Sood, Hari"
+    },
+    {
+     "@type": "Person",
+     "familyName": "O'Reilly",
+     "givenName": "Martin",
+     "name": "O'Reilly, Martin"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Whitaker",
+     "givenName": "Kirstie",
+     "name": "Whitaker, Kirstie"
+    }
+   ],
+   "dateCreated": "2024-12-06T17:05:32.611983+00:00",
+   "dateModified": "2024-12-06T17:05:32.931823+00:00",
+   "datePublished": "2024-12-06",
+   "description": "<p>How can we achieve the right balance between security and productivity in research with sensitive data?</p><p>The world is awash with data that can be used to provide insights that benefit society. However, much of this data is effectively unavailable for use by researchers due to privacy concerns.</p><p>Unlocking access to this data requires building trust with the custodians who safeguard the data and with society as a whole. Traditionally, this trust has been secured by a \"security maximalist\" approach, either by design, or through excessive caution.</p><p>Here, we share the lessons of 6 years of working with over 50 data providers to support access to sensitive data for research under a flexible framework of information governance and technical controls.<br><br>We've built an open source information governance framework and reproducibly-deployable, cloud-based Trusted Research Environment (TRE).</p><p>In this talk we discuss:<br>- Making governance and security controls explainable to data risk holders<br>- Using a tiered risk model to help achieve shared consensus<br>- Supporting researcher effectiveness<br>- Where security and usability _don't_ end up being a trade-off<br>- The things you *don't* need in a locked-down environment<br>- The value of sharing governance models and TRE design choices openly<br>- The power of collaborating as a community to address shared challenges<br><br>Drawing on our experience, we will set out what a good balance between competing concerns looks like, what we do differently to other TREs, and how you can get involved with both our work and the wider TRE community.</p>\nA recording of this session is available on YouTube: <a href=\"https://youtu.be/NIxLxSIoAkw\">https://youtu.be/NIxLxSIoAkw</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.14290398",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Building a Secure and Productive TRE: How I Learned to Stop Worrying and Proxy PyPI",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "11.56 MB",
+   "url": "https://zenodo.org/records/14290398",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.14290414": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.14290414",
+   "@type": "https://schema.org/PresentationDigitalDocument",
+   "author": [
+    {
+     "@type": "Person",
+     "familyName": "Luo",
+     "givenName": "Ken",
+     "name": "Luo, Ken"
+    }
+   ],
+   "contentSize": "4.02 MB",
+   "creator": [
+    {
+     "@type": "Person",
+     "familyName": "Luo",
+     "givenName": "Ken",
+     "name": "Luo, Ken"
+    }
+   ],
+   "dateCreated": "2024-12-06T17:06:27.792561+00:00",
+   "dateModified": "2024-12-06T17:06:28.078907+00:00",
+   "datePublished": "2024-12-06",
+   "description": "<p>Scientific discoveries often hinge on synthesizing decades of research, a task that potentially outstrips human information processing capacities. Large language models (LLMs) offer a solution. LLMs trained on the vast scientific literature could potentially integrate noisy yet interrelated findings to forecast novel results better than human experts. To evaluate this possibility, we created BrainBench, a forward-looking benchmark for predicting neuroscience results. We find that LLMs surpass experts in predicting experimental outcomes. BrainGPT, an LLM we tuned on the neuroscience literature, performed better yet. Like human experts, when LLMs were confident in their predictions, they were more likely to be correct, which presages a future where humans and LLMs team together to make discoveries. Our approach is not neuroscience-specific and is transferable to other knowledge-intensive endeavours. This work was supported by Microsoft, made possible through using ND A100 v4 series virtual machines on Microsoft Azure.</p>\nA recording of this session is available on YouTube: <a href=\"https://youtu.be/cuL5HVy8eAA\">https://youtu.be/cuL5HVy8eAA</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.14290414",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Large language models surpass human experts in predicting neuroscience results",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "4.02 MB",
+   "url": "https://zenodo.org/records/14290414",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.14290426": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.14290426",
+   "@type": "https://schema.org/CreativeWork",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0003-1766-456X",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-1766-456X"
+      }
+     ],
+     "familyName": "Hodges",
+     "givenName": "Toby",
+     "name": "Hodges, Toby"
+    }
+   ],
+   "contentSize": "730.96 KB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0003-1766-456X",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-1766-456X"
+      }
+     ],
+     "familyName": "Hodges",
+     "givenName": "Toby",
+     "name": "Hodges, Toby"
+    }
+   ],
+   "dateCreated": "2024-12-06T17:06:45.428439+00:00",
+   "dateModified": "2024-12-06T17:06:46.017820+00:00",
+   "datePublished": "2024-12-06",
+   "description": "<p><a href=\"https://carpentries.org/\" target=\"_blank\" rel=\"noopener\">The Carpentries</a> is a community building global capacity in essential data and computational skills for conducting efficient, open, and reproducible research. In addition to certified Instructors teaching <a href=\"https://datacarpentry.org/\" target=\"_blank\" rel=\"noopener\">Data Carpentry</a>, <a href=\"https://librarycarpentry.org/\" target=\"_blank\" rel=\"noopener\">Library Carpentry</a>, and <a href=\"https://software-carpentry.org/\" target=\"_blank\" rel=\"noopener\">Software Carpentry</a> workshops around the world, the community also includes many people contributing to and maintaining Open Source lessons.</p><p>Recent years have seen enormous growth in the number and diversity of <a href=\"https://carpentries.org/community-lessons/\" target=\"_blank\" rel=\"noopener\">lessons the community is creating</a>, including many teaching skills and concepts essential to Research Software Engineering: software packaging and publication, environment and workflow management, containerised computing, etc. As this curriculum community has developed, demand has been growing for training opportunities, teaching how to design and develop Open Source curriculum effectively and in collaboration with others.</p><p>A new program launched in 2023, <a href=\"https://carpentries.github.io/lesson-development-training/\" target=\"_blank\" rel=\"noopener\">The Carpentries Collaborative Lesson Development Training</a> teaches good practices in lesson design and development, and open source collaboration skills, using <a href=\"https://carpentries.github.io/workbench/\" target=\"_blank\" rel=\"noopener\">The Carpentries Workbench</a>, an Open Source infrastructure for building accessible lesson websites.</p><p>As the discipline of Research Software Engineering continues to develop and mature, there is an increasing need for high-quality, Open Source and community-maintained training, and for the expertise to develop those resources. This poster will provide an overview of the training, explain how it meets this need, and describe how it fits into The Carpentries ecosystem for lesson development. It will also explain how RSEs can enroll in the training, and give examples of lesson projects that have benefited from it already.</p><p><br></p>\nA recording of this session is available on YouTube: <a href=\"https://youtu.be/MjhhCI0GOU8\">https://youtu.be/MjhhCI0GOU8</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.14290426",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Collaborative Lesson Development Training for RSEs",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "730.96 KB",
+   "url": "https://zenodo.org/records/14290426",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.14290428": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.14290428",
+   "@type": "https://schema.org/PresentationDigitalDocument",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0003-4420-0656",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-4420-0656"
+      }
+     ],
+     "familyName": "Dasgupta",
+     "givenName": "Abhishek",
+     "name": "Dasgupta, Abhishek"
+    }
+   ],
+   "contentSize": "116.07 KB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0003-4420-0656",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-4420-0656"
+      }
+     ],
+     "familyName": "Dasgupta",
+     "givenName": "Abhishek",
+     "name": "Dasgupta, Abhishek"
+    }
+   ],
+   "dateCreated": "2024-12-06T17:06:48.090386+00:00",
+   "dateModified": "2024-12-06T17:06:48.499210+00:00",
+   "datePublished": "2024-12-06",
+   "description": "<p><span><span>In this walkthrough, take your Python testing skills to the next level. Tired of waiting for network requests, writing millions of edge cases and copy pasting outputs for testing? This walkthrough is for you. We will cover mocking external libraries and HTTP calls, property based testing, and using a snapshot testing library to make writing tests easier, faster and more fun!</span></span><span></span></p><ul><li><div><span>Mocking libraries allows us to test a code interface without requiring the underlying code to be run. This can be useful in testing databases and network requests without having to actually setup a database, or be connected to the Internet.</span></div></li><li><div><span>Property based testing checks that a particular property is satisfied by the code. Rather than list specific instances of a property, property based testing frameworks allow you to describe the property and (possibly) find counterexamples.</span></div></li><li><div><span>Snapshot based testing is useful for regression tests - to capture the output of a system at a particular state and ensure that it does not change. While snapshot based testing can be emulated using the standard Python library, it can be cumbersome to manually keep track of outputs. Snapshot testing libraries help with this.</span></div></li></ul>\nA recording of this session is available on YouTube: <a href=\"https://youtu.be/ozOEXz7G0p4\">https://youtu.be/ozOEXz7G0p4</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.14290428",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Advanced Python Testing - mocking, property based testing, snapshot testing",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "116.07 KB",
+   "url": "https://zenodo.org/records/14290428",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.14290430": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.14290430",
+   "@type": "https://schema.org/CreativeWork",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0003-2190-5258",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-2190-5258"
+      }
+     ],
+     "familyName": "Pringle",
+     "givenName": "Kirsty",
+     "name": "Pringle, Kirsty"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-9135-1345",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-9135-1345"
+      }
+     ],
+     "familyName": "Lannelongue",
+     "givenName": "Lo\u00efc",
+     "name": "Lannelongue, Lo\u00efc"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Turner",
+     "givenName": "Andy",
+     "name": "Turner, Andy"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Goel",
+     "givenName": "Surbhi",
+     "name": "Goel, Surbhi"
+    },
+    {
+     "@id": "https://orcid.org/0000-0001-5368-9217",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-5368-9217"
+      }
+     ],
+     "familyName": "Sauze",
+     "givenName": "Colin",
+     "name": "Sauze, Colin"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Schmidt",
+     "givenName": "Peter",
+     "name": "Schmidt, Peter"
+    }
+   ],
+   "contentSize": "27.22 MB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0003-2190-5258",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-2190-5258"
+      }
+     ],
+     "familyName": "Pringle",
+     "givenName": "Kirsty",
+     "name": "Pringle, Kirsty"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-9135-1345",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-9135-1345"
+      }
+     ],
+     "familyName": "Lannelongue",
+     "givenName": "Lo\u00efc",
+     "name": "Lannelongue, Lo\u00efc"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Turner",
+     "givenName": "Andy",
+     "name": "Turner, Andy"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Goel",
+     "givenName": "Surbhi",
+     "name": "Goel, Surbhi"
+    },
+    {
+     "@id": "https://orcid.org/0000-0001-5368-9217",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-5368-9217"
+      }
+     ],
+     "familyName": "Sauze",
+     "givenName": "Colin",
+     "name": "Sauze, Colin"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Schmidt",
+     "givenName": "Peter",
+     "name": "Schmidt, Peter"
+    }
+   ],
+   "dateCreated": "2024-12-06T17:08:33.495075+00:00",
+   "dateModified": "2024-12-06T17:08:34.100165+00:00",
+   "datePublished": "2024-12-06",
+   "description": "<p><span>Due to the urgency of the climate crisis, there is a pressing need to reduce the environmental impact of research. &nbsp;To achieve significant reductions, culture change is required across the entire research landscape, including across the research software community. &nbsp;Research software contributes to the environmental impact of research, but can research software engineers play a key role in helping to adapt to minimise &nbsp;this environmental impact? &nbsp;Would placing RSEs at the core of net-zero roadmaps for digital research infrastructures help the transition?</span></p><p><br></p><p><span>In this session we will outline the scale of the problem and introduce a number of projects that are aiming to address it (including tools, certification, best practices). &nbsp;We will introduce a few different ways to get involved including a new Special Interest Group on \"Green RSEs\" (affiliated with SocRSE) and a wider ESCS community for Environmentally Sustainable Computational Science.&nbsp;</span></p><p><br></p><p><span>During the session, we will work together to draft a \"green research software roadmap\" which sets out our commitment to addressing the topic and helps to identify what the community feels is required to make the urgent progress required. &nbsp;Development of this roadmap will help us to identify the key priority areas and start to develop plans to address them. &nbsp;</span></p><p><br></p><p><span>By bringing a diverse range of voices and opinions together to discuss the next steps in open discussion, we aim to produce an informed roadmap and start to build a community of practice around this vital topic.&nbsp;</span></p><p><br></p>\nA recording of this session is available on YouTube: <a href=\"https://youtu.be/qo6b-rijP4I\">https://youtu.be/qo6b-rijP4I</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.14290430",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Green RSEs? Building a community to reduce the environmental impacts of research software.",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "27.22 MB",
+   "url": "https://zenodo.org/records/14290430",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.14290449": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.14290449",
+   "@type": "https://schema.org/CreativeWork",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0002-7458-8092",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-7458-8092"
+      }
+     ],
+     "familyName": "Sridhar",
+     "givenName": "Sundaresan",
+     "name": "Sridhar, Sundaresan"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Hakosalo",
+     "givenName": "Jussi",
+     "name": "Hakosalo, Jussi"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Buxton",
+     "givenName": "Peter",
+     "name": "Buxton, Peter"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Wood",
+     "givenName": "Jonathan",
+     "name": "Wood, Jonathan"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Edwards",
+     "givenName": "Joel",
+     "name": "Edwards, Joel"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Varje",
+     "givenName": "Jari",
+     "name": "Varje, Jari"
+    }
+   ],
+   "contentSize": "779.5 KB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0002-7458-8092",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-7458-8092"
+      }
+     ],
+     "familyName": "Sridhar",
+     "givenName": "Sundaresan",
+     "name": "Sridhar, Sundaresan"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Hakosalo",
+     "givenName": "Jussi",
+     "name": "Hakosalo, Jussi"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Buxton",
+     "givenName": "Peter",
+     "name": "Buxton, Peter"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Wood",
+     "givenName": "Jonathan",
+     "name": "Wood, Jonathan"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Edwards",
+     "givenName": "Joel",
+     "name": "Edwards, Joel"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Varje",
+     "givenName": "Jari",
+     "name": "Varje, Jari"
+    }
+   ],
+   "dateCreated": "2024-12-06T17:09:19.264512+00:00",
+   "dateModified": "2024-12-06T17:09:19.623533+00:00",
+   "datePublished": "2024-12-06",
+   "description": "<p><span>Magnetic confinement devices are a promising path to achieve controlled fusion, where plasma, the fourth state of matter, is contained by magnetic fields and heated to extreme temperatures. A comprehensive set of diagnostic systems is essential to generate and control&nbsp;the plasma and sustain fusion reactions. The analyses of the data produced must be deployed in a specific order, considering potential interdependencies and the availability of raw data. The ST40 tokamak, operated by Tokamak Energy Ltd in Oxfordshire,&nbsp;</span><span>United Kingdom</span><span>, achieved a milestone by reaching 100 million Kelvin ion&nbsp;temperature<span><sup>[</sup></span><span><sup>1]</sup></span></span><span><span>&nbsp;</span></span><span>, marking a significant breakthrough for spherical tokamaks and highlighting the role of the private sector in fusion energy research.&nbsp;</span></p><p><span>In this poster, the Post Pulse Analysis Chain (PPAC) responsible for inter-pulse diagnostic data analysis of ST40 is discussed. PPAC executes over 20 analysis scripts w</span><span>ritten in Python, MATLAB, Fortran, and IDL and is managed by SLURM workload manager<sup>[</sup><sup>2</sup></span><span></span><span><a href=\"#_msocom_4\" name=\"_msoanchor_4\"></a></span><sup><span>]</span></sup><span>&nbsp;to deal with inter-dependencies and resource allocation. The experimental data is stored in a centralized database called MDSplus<span><sup>[</sup></span><span><sup>3<span>]</span></sup></span><span>, accessible to anyone within Tokamak Energy's network. The poster also gives an overview of various diagnostic analyses and explains the workflow organization, discussing data storage and retrieval strategies in the&nbsp;</span></span><span>MDSplus system, and code deployment, showcasing the effectiveness of PPAC for informed experimental operation.</span><span></span><span></span><br></p><p><span></span></p>\nA recording of this session is available on YouTube: <a href=\"https://youtu.be/MjhhCI0GOU8\">https://youtu.be/MjhhCI0GOU8</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.14290449",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Optimizing Diagnostic Analysis Chain and Data Storage System in the ST40 fusion device",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "779.5 KB",
+   "url": "https://zenodo.org/records/14290449",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.14290451": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.14290451",
+   "@type": "https://schema.org/CreativeWork",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0002-6711-6345",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-6711-6345"
+      }
+     ],
+     "familyName": "Jaffa",
+     "givenName": "Sarah",
+     "name": "Jaffa, Sarah"
+    }
+   ],
+   "contentSize": "31.59 MB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0002-6711-6345",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-6711-6345"
+      }
+     ],
+     "familyName": "Jaffa",
+     "givenName": "Sarah",
+     "name": "Jaffa, Sarah"
+    }
+   ],
+   "dateCreated": "2024-12-06T17:09:35.038018+00:00",
+   "dateModified": "2024-12-06T17:09:35.469396+00:00",
+   "datePublished": "2024-12-06",
+   "description": "<p>Research software projects are incredibly varied - in the number and skill level of people working on them, the time and budget constraints, and the nature of collaboration with the researchers. Each project has different communication needs, schedules and challenges.&nbsp;</p><p><br></p><p>In order to manage a project effectively the project lead has to take all these things into consideration when deciding what tools and processes to put in place to help the project run smoothly, but very few RSEs have training in formal project management, and even fewer in multiple management paradigms.</p><p>In this session we hope to gather people who have experience managing or want to learn to manage RSE projects to share their experiences and foster a network of knowledge-sharing to improve project management for everyone. </p><p><br></p>\nA recording of this session is available on YouTube: <a href=\"https://youtu.be/vP9k8mAXod4\">https://youtu.be/vP9k8mAXod4</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.14290451",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Project Management in Research Software - People and Processes",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "31.59 MB",
+   "url": "https://zenodo.org/records/14290451",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.14290453": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.14290453",
+   "@type": "https://schema.org/CreativeWork",
+   "author": [
+    {
+     "@type": "Person",
+     "familyName": "Hawes",
+     "givenName": "Thomas",
+     "name": "Hawes, Thomas"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Tata",
+     "givenName": "Linus",
+     "name": "Tata, Linus"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Berrisford",
+     "givenName": "Liam",
+     "name": "Berrisford, Liam"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Olivier",
+     "givenName": "Ricky",
+     "name": "Olivier, Ricky"
+    }
+   ],
+   "contentSize": "137.75 KB",
+   "creator": [
+    {
+     "@type": "Person",
+     "familyName": "Hawes",
+     "givenName": "Thomas",
+     "name": "Hawes, Thomas"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Tata",
+     "givenName": "Linus",
+     "name": "Tata, Linus"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Berrisford",
+     "givenName": "Liam",
+     "name": "Berrisford, Liam"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Olivier",
+     "givenName": "Ricky",
+     "name": "Olivier, Ricky"
+    }
+   ],
+   "dateCreated": "2024-12-06T17:09:37.884753+00:00",
+   "dateModified": "2024-12-06T17:50:31.582719+00:00",
+   "datePublished": "2024-12-06",
+   "description": "<div><span>This workshop will&nbsp;</span><span>provide an introduction to</span><span>&nbsp;test-driven development</span><span>&nbsp;(TDD)</span><span>,&nbsp;</span>a practice that involves writing test code before production code, as a way to guide development and inform the design of software. TDD has grown in popularity in industry over the last couple of decades, with proponents arguing that it leads to robust software that is easier and safer to change. The aim of this workshop is to give people who are curious about TDD, or those who have perhaps dabbled with it a bit, a chance to practice it in a guided setting. Along the way we will highlight what we consider to be some of the benefits it offers, informed by personal experience of employing it on projects. The workshop will be delivered through a combination of short talks, a question-and-answer session, live-coding and an exercise for participants, using Python and the Pytest testing framework.</div>",
+   "funding": [
+    {
+     "funder": {
+      "@id": "0439y7842",
+      "@type": "Organization",
+      "name": "Engineering and Physical Sciences Research Council"
+     },
+     "name": "Uncertainty Quantification at the Exascale - EXA-UQ (EP/W007886/1)"
+    }
+   ],
+   "identifier": "https://doi.org/10.5281/zenodo.14290453",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "An Introduction to Test-Driven Development",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "137.75 KB",
+   "url": "https://zenodo.org/records/14290453",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.14290470": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.14290470",
+   "@type": "https://schema.org/PresentationDigitalDocument",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0003-2172-5265",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-2172-5265"
+      }
+     ],
+     "familyName": "Padgham",
+     "givenName": "Mark",
+     "name": "Padgham, Mark"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-2136-0000",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-2136-0000"
+      }
+     ],
+     "familyName": "Ross",
+     "givenName": "Noam",
+     "name": "Ross, Noam"
+    }
+   ],
+   "contentSize": "8.73 MB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0003-2172-5265",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-2172-5265"
+      }
+     ],
+     "familyName": "Padgham",
+     "givenName": "Mark",
+     "name": "Padgham, Mark"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-2136-0000",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-2136-0000"
+      }
+     ],
+     "familyName": "Ross",
+     "givenName": "Noam",
+     "name": "Ross, Noam"
+    }
+   ],
+   "dateCreated": "2024-12-06T17:10:06.590386+00:00",
+   "dateModified": "2024-12-06T17:10:07.029439+00:00",
+   "datePublished": "2024-12-06",
+   "description": "<p>Research software is commonly developed by an internal \"core\" set of people, and often funded by grants with defined end dates. &nbsp;Research software which survives often does so through being adopted and maintained by broader communities beyond that initial core. &nbsp;Community engagement is thus vital to the success of research software. &nbsp;rOpenSci is an organization dedicated to \"*Transforming science through open data, software &amp; reproducibility*,\" and does so through actively nurturing a large and diverse community of research software authors and users. &nbsp;One of our primary activities is peer review for software in the R computer language, which has been running for almost 10 years. &nbsp;A recent large, multi-year project expanded the scope of peer review to include statistical software, the primary focus of the R language itself. &nbsp;This project was led and coordinated by our own core set of rOpenSci people, resulting in a comprehensive system for documenting and assessing statistical software. &nbsp;As with research software, we will best ensure the long-term survival and relevance of our system through fostering a transition towards community-led maintenance. &nbsp;This talk will describe challenges and successes in our efforts to engage and expand our community to support our statistical software system, and will draw important parallels with the abiding importance of community engagement in research software development.</p>\nA recording of this session is available on YouTube: <a href=\"https://youtu.be/7H4FCpZa3w8\">https://youtu.be/7H4FCpZa3w8</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.14290470",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "rOpenSci Statistical Software Peer Review: The importance and challenge of community engagement.",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "8.73 MB",
+   "url": "https://zenodo.org/records/14290470",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.14649808": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.14649808",
+   "@type": "https://schema.org/ScholarlyArticle",
+   "author": [
+    {
+     "@type": "Organization",
+     "affiliation": [
+      {
+       "@id": "https://ror.org/03angcq70",
+       "@type": "Organization",
+       "name": "University of Birmingham"
+      }
+     ],
+     "familyName": "Research Software Group, Advanced Research Computing",
+     "name": "Research Software Group, Advanced Research Computing"
+    }
+   ],
+   "contentSize": "19.76 MB",
+   "creator": [
+    {
+     "@type": "Organization",
+     "affiliation": [
+      {
+       "@id": "https://ror.org/03angcq70",
+       "@type": "Organization",
+       "name": "University of Birmingham"
+      }
+     ],
+     "familyName": "Research Software Group, Advanced Research Computing",
+     "name": "Research Software Group, Advanced Research Computing"
+    }
+   ],
+   "dateCreated": "2025-01-16T11:25:52.553980+00:00",
+   "dateModified": "2025-01-16T11:25:52.851703+00:00",
+   "datePublished": "2025-01-15",
+   "description": "<p>University of Birmingham, UK, Advanced Research Computing, Research Software Group, Annual Report 2024.</p>",
+   "identifier": "https://doi.org/10.5281/zenodo.14649808",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "University of Birmingham Research Software Group Annual Report 2024",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "19.76 MB",
+   "url": "https://zenodo.org/records/14649808",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.14800242": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.14800242",
+   "@type": "https://schema.org/ScholarlyArticle",
+   "author": [
+    {
+     "@type": "Organization",
+     "affiliation": [
+      {
+       "@id": "https://ror.org/01kj2bm70",
+       "@type": "Organization",
+       "name": "Newcastle University"
+      }
+     ],
+     "familyName": "Research Software Engineering Team",
+     "name": "Research Software Engineering Team"
+    }
+   ],
+   "contentSize": "18.01 MB",
+   "creator": [
+    {
+     "@type": "Organization",
+     "affiliation": [
+      {
+       "@id": "https://ror.org/01kj2bm70",
+       "@type": "Organization",
+       "name": "Newcastle University"
+      }
+     ],
+     "familyName": "Research Software Engineering Team",
+     "name": "Research Software Engineering Team"
+    }
+   ],
+   "dateCreated": "2025-02-05T15:43:14.436067+00:00",
+   "dateModified": "2025-02-05T15:43:14.629042+00:00",
+   "datePublished": "2021-01",
+   "identifier": "https://doi.org/10.5281/zenodo.14800242",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Newcastle University Research Software Engineering Annual Report 2020",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "18.01 MB",
+   "url": "https://zenodo.org/records/14800242"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.14800255": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.14800255",
+   "@type": "https://schema.org/ScholarlyArticle",
+   "author": [
+    {
+     "@type": "Organization",
+     "affiliation": [
+      {
+       "@id": "https://ror.org/01kj2bm70",
+       "@type": "Organization",
+       "name": "Newcastle University"
+      }
+     ],
+     "familyName": "Research Software Engineering Team",
+     "name": "Research Software Engineering Team"
+    }
+   ],
+   "contentSize": "14.11 MB",
+   "creator": [
+    {
+     "@type": "Organization",
+     "affiliation": [
+      {
+       "@id": "https://ror.org/01kj2bm70",
+       "@type": "Organization",
+       "name": "Newcastle University"
+      }
+     ],
+     "familyName": "Research Software Engineering Team",
+     "name": "Research Software Engineering Team"
+    }
+   ],
+   "dateCreated": "2025-02-05T15:43:17.632717+00:00",
+   "dateModified": "2025-02-05T15:43:17.840336+00:00",
+   "datePublished": "2022-01",
+   "identifier": "https://doi.org/10.5281/zenodo.14800255",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Newcastle University Research Software Engineering Annual Report 2021",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "14.11 MB",
+   "url": "https://zenodo.org/records/14800255"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.14878665": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.14878665",
+   "@type": "https://schema.org/ScholarlyArticle",
+   "author": [
+    {
+     "@id": "https://orcid.org/0009-0000-9933-8922",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@id": "https://ror.org/039t4wk02",
+       "@type": "Organization",
+       "name": "L3S Research Center"
+      }
+     ],
+     "familyName": "Wittenborg",
+     "givenName": "Tim",
+     "name": "Wittenborg, Tim"
+    },
+    {
+     "@id": "https://orcid.org/0000-0003-1028-1670",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@id": "https://ror.org/000h6jb29",
+       "@type": "Organization",
+       "name": "Helmholtz Centre for Environmental Research"
+      }
+     ],
+     "familyName": "Gey",
+     "givenName": "Ronny",
+     "name": "Gey, Ronny"
+    },
+    {
+     "@id": "https://orcid.org/0000-0001-5336-6899",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@id": "https://ror.org/04aj4c181",
+       "@type": "Organization",
+       "name": "Technische Informationsbibliothek (TIB)"
+      }
+     ],
+     "familyName": "Karras",
+     "givenName": "Oliver",
+     "name": "Karras, Oliver"
+    },
+    {
+     "@id": "https://orcid.org/0000-0001-9488-1870",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@id": "https://ror.org/0387prb75",
+       "@type": "Organization",
+       "name": "FIZ Karlsruhe \u2013 Leibniz Institute for Information Infrastructure"
+      }
+     ],
+     "familyName": "Mietchen",
+     "givenName": "Daniel",
+     "name": "Mietchen, Daniel"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-1173-9228",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@id": "https://ror.org/01hcx6992",
+       "@type": "Organization",
+       "name": "Humboldt-Universit\u00e4t zu Berlin"
+      }
+     ],
+     "familyName": "Struck",
+     "givenName": "Alexander",
+     "name": "Struck, Alexander"
+    }
+   ],
+   "citation": [
+    {
+     "@id": "https://doi.org/10.5281/zenodo.14878608",
+     "@type": "ScholarlyArticle"
+    }
+   ],
+   "contentSize": "9.71 MB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0009-0000-9933-8922",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@id": "https://ror.org/039t4wk02",
+       "@type": "Organization",
+       "name": "L3S Research Center"
+      }
+     ],
+     "familyName": "Wittenborg",
+     "givenName": "Tim",
+     "name": "Wittenborg, Tim"
+    },
+    {
+     "@id": "https://orcid.org/0000-0003-1028-1670",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@id": "https://ror.org/000h6jb29",
+       "@type": "Organization",
+       "name": "Helmholtz Centre for Environmental Research"
+      }
+     ],
+     "familyName": "Gey",
+     "givenName": "Ronny",
+     "name": "Gey, Ronny"
+    },
+    {
+     "@id": "https://orcid.org/0000-0001-5336-6899",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@id": "https://ror.org/04aj4c181",
+       "@type": "Organization",
+       "name": "Technische Informationsbibliothek (TIB)"
+      }
+     ],
+     "familyName": "Karras",
+     "givenName": "Oliver",
+     "name": "Karras, Oliver"
+    },
+    {
+     "@id": "https://orcid.org/0000-0001-9488-1870",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@id": "https://ror.org/0387prb75",
+       "@type": "Organization",
+       "name": "FIZ Karlsruhe \u2013 Leibniz Institute for Information Infrastructure"
+      }
+     ],
+     "familyName": "Mietchen",
+     "givenName": "Daniel",
+     "name": "Mietchen, Daniel"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-1173-9228",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@id": "https://ror.org/01hcx6992",
+       "@type": "Organization",
+       "name": "Humboldt-Universit\u00e4t zu Berlin"
+      }
+     ],
+     "familyName": "Struck",
+     "givenName": "Alexander",
+     "name": "Struck, Alexander"
+    }
+   ],
+   "dateCreated": "2025-05-16T12:12:35.507867+00:00",
+   "dateModified": "2025-05-16T12:12:35.901847+00:00",
+   "datePublished": "2025-02-28",
+   "description": "<p>The workshop aimed to identify current challenges in research software discovery and propose actionable improvements. Using a World Caf&acute;e discussion format, participants explored topics such as the effectiveness of current discovery systems, metadata classification, hosting infrastructures, and AI integration. The workshop generated concrete recommendations for enhancing&nbsp;research software discovery, benefiting developers, researchers, and institutions.</p>",
+   "identifier": "https://doi.org/10.5281/zenodo.14878665",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "Research Software, Discovery",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Research Software Discovery: How do we Want to Search Research Software and Where do we Want to Find it?",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "9.71 MB",
+   "temporal": [
+    "2025-03-04"
+   ],
+   "url": "https://zenodo.org/records/14878665",
+   "version": "0.1"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.17967401": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.17967401",
+   "@type": "https://schema.org/PresentationDigitalDocument",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0001-7195-7801",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-7195-7801"
+      }
+     ],
+     "familyName": "Sihler",
+     "givenName": "Florian",
+     "name": "Sihler, Florian"
+    },
+    {
+     "@id": "https://orcid.org/0009-0003-2465-3858",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0009-0003-2465-3858"
+      }
+     ],
+     "familyName": "Scheck",
+     "givenName": "Johanna",
+     "name": "Scheck, Johanna"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-9067-3748",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-9067-3748"
+      }
+     ],
+     "familyName": "Tichy",
+     "givenName": "Matthias",
+     "name": "Tichy, Matthias"
+    }
+   ],
+   "contentSize": "2.18 MB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0001-7195-7801",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-7195-7801"
+      }
+     ],
+     "familyName": "Sihler",
+     "givenName": "Florian",
+     "name": "Sihler, Florian"
+    },
+    {
+     "@id": "https://orcid.org/0009-0003-2465-3858",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0009-0003-2465-3858"
+      }
+     ],
+     "familyName": "Scheck",
+     "givenName": "Johanna",
+     "name": "Scheck, Johanna"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-9067-3748",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-9067-3748"
+      }
+     ],
+     "familyName": "Tichy",
+     "givenName": "Matthias",
+     "name": "Tichy, Matthias"
+    }
+   ],
+   "dateCreated": "2025-12-17T17:57:30.984330+00:00",
+   "dateModified": "2025-12-17T17:57:31.569663+00:00",
+   "datePublished": "2025-12-17",
+   "description": "<p>A program slicer reduces a program to only the parts relevant to a certain variable of interest like a visualization or a statistical test. This way, a slice is usually a much smaller script that is easier to understand, has fewer dependencies, and focuses only on the analysis of interest.Such slices can be beneficial for both reviewers, trying to understand and validate the methodology, and authors wishing to reuse and reproduce existing analyses. Even if the original script is not executable due to missing dependencies, a slice that does not rely on them can be executed and reused independently.In our talk, we introduce flowR, a novel program slicer and dataflow analyzer for R, alongside its Visual Studio Code extension and RStudio addin which allow users to interactively slice their scripts directly from their IDE.To calculate slices and the dependency information, flowR uses a pipeline architecture that first parses the R code into an abstract syntax tree, which is subsequently normalized into a version-independent intermediate representation.Based on this representation, flowR uses an interprocedural dataflow analysis to construct a static dataflow graph of the entire script.This graph describes the dependencies of variables and function calls, compensating for the inherently dynamic nature of R.A program slice is essentially the subgraph that is reachable from the variable of interest.</p><p>Besides slicing, we also provide a dependency view of the entire analysis script which shows the inputs, sourced files, required libraries, and produced outputs to help users find and understand the important parts and required inputs.</p><br><strong>Acknowledgements</strong>\n<p>This work was supported by the German Research Foundation (DFG): 504226141</p><br>A recording of this session is available on YouTube: <a href=\"https://youtu.be/6Ztme0Lxe-A\">https://youtu.be/6Ztme0Lxe-A</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.17967401",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "flowR: Program Slicing and Dependency Analysis to Improve the Reuse of R Scripts",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "2.18 MB",
+   "url": "https://zenodo.org/records/17967401",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.17967403": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.17967403",
+   "@type": "https://schema.org/PresentationDigitalDocument",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0001-7592-8880",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-7592-8880"
+      }
+     ],
+     "familyName": "Lee",
+     "givenName": "Graham",
+     "name": "Lee, Graham"
+    }
+   ],
+   "contentSize": "5.1 MB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0001-7592-8880",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-7592-8880"
+      }
+     ],
+     "familyName": "Lee",
+     "givenName": "Graham",
+     "name": "Lee, Graham"
+    }
+   ],
+   "dateCreated": "2025-12-17T17:57:37.084884+00:00",
+   "dateModified": "2025-12-17T17:57:37.725705+00:00",
+   "datePublished": "2025-12-17",
+   "description": "<div><p><span>Over the last decade, the idea of a role of Research Software Engineer (</span><span>rse</span><span>) has gained some adoption. The RSE</span><span>&nbsp;</span><span>is a skilled software engineer who focuses on the construction of software for use in research. In a brief time, the idea has gone from a defining term created at a workshop on software sustainability to a job title and group name used at numerous research institutions worldwide, with member&nbsp;</span><span>societies sharing experience and advocating for career recognition. In short, we&nbsp;</span><span>are witnessing the creation of a new profession of Research Software Engineering.</span></p><p><span>In April 2025, the presenter defended their doctoral thesis, in which we described their design and implementation of a mixed-methods investigation (containing both quantitative and qualitative components) into the development and propagation of RSE, drawing on relevant theories from the sociology of professions. We believe this to be the first such systematic, scholarly investigation into RSE.</span></p><p><span>We implemented one quantitative and three qualitative studies of RSE,&nbsp;</span><span>addressing questions on: the state of software engineering knowledge in research; the state of RSE</span><span>&nbsp;</span><span>as a profession; the independence of RSE</span><span>&nbsp;</span><span>from existing research practice; and the connection between the relationship of researchers and RSEs</span><span>, and research software practice. Combining these studies into a single mixed-methods&nbsp;</span><span>programme, we create an overall picture of the state of RSE</span><span>&nbsp;</span><span>one decade into its inception, and an evidence-based &ldquo;manifesto&rdquo; for future change in the field. We present our research into RSE, our findings, and our recommendations from the manifesto.</span></p></div><br>A recording of this session is available on YouTube: <a href=\"https://youtu.be/81D5KFa-Oag\">https://youtu.be/81D5KFa-Oag</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.17967403",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "\"Where do the people come from?\"\u2014A mixed methods investigation of Research Software Engineering",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "5.1 MB",
+   "url": "https://zenodo.org/records/17967403",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.17967407": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.17967407",
+   "@type": "https://schema.org/PresentationDigitalDocument",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0003-4495-7560",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-4495-7560"
+      }
+     ],
+     "familyName": "Koren",
+     "givenName": "Mikl\u00f3s",
+     "name": "Koren, Mikl\u00f3s"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Fekete",
+     "givenName": "Kriszti\u00e1n",
+     "name": "Fekete, Kriszti\u00e1n"
+    }
+   ],
+   "contentSize": "9.87 MB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0003-4495-7560",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-4495-7560"
+      }
+     ],
+     "familyName": "Koren",
+     "givenName": "Mikl\u00f3s",
+     "name": "Koren, Mikl\u00f3s"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Fekete",
+     "givenName": "Kriszti\u00e1n",
+     "name": "Fekete, Kriszti\u00e1n"
+    }
+   ],
+   "dateCreated": "2025-12-17T17:57:50.497408+00:00",
+   "dateModified": "2025-12-17T17:57:50.906226+00:00",
+   "datePublished": "2025-12-17",
+   "description": "<p>Reproducing research results requires knowing exactly which version of the data was used and understanding the steps taken to clean and analyse it. This can be challenging in distributed environments with many contributors.</p><p>bead (https://bead.zip) is a simple command-line tool and archive format that systematically documents data workflows. Each saved &quot;bead&quot; captures a single processing step: the input data (via unique references), the code used, and the resulting outputs&mdash;whether cleaned datasets, visualisations, or reports. By recording these steps and linking them via input references, bead facilitates easy review, maintenance, and re-execution of computations, while also fostering collaboration.</p><p>This talk will begin by introducing the problem, followed by a demo/presentation of the tool, and will conclude with a discussion of its long-term application in Economics research at Central European University.</p><br>A recording of this session is available on YouTube: <a href=\"https://youtu.be/RB2SIzyoDcg\">https://youtu.be/RB2SIzyoDcg</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.17967407",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "bead: A Data Provenance Tool for Diverse Teams",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "9.87 MB",
+   "url": "https://zenodo.org/records/17967407",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.17967409": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.17967409",
+   "@type": "https://schema.org/CreativeWork",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0003-2190-5258",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-2190-5258"
+      }
+     ],
+     "familyName": "Pringle",
+     "givenName": "Kirsty",
+     "name": "Pringle, Kirsty"
+    }
+   ],
+   "contentSize": "3.72 MB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0003-2190-5258",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-2190-5258"
+      }
+     ],
+     "familyName": "Pringle",
+     "givenName": "Kirsty",
+     "name": "Pringle, Kirsty"
+    }
+   ],
+   "dateCreated": "2025-12-17T17:57:55.933678+00:00",
+   "dateModified": "2025-12-17T17:57:57.019265+00:00",
+   "datePublished": "2025-12-17",
+   "description": "<p dir=\"ltr\"><span>As the climate crisis intensifies the digital research community is becoming increasingly aware of its environmental responsibilities. This poster draws on a comment article which argues that while many researchers are motivated to act, grassroots enthusiasm is often hampered by a lack of clear guidance, institutional support, and coherent frameworks for meaningful change (https://tinyurl.com/bdshdk4y). This leads to a real risk of squandering goodwill, and slowing the pace of change.</span></p><p dir=\"ltr\"><span>To bridge this gap, community-led initiatives, certification schemes, and peer networks are emerging as powerful enablers of sustainable digital practice. &nbsp;This poster will showcase some promising activities in this space, including grassroots networks such as the Green Research Software Engineering Special Interest Group and NetDRIVE, as well as tools like Green DiSC. These initiatives not only provide practical guidance but also foster a sense of shared purpose across disciplines and institutions.&nbsp;</span></p><p><br></p><br><strong>Acknowledgements</strong>\n<p><br></p>",
+   "identifier": "https://doi.org/10.5281/zenodo.17967409",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "It's time to decarbonise digital research",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "3.72 MB",
+   "url": "https://zenodo.org/records/17967409",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.17967417": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.17967417",
+   "@type": "https://schema.org/CreativeWork",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0002-4773-1017",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-4773-1017"
+      }
+     ],
+     "familyName": "Ball",
+     "givenName": "Warrick",
+     "name": "Ball, Warrick"
+    }
+   ],
+   "contentSize": "1.09 MB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0002-4773-1017",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-4773-1017"
+      }
+     ],
+     "familyName": "Ball",
+     "givenName": "Warrick",
+     "name": "Ball, Warrick"
+    }
+   ],
+   "dateCreated": "2025-12-17T17:58:16.283393+00:00",
+   "dateModified": "2025-12-17T17:58:16.777878+00:00",
+   "datePublished": "2025-12-17",
+   "description": "<p>The Journal of Open Source Software (JOSS; https://joss.theoj.org) publishes short articles describing open source research software. The review process is open, iterative and includes the software itself, thereby encouraging good software practice. It has published articles co-authored by RSEs and is potentially an interesting avenue through which to recognise RSE contributions to research software in formal research literature. The poster aims to improve RSEs&#39; awareness of JOSS for their research software projects and encourage them to engage with platforms like JOSS as authors, reviewers or even editors.</p>",
+   "identifier": "https://doi.org/10.5281/zenodo.17967417",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "The Journal of Open Source Software",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "1.09 MB",
+   "url": "https://zenodo.org/records/17967417",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.17967427": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.17967427",
+   "@type": "https://schema.org/CreativeWork",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0001-7391-686X",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-7391-686X"
+      }
+     ],
+     "familyName": "Udoh",
+     "givenName": "Deborah",
+     "name": "Udoh, Deborah"
+    },
+    {
+     "@id": "https://orcid.org/0000-0001-9852-1987",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-9852-1987"
+      }
+     ],
+     "familyName": "Batut",
+     "givenName": "B\u00e9r\u00e9nice",
+     "name": "Batut, B\u00e9r\u00e9nice"
+    }
+   ],
+   "contentSize": "1.57 MB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0001-7391-686X",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-7391-686X"
+      }
+     ],
+     "familyName": "Udoh",
+     "givenName": "Deborah",
+     "name": "Udoh, Deborah"
+    },
+    {
+     "@id": "https://orcid.org/0000-0001-9852-1987",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-9852-1987"
+      }
+     ],
+     "familyName": "Batut",
+     "givenName": "B\u00e9r\u00e9nice",
+     "name": "Batut, B\u00e9r\u00e9nice"
+    }
+   ],
+   "dateCreated": "2025-12-17T17:58:31.859121+00:00",
+   "dateModified": "2025-12-17T17:58:34.649353+00:00",
+   "datePublished": "2025-12-17",
+   "description": "<p dir=\"ltr\"><span>OLS is a not-for-profit organisation, dedicated to capacity building and diversifying leadership in research worldwide (https://we-are-ols.org/). Since 2020, we have trained 400+ participants across 50+ countries in Open Science practices, with the help of 300+ mentors and experts.</span></p><p dir=\"ltr\"><span>We present our Knowledge Management System (KMS), a live, open\u2011source pipeline that connects people, data and processes to drive community impact and research\u2011software best practice. In this poster, you&rsquo;ll see:</span></p><ul><li><p dir=\"ltr\"><span>Pipeline diagrams</span><span>&nbsp;illustrating integrations between GitHub Actions, Python scripts, CiviCRM, Zotero, CSV and Jupyter for cohort coordination.</span></p></li><li><p dir=\"ltr\"><span>Impact metrics&nbsp;</span><span>visualised to show how automation frees human effort for higher\u2011order tasks.</span></p></li><li><p dir=\"ltr\"><span>A contributor map</span><span>&nbsp;displaying the global distribution of the OLS community.</span></p></li></ul><p dir=\"ltr\"><span>We&rsquo;ll demonstrate how the KMS, designed for transparency and collaboration, supports both Research Excellence&mdash;by embedding metadata standards and reproducibility into everyday practice&mdash;and Human Digital Research Infrastructure (DRI)&mdash;by mapping the &ldquo;people layer&rdquo; of software infrastructure.</span></p><p dir=\"ltr\"><span>Designed to reuse, our KMS integrates with open data solutions, offering a toolkit for like-minded organisations seeking to streamline workflows, credit volunteers, and scale open\u2011science impact.</span></p>",
+   "identifier": "https://doi.org/10.5281/zenodo.17967427",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "An integrated Knowledge Management System to support Open Science training",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "1.57 MB",
+   "url": "https://zenodo.org/records/17967427",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.17967452": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.17967452",
+   "@type": "https://schema.org/PresentationDigitalDocument",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0002-6136-0566",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-6136-0566"
+      }
+     ],
+     "familyName": "Gavidia-Calderon",
+     "givenName": "Carlos",
+     "name": "Gavidia-Calderon, Carlos"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-0227-836X",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-0227-836X"
+      }
+     ],
+     "familyName": "Rangel Smith",
+     "givenName": "Camila",
+     "name": "Rangel Smith, Camila"
+    }
+   ],
+   "contentSize": "2.72 MB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0002-6136-0566",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-6136-0566"
+      }
+     ],
+     "familyName": "Gavidia-Calderon",
+     "givenName": "Carlos",
+     "name": "Gavidia-Calderon, Carlos"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-0227-836X",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-0227-836X"
+      }
+     ],
+     "familyName": "Rangel Smith",
+     "givenName": "Camila",
+     "name": "Rangel Smith, Camila"
+    }
+   ],
+   "dateCreated": "2025-12-17T17:59:04.672798+00:00",
+   "dateModified": "2025-12-17T17:59:05.045928+00:00",
+   "datePublished": "2025-12-17",
+   "description": "<p><br>Data Science and machine learning are powered by data, and there is plenty of data today: many human activities are powered by software that generates large quantities of it.<br>While large datasets are constantly generated, putting them in the hands of the engineers and researchers, who can better exploit them, is not always easy. In domains like finance or health, data sensitivity and user privacy require a limited and controlled distribution of data assets.<br><br>Arguably, the gold standard for solving this data availability problem is placing datasets within trusted research environments (TREs). TREs are closed computational environments equipped with technical and process controls that enable secure data access to vetted researchers. The Research Engineering Team at the Turing uses a TRE software, our in-house developed Data Safe Haven, alongside our trusted research process to support academic projects of diverse sizes and domains.<br><br>We learned that while software and processes are pivotal to the success of a TRE initiative, there are other external critical factors that, if ignored, can derail an academic project. For example, placing data in a TRE comes with regulatory and legal obligations that need to be addressed way before onboarding the researchers into the system. Or dealing with researcher frustration when facing the necessary security controls imposed by platform and process. In this talk, we will rely on years of experience to describe these external factors, their influence on the success of a TRE initiative, and how we approach them at Turing.<br><br>We will discuss:</p><ul><li>Enabling data-driven research with TREs.</li><li>Software and process: The essential factors of every TRE initiative.</li><li>External critical factors: Legal, financial, data management, usability, and others.</li><li>The Turing way of dealing with these factors, to ensure a successful TRE initiative.</li></ul><br><strong>Acknowledgements</strong>\n<p>This work is supported by the UK Engineering and Physical Sciences Research Council (EPSRC) Grant EP/Z531297/1.</p><br>A recording of this session is available on YouTube: <a href=\"https://youtu.be/8yqIg17DU9Y\">https://youtu.be/8yqIg17DU9Y</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.17967452",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "The Promises and Perils of Trusted Research Environments",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "2.72 MB",
+   "url": "https://zenodo.org/records/17967452",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.17967462": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.17967462",
+   "@type": "https://schema.org/CreativeWork",
+   "author": [
+    {
+     "@id": "https://orcid.org/0009-0004-1124-469X",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0009-0004-1124-469X"
+      }
+     ],
+     "familyName": "Brown",
+     "givenName": "Edwin",
+     "name": "Brown, Edwin"
+    }
+   ],
+   "contentSize": "1.63 MB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0009-0004-1124-469X",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0009-0004-1124-469X"
+      }
+     ],
+     "familyName": "Brown",
+     "givenName": "Edwin",
+     "name": "Brown, Edwin"
+    }
+   ],
+   "dateCreated": "2025-12-17T17:59:20.487559+00:00",
+   "dateModified": "2025-12-17T17:59:20.890639+00:00",
+   "datePublished": "2025-12-17",
+   "description": "<div><p>Physical systems are understood and developed through simulations. The complexity of these systems often results in costly and time-consuming simulations. Emulators (surrogate models) can approximate the solution of simulations at a fraction of the computational expense. However, building effective emulators typically requires significant machine learning (ML)&nbsp;expertise, posing a barrier for domain experts. To overcome this limitation, we present&nbsp;AutoEmulate, a Python package that automates the construction of the best emulator suited for a given simulation, employing&nbsp;state-of-the-art&nbsp;advancements in the field.&nbsp;AutoEmulate&nbsp;supports a wide range of emulator models as well as data preprocessing,&nbsp;calibration, and analysis methods.&nbsp;AutoEmulate&rsquo;s&nbsp;user-friendly interface enables domain experts to deploy high-performance emulators with minimal ML&nbsp;expertise,&nbsp;offering a reliable solution for simulation-driven exploration across various disciplines.&nbsp;</p></div><br><strong>Acknowledgements</strong>\n<p>Alan Turing Institute</p>",
+   "identifier": "https://doi.org/10.5281/zenodo.17967462",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "AutoEmulate: \u00a0Python library for automatically creating accurate and efficient emulators of complex simulations.",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "1.63 MB",
+   "url": "https://zenodo.org/records/17967462",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.17967477": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.17967477",
+   "@type": "https://schema.org/CreativeWork",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0001-9498-8475",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-9498-8475"
+      }
+     ],
+     "familyName": "Bluteau",
+     "givenName": "Matthew",
+     "name": "Bluteau, Matthew"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Nenadic",
+     "givenName": "Aleksandra",
+     "name": "Nenadic, Aleksandra"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Crouch",
+     "givenName": "Stephen",
+     "name": "Crouch, Stephen"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Lowe",
+     "givenName": "Douglas",
+     "name": "Lowe, Douglas"
+    },
+    {
+     "@type": "Person",
+     "familyName": "van der Burg",
+     "givenName": "Sven",
+     "name": "van der Burg, Sven"
+    }
+   ],
+   "contentSize": "329.45 KB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0001-9498-8475",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-9498-8475"
+      }
+     ],
+     "familyName": "Bluteau",
+     "givenName": "Matthew",
+     "name": "Bluteau, Matthew"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Nenadic",
+     "givenName": "Aleksandra",
+     "name": "Nenadic, Aleksandra"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Crouch",
+     "givenName": "Stephen",
+     "name": "Crouch, Stephen"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Lowe",
+     "givenName": "Douglas",
+     "name": "Lowe, Douglas"
+    },
+    {
+     "@type": "Person",
+     "familyName": "van der Burg",
+     "givenName": "Sven",
+     "name": "van der Burg, Sven"
+    }
+   ],
+   "dateCreated": "2025-12-17T17:59:47.557214+00:00",
+   "dateModified": "2025-12-17T17:59:48.522946+00:00",
+   "datePublished": "2025-12-17",
+   "description": "<p>The <em>Intermediate Research Software Development</em> Course is now at the beta stage in the Carpentries Incubator. Along the path of its maturity, many pilot sessions have been conducted, asynchronous contributions made, and lessons learned as a result. A brief summary of the current status of the course will be displayed, including topics like successful delivery styles that have been used, alternate tooling options such as the popular VS Code IDE, and recent changes to the course content on software design and architecture. As course maintainers, we are always looking for new contributors, so a primary aim of this poster is to raise awareness of the course and its current status. Consequently, we will attract more interest from the RSE community to build a wider platform of support and increase uptake. To facilitate this, we will signpost routes and resources that new contributors can use to get involved.</p>",
+   "identifier": "https://doi.org/10.5281/zenodo.17967477",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Carpentries Lesson on Intermediate Research Software Development",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "329.45 KB",
+   "url": "https://zenodo.org/records/17967477",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.17967489": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.17967489",
+   "@type": "https://schema.org/PresentationDigitalDocument",
+   "author": [
+    {
+     "@type": "Person",
+     "familyName": "McLaughlin",
+     "givenName": "Jamie",
+     "name": "McLaughlin, Jamie"
+    }
+   ],
+   "contentSize": "520.86 KB",
+   "creator": [
+    {
+     "@type": "Person",
+     "familyName": "McLaughlin",
+     "givenName": "Jamie",
+     "name": "McLaughlin, Jamie"
+    }
+   ],
+   "dateCreated": "2025-12-17T18:00:11.759308+00:00",
+   "dateModified": "2025-12-17T18:00:14.682115+00:00",
+   "datePublished": "2025-12-17",
+   "description": "<p dir=\"ltr\"><span>The process of assigning metadata to spans of text in order to encode meaning, or &ldquo;marking up&rdquo;, has been central to digital humanities practice since before the field had a name. Thousands of person-hours have been devoted to this task, either performing the process entirely manually, or partially assisted by NLP software.</span></p><p><br></p><p dir=\"ltr\"><span>Since the 2010s, deep learning has profoundly impacted NLP, greatly expanding the range of language tasks which can be performed automatically or semi-automatically. Transformers in particular have improved the performance of tasks such as Named Entity Recognition (NER) and Relation Extraction (RE) to the point where it is plausible that markup tasks previously performed by skilled research assistants can, with appropriate training data, be automated or partially automated. The Digital Humanities Institute in Sheffield has been involved in many large scale markup projects over the past twenty-five years and amassed a huge tranche of potential training data for these tasks. To what extent can deep learning models accurately learn and replicate the work of the researchers who first tagged this material in the 2000s and 2010s?</span></p><p dir=\"ltr\"><span></span><br></p><p dir=\"ltr\"><span>This walkthrough will instruct participants in how to set up and train a transformer model to mark up defendants, crimes and verdicts in text from the Old Bailey Proceedings and correctly identify the relationships between them. It will also explore how to deduce the optimum training strategy for any similar markup task. For example, the number of ground truth human examples required to produce good results, or shortcuts such as using a partially trained transformer to assist a semi-automated workflow.</span></p><p dir=\"ltr\"><br></p><p dir=\"ltr\"><span>Ultimately this technology should allow relevant digital humanities projects to be delivered at lower cost and allocate more time and resources to data analysis rather than markup, promoting research excellence.</span></p><br>A recording of this session is available on YouTube: <a href=\"https://youtu.be/evmHy5czdpw\">https://youtu.be/evmHy5czdpw</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.17967489",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Entity tagging and relation extraction from historical texts using deep learning",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "520.86 KB",
+   "url": "https://zenodo.org/records/17967489",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.17967503": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.17967503",
+   "@type": "https://schema.org/PresentationDigitalDocument",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0002-8876-7606",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-8876-7606"
+      }
+     ],
+     "familyName": "Chue Hong",
+     "givenName": "Neil",
+     "name": "Chue Hong, Neil"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-7130-5659",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-7130-5659"
+      }
+     ],
+     "familyName": "Palansuriya",
+     "givenName": "Charaka",
+     "name": "Palansuriya, Charaka"
+    }
+   ],
+   "contentSize": "1.11 MB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0002-8876-7606",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-8876-7606"
+      }
+     ],
+     "familyName": "Chue Hong",
+     "givenName": "Neil",
+     "name": "Chue Hong, Neil"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-7130-5659",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-7130-5659"
+      }
+     ],
+     "familyName": "Palansuriya",
+     "givenName": "Charaka",
+     "name": "Palansuriya, Charaka"
+    }
+   ],
+   "dateCreated": "2025-12-17T18:00:40.036264+00:00",
+   "dateModified": "2025-12-17T18:00:40.585155+00:00",
+   "datePublished": "2025-12-17",
+   "description": "<p dir=\"ltr\"><span>Research today cannot take place without Digital Research Infrastructure (DRI). But how are the teams that develop the research software which underpins DRI managed, and how do we ensure that those leading the teams have the right skills to make them effective and inclusive leaders?</span></p><p><br></p><p dir=\"ltr\"><span>There is a wealth of technical training material targeted at researchers, Research Software Engineers and other Research Technical Professionals (RTPs). Much of this material is open and freely accessible, and institutional RSE groups now play a large role in upskilling practitioners, as disseminated at RSECon. At the same time, through the UNIVERSE-HPC project, we are aware that this availability of training material doesn&rsquo;t directly translate into a more skilled and capable workforce.&nbsp;</span></p><p><br></p><p dir=\"ltr\"><span>A particular gap that has been identified is the lack of training materials aimed at teams developing research software, including helping those new to managing or leading diverse teams. There are a large number of resources on software project management, and general team management, but few which take into account the particular challenges of working in the research environment.&nbsp;</span></p><p><br></p><p dir=\"ltr\"><span>This talk will present work that DRIFT (a follow-up to UNIVERSE-HPC) has done to identify the existing resources, approaches and audiences, and understand what adaptations might be required to be able to use existing materials in a research software engineering context. Starting with the goal of teaching project management skills as they can be applied to software development in research environments, we would like to get feedback from participants on a curriculum, in particular to identify any &ldquo;hidden&rdquo; objectives, such as enabling inclusive leadership and research integrity. This will contribute to an openly licensed course that will be piloted in 2026, focusing on the challenges of working with teams with different experience levels, promoting effective communication and knowledge transfer, and creating positive working environments.</span></p><p><br></p><br><strong>Acknowledgements</strong>\n<p>This work has been funded by the UKRI Digital Research Infrastructure programme through grant UKRI298 for the DRI-focussed training for research facilitators and teams (DRIFT) project. We thank all the other members of the DRIFT team: including Weronika Filinger, Laura Moran, Anna Roub&iacute;\u010dkov&aacute;, Darren White, Martin Robinson, Jeremy Cohen, and Eirini Zormpa, as well others working in the same area who have provided input and feedback: Tracy Teal, Toby Hodges, Sarah Jaffa and Steve Crouch.</p><br>A recording of this session is available on YouTube: <a href=\"https://youtu.be/c_ul9IacH6Y\">https://youtu.be/c_ul9IacH6Y</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.17967503",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Project management beyond the process: How do RSE team leads learn what the role requires?",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "1.11 MB",
+   "url": "https://zenodo.org/records/17967503",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.17967507": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.17967507",
+   "@type": "https://schema.org/PresentationDigitalDocument",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0002-6440-7307",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-6440-7307"
+      }
+     ],
+     "familyName": "Harwood",
+     "givenName": "Adrian",
+     "name": "Harwood, Adrian"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Bradbury",
+     "givenName": "Phil",
+     "name": "Bradbury, Phil"
+    }
+   ],
+   "contentSize": "5.5 MB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0002-6440-7307",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-6440-7307"
+      }
+     ],
+     "familyName": "Harwood",
+     "givenName": "Adrian",
+     "name": "Harwood, Adrian"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Bradbury",
+     "givenName": "Phil",
+     "name": "Bradbury, Phil"
+    }
+   ],
+   "dateCreated": "2025-12-17T18:00:52.302956+00:00",
+   "dateModified": "2025-12-17T18:00:53.068507+00:00",
+   "datePublished": "2025-12-17",
+   "description": "<p>Whether you are leading a team of a few RSEs or managing a large department full of all manner of digital research technical professionals, capacity management is an essential activity. That is, knowing what everyone is assigned to work on, at what percentage, and for how long. The &ldquo;spreadsheet of doom&rdquo; used to play &ldquo;Assignment Tetris&rdquo; was an ineffective tool for the purpose, and so Capacity eXtended (CapX) was developed. However, it didn&rsquo;t stop there. Frustrated by the lack of frictionless access to good quality data related to people and projects, the CapX data model started to grow, connecting information across the full research lifecycle. CapX now features workload model management for all staff, a competency framework to track development, timesheets, project cost tracking and a secure API so RSEs can build their own tools on top of the database. This walkthrough will demonstrate the features and provide insights into the supporting processes that underpin them. Furthermore, it will discuss the choice of .NET Blazor as its foundation and present as case for why Blazor might be an ideal choice to help diversify your RSE web technology pool.</p><br><strong>Acknowledgements</strong>\n<p>We acknowledge additional contributions to the CapX code base from Ian Hinder, Andrew Rowley, Chris Lam, Donal Fellows and Maryna <span>Shedzko, all of the RSE department at The University of Manchester.</span></p><br>A recording of this session is available on YouTube: <a href=\"https://youtu.be/wdHbgEvS5Ts\">https://youtu.be/wdHbgEvS5Ts</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.17967507",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "CapX \u2013 .NET Blazor-ing a trail? An(other) operational management tool for RSE groups",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "5.5 MB",
+   "url": "https://zenodo.org/records/17967507",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.17967527": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.17967527",
+   "@type": "https://schema.org/PresentationDigitalDocument",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0003-4420-0656",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-4420-0656"
+      }
+     ],
+     "familyName": "Dasgupta",
+     "givenName": "Abhishek",
+     "name": "Dasgupta, Abhishek"
+    }
+   ],
+   "contentSize": "494.61 KB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0003-4420-0656",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-4420-0656"
+      }
+     ],
+     "familyName": "Dasgupta",
+     "givenName": "Abhishek",
+     "name": "Dasgupta, Abhishek"
+    }
+   ],
+   "dateCreated": "2025-12-17T18:01:26.993883+00:00",
+   "dateModified": "2025-12-17T18:01:27.503493+00:00",
+   "datePublished": "2025-12-17",
+   "description": "<p>In this walkthrough, I will walk through using pre-commit to make your code better. Pre-commit, along with automated linters and type checkers, enforces guidelines on every commit, from stylistic issues such as whitespaces and indents, to automatically checking your code for common errors, such as missing imports or incorrect types. In collaborative projects, pre-commit can be invaluable in ensuring that the codebase is of a uniform quality.</p><br>A recording of this session is available on YouTube: <a href=\"https://youtu.be/u1ZCX9BqrXA\">https://youtu.be/u1ZCX9BqrXA</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.17967527",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Pre-commit to better code",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "494.61 KB",
+   "url": "https://zenodo.org/records/17967527",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.17968143": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.17968143",
+   "@type": "https://schema.org/PresentationDigitalDocument",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0002-0231-9897",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-0231-9897"
+      }
+     ],
+     "familyName": "Steyn",
+     "givenName": "Jannetta",
+     "name": "Steyn, Jannetta"
+    },
+    {
+     "@id": "https://orcid.org/0000-0003-1766-456X",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-1766-456X"
+      }
+     ],
+     "familyName": "Hodges",
+     "givenName": "Toby",
+     "name": "Hodges, Toby"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-1564-5640",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-1564-5640"
+      }
+     ],
+     "familyName": "Reid",
+     "givenName": "Andrew",
+     "name": "Reid, Andrew"
+    },
+    {
+     "@id": "https://orcid.org/0000-0003-0198-3734",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-0198-3734"
+      }
+     ],
+     "familyName": "Rasel",
+     "givenName": "Annajiat Alim",
+     "name": "Rasel, Annajiat Alim"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Muite",
+     "givenName": "Benson",
+     "name": "Muite, Benson"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-8254-8752",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-8254-8752"
+      }
+     ],
+     "familyName": "O'Cais",
+     "givenName": "Alan",
+     "name": "O'Cais, Alan"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-2920-8302",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-2920-8302"
+      }
+     ],
+     "familyName": "Keller",
+     "givenName": "Trevor",
+     "name": "Keller, Trevor"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-2124-4552",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-2124-4552"
+      }
+     ],
+     "familyName": "Purwanto",
+     "givenName": "Wirawan",
+     "name": "Purwanto, Wirawan"
+    }
+   ],
+   "contentSize": "6.61 MB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0002-0231-9897",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-0231-9897"
+      }
+     ],
+     "familyName": "Steyn",
+     "givenName": "Jannetta",
+     "name": "Steyn, Jannetta"
+    },
+    {
+     "@id": "https://orcid.org/0000-0003-1766-456X",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-1766-456X"
+      }
+     ],
+     "familyName": "Hodges",
+     "givenName": "Toby",
+     "name": "Hodges, Toby"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-1564-5640",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-1564-5640"
+      }
+     ],
+     "familyName": "Reid",
+     "givenName": "Andrew",
+     "name": "Reid, Andrew"
+    },
+    {
+     "@id": "https://orcid.org/0000-0003-0198-3734",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-0198-3734"
+      }
+     ],
+     "familyName": "Rasel",
+     "givenName": "Annajiat Alim",
+     "name": "Rasel, Annajiat Alim"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Muite",
+     "givenName": "Benson",
+     "name": "Muite, Benson"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-8254-8752",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-8254-8752"
+      }
+     ],
+     "familyName": "O'Cais",
+     "givenName": "Alan",
+     "name": "O'Cais, Alan"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-2920-8302",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-2920-8302"
+      }
+     ],
+     "familyName": "Keller",
+     "givenName": "Trevor",
+     "name": "Keller, Trevor"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-2124-4552",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-2124-4552"
+      }
+     ],
+     "familyName": "Purwanto",
+     "givenName": "Wirawan",
+     "name": "Purwanto, Wirawan"
+    }
+   ],
+   "dateCreated": "2025-12-17T18:45:11.030684+00:00",
+   "dateModified": "2025-12-17T18:45:11.751915+00:00",
+   "datePublished": "2025-12-17",
+   "description": "<p>The HPC Carpentry project aims to develop highly interactive workshop training materials to empower novices to effectively leverage HPC to solve scientific and technical problems in their domains. This talk provides an overview of the project and its history, explores the content and delivery of HPC Carpentry workshops, and summarises the community&#39;s plans for the future.&nbsp;</p><p>Modeled after The Carpentries training programs, the project&rsquo;s goal is to develop foundational HPC skills and a sense of empowerment, rather than expertise. The workshop setting provides learners with hands-on experience that elicits confidence working with HPC systems and provides sufficient vocabulary to make subsequent self-study more effective.</p><p>In a major milestone, the steering committee is leading HPC Carpentry through the formal incubation process to become an official lesson program of The Carpentries, a global community teaching essential data and software skills for research. If adopted, HPC Carpentry will join the existing Software, Data, and Library Carpentry programs. This achievement is the product of significant work over the past several years, incorporating valuable materials from many contributors.</p><p>Our most recent focus has been developing materials for a user workshop. We begin with an introduction to the command-line shell (using Software Carpentry&rsquo;s Unix Shell lesson), followed by our Introduction to HPC lesson, covering remote access and resource management. We end with a newly developed lesson on HPC workflow management, which walks learners through the execution of a scaling study on an HPC system, emphasizing both the benefits and limitations of the system for domain applications. This workshop program was recently run in full at the Lawrence Livermore National Laboratory.</p><p>Future plans include building a developer workshop, reconnecting with disparate contributors, and engaging with the broader community through regular open conference calls and outreach.</p><p><br></p><br><strong>Acknowledgements</strong>\n<p><span>The work described in the talk was made possible by the contributions of every HPC Carpentry community member. Thank you! The abstract was adapted from a previous conference submission, prepared by Andrew Reid, Trevor Keller, Alan O&#39;Cais, Annajiat Alim Rasel, Wirawan Purwanto, Jane Herriman, and Benson Muite.</span></p><br>A recording of this session is available on YouTube: <a href=\"https://youtu.be/r590gM2kZDc\">https://youtu.be/r590gM2kZDc</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.17968143",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "HPC Carpentry",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "6.61 MB",
+   "url": "https://zenodo.org/records/17968143",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.17968147": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.17968147",
+   "@type": "https://schema.org/PresentationDigitalDocument",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0002-3646-091X",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-3646-091X"
+      }
+     ],
+     "familyName": "Wallwork",
+     "givenName": "Joe",
+     "name": "Wallwork, Joe"
+    },
+    {
+     "@id": "https://orcid.org/0000-0001-5001-4812",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-5001-4812"
+      }
+     ],
+     "familyName": "Atkinson",
+     "givenName": "Jack",
+     "name": "Atkinson, Jack"
+    },
+    {
+     "@id": "https://orcid.org/0000-0003-1740-9550",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-1740-9550"
+      }
+     ],
+     "familyName": "Meltzer",
+     "givenName": "Tom",
+     "name": "Meltzer, Tom"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-7058-7842",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-7058-7842"
+      }
+     ],
+     "familyName": "Orchard",
+     "givenName": "Dominic",
+     "name": "Orchard, Dominic"
+    }
+   ],
+   "contentSize": "1.09 MB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0002-3646-091X",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-3646-091X"
+      }
+     ],
+     "familyName": "Wallwork",
+     "givenName": "Joe",
+     "name": "Wallwork, Joe"
+    },
+    {
+     "@id": "https://orcid.org/0000-0001-5001-4812",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-5001-4812"
+      }
+     ],
+     "familyName": "Atkinson",
+     "givenName": "Jack",
+     "name": "Atkinson, Jack"
+    },
+    {
+     "@id": "https://orcid.org/0000-0003-1740-9550",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-1740-9550"
+      }
+     ],
+     "familyName": "Meltzer",
+     "givenName": "Tom",
+     "name": "Meltzer, Tom"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-7058-7842",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-7058-7842"
+      }
+     ],
+     "familyName": "Orchard",
+     "givenName": "Dominic",
+     "name": "Orchard, Dominic"
+    }
+   ],
+   "dateCreated": "2025-12-17T18:45:17.420754+00:00",
+   "dateModified": "2025-12-17T18:45:18.275128+00:00",
+   "datePublished": "2025-12-17",
+   "description": "<p dir=\"ltr\"><span>RSEs regularly collaborate on time-bounded projects, with code ownership remaining with researchers. Sometimes, however, such collaborations lead to the development of cross-cutting digital research infrastructure with potential for impact beyond a single project or domain.</span></p><p dir=\"ltr\"><span>How can RSEs identify and nurture these pieces of software, and how can they use their unique position in research to drive these interconnections?</span></p><p><br></p><p dir=\"ltr\"><span>ICCS RSEs work with climate scientists to improve the functionality and sustainability of climate modelling code. Much of this is written in Fortran, which remains relevant due to continued updates to the language standards and compilers, and considerable societal inertia, but lacks native support for machine learning (ML). With hybrid modelling being a popular research topic, a common request from collaborators is to facilitate inter-operation of their codebases with the popular ML package PyTorch. As a result we developed the&nbsp;</span><span>FTorch</span><span>&nbsp;interface. Given the cross-cutting nature of ML inter-operation, FTorch was spun out of the original project as a fully-fledged package in its own right and has since been deployed in several other projects and domains.</span></p><p><br></p><p dir=\"ltr\"><span>In this talk, we reflect on our experiences developing FTorch. We discuss the decision to spin FTorch out beyond the original collaboration, and the subsequent journey to become an independent package developed and maintained by our team. Early on we faced the challenge of developing FTorch in &lsquo;non-project time&rsquo; and managing it in-house (something not generally within ICCS&rsquo; remit for project work). We subsequently secured FTorch-specific funding to support development, promotion, and collaboration. Finally, we discuss how the unique role of the RSE is well suited to spotting opportunities for interconnected research.</span></p><p><br></p><p dir=\"ltr\"><span>We hope that the talk will inspire attendees to focus on cross-cutting software that they have developed in their team and provide useful tips for how to grow such software into fully-fledged projects.</span></p><br><strong>Acknowledgements</strong>\n<p>We acknowledge the valuable contributions of all current and past FTorch developers and contributors.</p><p>ICCS is supported by Schmidt Sciences, LLC.</p><p><span>This project was supported with funding from the Cambridge Centre for Data-Driven Discovery and Accelerate Programme for Scientific Discovery, made possible by a donation from Schmidt Sciences.</span></p><br>A recording of this session is available on YouTube: <a href=\"https://youtu.be/fLVt3SAfXw0\">https://youtu.be/fLVt3SAfXw0</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.17968147",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Reflections on cross-cutting software tools born out of project work",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "1.09 MB",
+   "url": "https://zenodo.org/records/17968147",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.17968204": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.17968204",
+   "@type": "https://schema.org/CreativeWork",
+   "author": [
+    {
+     "@type": "Person",
+     "familyName": "Gadgil",
+     "givenName": "Sanket",
+     "name": "Gadgil, Sanket"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-6114-0256",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-6114-0256"
+      }
+     ],
+     "familyName": "Mijin",
+     "givenName": "Stefan",
+     "name": "Mijin, Stefan"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Saunders",
+     "givenName": "Will",
+     "name": "Saunders, Will"
+    }
+   ],
+   "contentSize": "184.89 KB",
+   "creator": [
+    {
+     "@type": "Person",
+     "familyName": "Gadgil",
+     "givenName": "Sanket",
+     "name": "Gadgil, Sanket"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-6114-0256",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-6114-0256"
+      }
+     ],
+     "familyName": "Mijin",
+     "givenName": "Stefan",
+     "name": "Mijin, Stefan"
+    },
+    {
+     "@type": "Person",
+     "familyName": "Saunders",
+     "givenName": "Will",
+     "name": "Saunders, Will"
+    }
+   ],
+   "dateCreated": "2025-12-17T18:46:24.733398+00:00",
+   "dateModified": "2025-12-17T18:46:25.179066+00:00",
+   "datePublished": "2025-12-17",
+   "description": "<p>In plasma physics simulations and in particular those of the tokamak exhaust, atomic and molecular reactions can play an important role. These need to be incorporated into various particle codes with many complex reactions and a large number of particles that must be processed, all of these aspects in combination require both flexibility and performance. NESO-Particles is a performance portable framework for building particle codes on meshes (both structured and unstructured) developed at UKAEA, and we have chosen it as a basis for our particle reactions library. NESO-Particles is built on SYCL to provide said performance portability and we inherit this capability in our library. This allows the codes using the library to run on both CPUs and NVidia GPUs on either local machines (such as laptops) or large clusters (such as CSD3 in Cambridge). However, the use of SYCL required certain considerations to be taken into account and posed some design challenges that were overcome. For example we had to consider that all data that is used inside SYCL loops has to be compatible with the SYCL compute device (this is particularly apparent when using GPUs), while ensuring a relatively smooth and flexible installation procedure. This poster showcases various SYCL-based design constraints encountered in this project as well as how Spack was used to manage package dependencies. Additionally, there is also some exploration of the process of open-sourcing the library that has unique configuration and installation considerations owing to its portability via SYCL.</p>",
+   "identifier": "https://doi.org/10.5281/zenodo.17968204",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Working with SYCL for a portable and performant library adding reactions to particle codes used in plasma physics.",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "184.89 KB",
+   "url": "https://zenodo.org/records/17968204",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.17968206": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.17968206",
+   "@type": "https://schema.org/PresentationDigitalDocument",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0003-2249-645X",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-2249-645X"
+      }
+     ],
+     "familyName": "Long",
+     "givenName": "Robin",
+     "name": "Long, Robin"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-9522-0713",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-9522-0713"
+      }
+     ],
+     "familyName": "Samreen",
+     "givenName": "Faiza",
+     "name": "Samreen, Faiza"
+    }
+   ],
+   "contentSize": "2.91 MB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0003-2249-645X",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-2249-645X"
+      }
+     ],
+     "familyName": "Long",
+     "givenName": "Robin",
+     "name": "Long, Robin"
+    },
+    {
+     "@id": "https://orcid.org/0000-0002-9522-0713",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0002-9522-0713"
+      }
+     ],
+     "familyName": "Samreen",
+     "givenName": "Faiza",
+     "name": "Samreen, Faiza"
+    }
+   ],
+   "dateCreated": "2025-12-17T18:46:29.923557+00:00",
+   "dateModified": "2025-12-17T18:46:30.754610+00:00",
+   "datePublished": "2025-12-17",
+   "description": "<p>Delivering cutting-edge Digital Research Infrastructure (DRI) to support environmental science demands more than just new tools&mdash;it requires a fundamental shift in how we work. Much like the proverb &ldquo;It takes a village to raise a child,&rdquo; delivering effective DRI demands contributions from a broad community of professionals. Success depends not only on Research Software Engineering (RSE), but also on the combined efforts of experts in DevOps, data science, data management, and design (including Human-Computer Interaction (HCI) and Software Architecture) .</p><p><br></p><p>At UKCEH, we&rsquo;ve embraced a multidimensional approach, drawing on this diverse range of skills and practices. Our large, multi-year DRI projects integrate methodologies such as Agile (Scrum and Kanban), PRINCE2, and co-design. This mix isn&#39;t always seamless. We share how these varied approaches and skill sets intersect in practice&mdash;what&rsquo;s worked, where friction has arisen, and how we&#39;ve adapted to meet the evolving demands of digital environmental science.</p><br><strong>Acknowledgements</strong>\n<p>Gordon Blair (UKCEH), Kelly Widdocks (UKCEH)</p><br>A recording of this session is available on YouTube: <a href=\"https://youtu.be/U1VARTquBy8\">https://youtu.be/U1VARTquBy8</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.17968206",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Transforming Digital Research Infrastructure for Environmental Science",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "2.91 MB",
+   "url": "https://zenodo.org/records/17968206",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.17968212": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.17968212",
+   "@type": "https://schema.org/CreativeWork",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0003-3665-5482",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-3665-5482"
+      }
+     ],
+     "familyName": "Dyer",
+     "givenName": "Martin",
+     "name": "Dyer, Martin"
+    },
+    {
+     "@id": "https://orcid.org/0000-0003-4236-9642",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-4236-9642"
+      }
+     ],
+     "familyName": "Dhillon",
+     "givenName": "Vik",
+     "name": "Dhillon, Vik"
+    },
+    {
+     "@id": "https://orcid.org/0000-0003-0771-4746",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-0771-4746"
+      }
+     ],
+     "familyName": "Steeghs",
+     "givenName": "Danny",
+     "name": "Steeghs, Danny"
+    }
+   ],
+   "contentSize": "4.05 MB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0003-3665-5482",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-3665-5482"
+      }
+     ],
+     "familyName": "Dyer",
+     "givenName": "Martin",
+     "name": "Dyer, Martin"
+    },
+    {
+     "@id": "https://orcid.org/0000-0003-4236-9642",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-4236-9642"
+      }
+     ],
+     "familyName": "Dhillon",
+     "givenName": "Vik",
+     "name": "Dhillon, Vik"
+    },
+    {
+     "@id": "https://orcid.org/0000-0003-0771-4746",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0003-0771-4746"
+      }
+     ],
+     "familyName": "Steeghs",
+     "givenName": "Danny",
+     "name": "Steeghs, Danny"
+    }
+   ],
+   "dateCreated": "2025-12-17T18:46:38.344188+00:00",
+   "dateModified": "2025-12-17T18:46:39.427400+00:00",
+   "datePublished": "2025-12-17",
+   "description": "<p dir=\"ltr\"><span>The Gravitational-wave Optical Transient Observer (GOTO) is an astronomical survey project utilising a network of robotic telescopes to monitor the night sky from two sites: La Palma in the Canary Islands and Siding Spring Observatory in Australia. The GOTO Telescope Control System (G\u2010TeCS) is a custom robotic control system, written predominantly in Python, which autonomously manages the telescope hardware and nightly operations, as well as directing the overall observing strategy of the network. Development of the control system begun prior to the commissioning of the first GOTO prototype on La Palma in 2017, and continued through the expansion of the La Palma site in 2021 and the addition of the Australian site in 2023.</span></p><p dir=\"ltr\"><span>At the sites, each telescope is automated by G-TeCS through a master control program (the &ldquo;pilot&rdquo;), which monitors and sends commands to the hardware daemons that interface with each part of the telescope hardware (cameras, mount, dome, etc). The pilot has robust systems for monitoring external conditions to ensure the safety of the telescopes in bad weather, as well as routines to attempt recovery of the hardware should any errors occur.</span></p><p dir=\"ltr\"><span>Also part of G-TeCS is the central alert monitoring and scheduling system, which is hosted at Warwick University in the UK. The G-TeCS &ldquo;sentinel&rdquo; listens to alert streams from different astrophysical detectors and processes any new alerts into targets for the GOTO telescopes. These are then sent out to the sites by the &ldquo;scheduler&rdquo; system, which also monitors the telescopes and determines what they should observe between alerts.</span></p><p dir=\"ltr\"><span>Here we will give a brief overview of the GOTO project and the G-TeCS software, focusing on the RSE involvement and outlining the future work planned over the next two years.</span></p><br><strong>Acknowledgements</strong>\n<p dir=\"ltr\"><span>MD is a member of the Research Software Engineering team and the Astrophysics Research Cluster in the School of Mathematical and Physical Sciences at the University of Sheffield, and is funded by the UK Science and Technology Facilities Council (STFC) grant number ST/T003103/1.</span></p><p dir=\"ltr\"><span>The Gravitational-wave Optical Transient Observer (GOTO) project acknowledges the support of the Monash-Warwick Alliance; University of Warwick; Monash University; University of Sheffield; University of Leicester; Armagh Observatory &amp; Planetarium; the National Astronomical Research Institute of Thailand (NARIT); Instituto de Astrof&iacute;sica de Canarias (IAC); University of Portsmouth; University of Turku, and the UK Science and Technology Facilities Council (STFC, grant numbers ST/T007184/1, ST/T003103/1 and ST/Z000165/1).</span></p>",
+   "identifier": "https://doi.org/10.5281/zenodo.17968212",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Developing the GOTO Telescope Control System",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "4.05 MB",
+   "url": "https://zenodo.org/records/17968212",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/doi/10.5281/zenodo.17968223": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.17968223",
+   "@type": "https://schema.org/PresentationDigitalDocument",
+   "author": [
+    {
+     "@type": "Person",
+     "familyName": "St\u00e4hlin",
+     "givenName": "Hannes",
+     "name": "St\u00e4hlin, Hannes"
+    },
+    {
+     "@id": "https://orcid.org/0000-0001-7113-4370",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-7113-4370"
+      }
+     ],
+     "familyName": "Wixinger",
+     "givenName": "Roman",
+     "name": "Wixinger, Roman"
+    }
+   ],
+   "contentSize": "1.27 MB",
+   "creator": [
+    {
+     "@type": "Person",
+     "familyName": "St\u00e4hlin",
+     "givenName": "Hannes",
+     "name": "St\u00e4hlin, Hannes"
+    },
+    {
+     "@id": "https://orcid.org/0000-0001-7113-4370",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "0000-0001-7113-4370"
+      }
+     ],
+     "familyName": "Wixinger",
+     "givenName": "Roman",
+     "name": "Wixinger, Roman"
+    }
+   ],
+   "dateCreated": "2025-12-17T18:46:56.674546+00:00",
+   "dateModified": "2025-12-17T18:46:58.497104+00:00",
+   "datePublished": "2025-12-17",
+   "description": "<p>The advent of Generative AI has transformed how we build AI models and software, but the speed we gain comes at a cost. Large language models (LLMs) let us add &quot;intelligence&quot; to an app in minutes, yet most prototypes stall before production because no one trusts their behaviour. We trace the shift from the traditional <em>data-first, then model</em> pipeline to today&rsquo;s <em>app-first, then API</em> workflow and explain why it leaves teams blind, often without benchmark datasets or KPIs to judge performance.</p><p>The talk presents ways Research Software Engineers can close this gap by making evaluation a first-class citizen. We survey three families of evaluation for AI applications: manual prototypes, data-gathering tools, and synthetic benchmark generation, giving an overview of the field. We do a deep dive into the latest research and reflect on lessons learned over the past few years. To ground the theory, we walk through concrete examples from our own projects.</p><p>Attendees will leave with practical insights for matching evaluation strategy to project maturity, regulatory constraints, and available resources. Evaluation has become the critical bottleneck and RSEs are uniquely placed to turn it into an enabler for reproducible, sustainable science.</p><br>A recording of this session is available on YouTube: <a href=\"https://youtu.be/dCHzTfT1zw8\">https://youtu.be/dCHzTfT1zw8</a>",
+   "identifier": "https://doi.org/10.5281/zenodo.17968223",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "rse",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "From demos to dependability: Practical evaluation strategies for AI applications",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "1.27 MB",
+   "url": "https://zenodo.org/records/17968223",
+   "version": "1.0.0"
+  }
+ ],
+ "https://zenodo.org/record/4298589": [
+  {
+   "@context": "http://schema.org",
+   "@id": "https://doi.org/10.5281/zenodo.4298589",
+   "@type": "https://schema.org/PresentationDigitalDocument",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0002-5789-0572",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "United Kingdom Atomic Energy Authority"
+      }
+     ],
+     "familyName": "Brett",
+     "givenName": "Alys",
+     "name": "Brett, Alys"
+    }
+   ],
+   "contentSize": "3.92 MB",
+   "creator": [
+    {
+     "@id": "https://orcid.org/0000-0002-5789-0572",
+     "@type": "Person",
+     "affiliation": [
+      {
+       "@type": "Organization",
+       "name": "United Kingdom Atomic Energy Authority"
+      }
+     ],
+     "familyName": "Brett",
+     "givenName": "Alys",
+     "name": "Brett, Alys"
+    }
+   ],
+   "dateCreated": "2020-11-30T16:00:15.050782+00:00",
+   "dateModified": "2024-07-19T13:01:41.315572+00:00",
+   "datePublished": "2020-11-30",
+   "description": "<p>Keynote talk given at&nbsp;the first Nordic RSE get-together, held online in place of the postponed first Nordic RSE conference&nbsp;https://nordic-rse.org/events/2020-online-get-together/</p>\n\n<p>The importance of Research Software Engineering as a role, a discipline and a community is becoming more and more widely recognised because it is essential for harnessing the opportunities and of modern, computational research. Alys Brett is head of the Software Engineering Group at the UK Atomic Energy Authority and founding president of the Society for Research Software Engineering. She has just handed over the leadership of the Society after several years in that role.&nbsp;In this talk she will share the experience from the UK of building recognition for the RSE role and developing groups, career structures and communities, and reflect on where we are now with this international movement.</p>",
+   "identifier": "https://doi.org/10.5281/zenodo.4298589",
+   "inLanguage": {
+    "@type": "Language",
+    "alternateName": "eng",
+    "name": "English"
+   },
+   "keywords": "RSE, Research Software Engineering, Careers, Community building",
+   "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "name": "Research Software Engineering: the growth of a movement",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+   },
+   "size": "3.92 MB",
+   "url": "https://zenodo.org/records/4298589"
+  }
+ ]
+}

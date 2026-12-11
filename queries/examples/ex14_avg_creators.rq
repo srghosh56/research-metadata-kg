@@ -1,0 +1,10 @@
+# Average number of creators per output (nested aggregate)
+PREFIX rmkg: <https://w3id.org/rmkg/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX spdx: <https://spdx.org/licenses/>
+SELECT (AVG(?n) AS ?avgCreators) WHERE {
+  SELECT ?o (COUNT(?c) AS ?n) WHERE { ?o rmkg:creator ?c } GROUP BY ?o
+}

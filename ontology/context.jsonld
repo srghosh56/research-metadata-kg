@@ -1,0 +1,49 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "rmkg": "https://w3id.org/rmkg/ontology#",
+    "id": "https://w3id.org/rmkg/id/",
+    "schema": "https://schema.org/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+
+    "Dataset": "rmkg:Dataset",
+    "Software": "rmkg:Software",
+    "Publication": "rmkg:Publication",
+    "OtherOutput": "rmkg:OtherOutput",
+    "Person": "rmkg:Person",
+    "Organization": "rmkg:Organization",
+    "Subject": "rmkg:Subject",
+
+    "title": { "@id": "rmkg:title" },
+    "description": { "@id": "rmkg:description" },
+    "doi": { "@id": "rmkg:doi" },
+    "orcid": { "@id": "rmkg:orcid" },
+    "ror": { "@id": "rmkg:ror" },
+    "name": { "@id": "rmkg:name" },
+    "givenName": { "@id": "rmkg:givenName" },
+    "familyName": { "@id": "rmkg:familyName" },
+    "version": { "@id": "rmkg:version" },
+    "publicationYear": { "@id": "rmkg:publicationYear", "@type": "xsd:gYear" },
+    "dateIssued": { "@id": "rmkg:dateIssued", "@type": "xsd:date" },
+
+    "creator": { "@id": "rmkg:creator", "@type": "@id", "@container": "@set" },
+    "affiliation": { "@id": "rmkg:affiliation", "@type": "@id", "@container": "@set" },
+    "about": { "@id": "rmkg:about", "@type": "@id", "@container": "@set" },
+    "license": { "@id": "rmkg:license", "@type": "@id" },
+    "publisher": { "@id": "rmkg:publisher", "@type": "@id" },
+    "hasPart": { "@id": "rmkg:hasPart", "@type": "@id", "@container": "@set" },
+    "isPartOf": { "@id": "rmkg:isPartOf", "@type": "@id", "@container": "@set" },
+    "dependsOn": { "@id": "rmkg:dependsOn", "@type": "@id", "@container": "@set" },
+    "derivedFrom": { "@id": "rmkg:derivedFrom", "@type": "@id", "@container": "@set" },
+    "supplementTo": { "@id": "rmkg:supplementTo", "@type": "@id", "@container": "@set" },
+    "newVersionOf": { "@id": "rmkg:newVersionOf", "@type": "@id" },
+    "references": { "@id": "rmkg:references", "@type": "@id", "@container": "@set" },
+
+    "prefLabel": { "@id": "skos:prefLabel" },
+    "broader": { "@id": "skos:broader", "@type": "@id" },
+    "wasGeneratedBy": { "@id": "prov:wasGeneratedBy", "@type": "@id" },
+    "wasDerivedFrom": { "@id": "prov:wasDerivedFrom", "@type": "@id" }
+  }
+}

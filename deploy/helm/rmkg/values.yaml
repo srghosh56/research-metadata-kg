@@ -1,0 +1,26 @@
+api:
+  image: {repository: rmkg-api, tag: "0.1.0", pullPolicy: IfNotPresent}
+  replicas: 1
+  port: 8000
+  # sha256 hashes of API keys for curation decisions (never the keys themselves)
+  apiKeyHashes: ""
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}
+    limits: {cpu: "1", memory: 1Gi}
+web:
+  image: {repository: rmkg-web, tag: "0.1.0", pullPolicy: IfNotPresent}
+  replicas: 1
+  port: 3000
+  resources:
+    requests: {cpu: 50m, memory: 128Mi}
+    limits: {cpu: 500m, memory: 512Mi}
+oxigraph:
+  image: {repository: ghcr.io/oxigraph/oxigraph, tag: "0.4.9", pullPolicy: IfNotPresent}
+  port: 7878
+  storage: 5Gi
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}
+    limits: {cpu: "1", memory: 2Gi}
+ingress:
+  enabled: false
+  host: rmkg.local

@@ -1,0 +1,17 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "wavetool",
+  "description": "Spectral analysis toolkit for ocean wave data.",
+  "codeRepository": "https://github.com/example/wavetool",
+  "license": "https://spdx.org/licenses/MIT",
+  "version": "2.1.0",
+  "author": [
+    {"@type": "Person", "givenName": "Wei", "familyName": "Chen"}
+  ],
+  "softwareRequirements": [
+    "https://github.com/numpy/numpy",
+    "https://github.com/scipy/scipy"
+  ],
+  "identifier": "https://doi.org/10.5281/zenodo.1002"
+}

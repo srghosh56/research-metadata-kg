@@ -1,0 +1,173 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_VERSION: "0.6.14"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  lint-type:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: astral-sh/setup-uv@0c5e2b8115b80b4c7c5ddf6ffdd634974642d182 # v5.4.1
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: uv sync --extra dev --extra ml --extra agent --extra api
+      - run: uv run ruff check src tests
+      - run: uv run ruff format --check src tests
+      - run: uv run mypy
+
+  unit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: astral-sh/setup-uv@0c5e2b8115b80b4c7c5ddf6ffdd634974642d182 # v5.4.1
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: uv sync --extra dev --extra ml --extra agent --extra api
+      # offline: recorded fixtures only; competency questions, example queries and SHACL are part of it
+      - run: uv run pytest -q
+
+  integration:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: astral-sh/setup-uv@0c5e2b8115b80b4c7c5ddf6ffdd634974642d182 # v5.4.1
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: uv sync --extra dev --extra ml --extra agent --extra api
+      # testcontainers: Oxigraph server + PostgreSQL (Alembic migrations)
+      - run: uv run pytest -q -m docker tests/integration
+
+  tiny-slice:
+    runs-on: ubuntu-24.04
+    env:
+      KG_DATA_DIR: ${{ github.workspace }}/.ci-data
+      DATABASE_URL: sqlite:///${{ github.workspace }}/.ci-data/ops.sqlite
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: astral-sh/setup-uv@0c5e2b8115b80b4c7c5ddf6ffdd634974642d182 # v5.4.1
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: uv sync --extra dev --extra ml --extra agent --extra api
+      # recorded real records -> map -> link -> SHACL validate -> load -> OWL RL
+      - run: uv run kg pipeline fixtures
+      - run: uv run kg reason compare-cq
+      # agent evaluation smoke with the deterministic mock LLM
+      - run: uv run kg eval agent --mock --modes full --limit 5
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tiny-slice-reports
+          path: .ci-data/eval/
+
+  dags:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: astral-sh/setup-uv@0c5e2b8115b80b4c7c5ddf6ffdd634974642d182 # v5.4.1
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+      # Airflow in its own environment, with the official constraints file
+      - run: |
+          uv venv /tmp/airflow
+          VIRTUAL_ENV=/tmp/airflow uv pip install "apache-airflow==3.3.2" pytest==8.3.5 \
+            --constraint https://raw.githubusercontent.com/apache/airflow/constraints-3.3.2/constraints-3.12.txt
+      - run: /tmp/airflow/bin/python -m pytest tests/unit/test_dags.py -o addopts="" --noconftest -p no:cacheprovider
+        env:
+          AIRFLOW_HOME: /tmp/airflow-home
+          AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+
+  web:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: astral-sh/setup-uv@0c5e2b8115b80b4c7c5ddf6ffdd634974642d182 # v5.4.1
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: npm ci --no-audit --no-fund
+        working-directory: web
+      - run: uv sync --extra dev --extra ml --extra agent --extra api --extra search
+      # the typed client must match the API's current OpenAPI schema
+      - run: uv run python scripts/export_openapi.py && cd web && npm run gen:api && git diff --exit-code src/api/schema.d.ts
+      - run: npm run lint && npm run typecheck && npm run build
+        working-directory: web
+      - run: ./scripts/e2e.sh
+        env:
+          E2E_WORK: ${{ runner.temp }}/e2e
+
+  monitoring:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - run: |
+          docker run --rm -v "$PWD/deploy/prometheus:/p" -w /p --entrypoint promtool prom/prometheus:v3.2.1 check rules alerts.yml
+          docker run --rm -v "$PWD/deploy/prometheus:/p" -w /p --entrypoint promtool prom/prometheus:v3.2.1 test rules alerts_test.yml
+      - run: python3 -c "import json,glob; [json.load(open(f)) for f in glob.glob('deploy/grafana/dashboards/*.json')]"
+
+  images:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: docker/setup-buildx-action@b5ca514318bd6ebac0fb2aedd5d36ec1b5c232a2 # v3.10.0
+      - run: |
+          docker build -f deploy/Dockerfile.api -t rmkg-api:ci .
+          docker build -f deploy/Dockerfile.web -t rmkg-web:ci web
+      - name: Trivy image scan (official image pinned by digest)
+        run: |
+          for image in rmkg-api:ci rmkg-web:ci; do
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+              aquasec/trivy:0.62.1@sha256:fc10faf341a1d8fa8256c5ff1a6662ef74dd38b65034c8ce42346cf958a02d5d \
+              image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 "$image"
+          done
+      - name: Images run as non-root
+        run: |
+          test "$(docker inspect -f '{{.Config.User}}' rmkg-api:ci)" = "10001"
+          test "$(docker inspect -f '{{.Config.User}}' rmkg-web:ci)" = "node"
+
+  helm:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: azure/setup-helm@b9e51907a09c216f16ebe8536097933489208112 # v4.3.0
+        with:
+          version: v3.22.1
+      - uses: helm/kind-action@a1b0e391336a6ee6713a0583f8c6240d70863de3 # v1.12.0
+        with:
+          version: v0.33.0
+          cluster_name: rmkg
+      - run: ./scripts/helm_test.sh
+        env:
+          KIND_CLUSTER: rmkg
+
+  secrets-scan:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

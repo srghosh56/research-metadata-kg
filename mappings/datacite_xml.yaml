@@ -1,0 +1,90 @@
+# Crosswalk: DataCite XML kernel-4 as served by Zenodo OAI-PMH (oai_datacite)
+# -> rmkg ontology. Paths are XPath against the harvested <record> element.
+format: oai_datacite
+kind: xml
+doc: >
+  DataCite kernel-4 XML wrapped in oai_datacite. Same information model as the
+  DataCite JSON, so the crosswalk mirrors datacite_json.yaml in XPath. Known
+  export quirk: Zenodo writes the creator's ORCID into <affiliation>; the
+  mapper rejects identifier-shaped affiliation names.
+namespaces:
+  oai: http://www.openarchives.org/OAI/2.0/
+  dcx: http://datacite.org/schema/kernel-4
+
+iri:
+  doi_path: .//dcx:identifier[@identifierType="DOI"]/text()
+  fallback_path: ./oai:header/oai:identifier/text()
+
+record_type:
+  path: .//dcx:resourceType/@resourceTypeGeneral
+  map:
+    Dataset: Dataset
+    Software: Software
+    Text: Publication
+    JournalArticle: Publication
+    Preprint: Publication
+    Report: Publication
+    Dissertation: Publication
+    ConferencePaper: Publication
+    Book: Publication
+    BookChapter: Publication
+  default: OtherOutput
+
+fields:
+  - target: title
+    path: .//dcx:titles/dcx:title[not(@titleType)]/text()
+    lang_path: .//dcx:language/text()
+    transforms: [html]
+  - target: description
+    path: .//dcx:descriptions/dcx:description[@descriptionType="Abstract"]/text()
+    lang_path: .//dcx:language/text()
+    transforms: [html]
+  - target: publicationYear
+    path: .//dcx:publicationYear/text()
+    datatype: date
+  - target: dateIssued
+    path: .//dcx:dates/dcx:date[@dateType="Issued"]/text()
+    datatype: date
+  - target: version
+    path: .//dcx:version/text()
+    transforms: [strip]
+  - target: license
+    path: .//dcx:rightsList/dcx:rights/@rightsURI
+    transforms: [spdx]
+    is_iri: true
+  - target: license
+    path: .//dcx:rightsList/dcx:rights/@rightsIdentifier
+    transforms: [spdx]
+    is_iri: true
+
+agents:
+  creators:
+    path: .//dcx:creators/dcx:creator
+    name: ./dcx:creatorName/text()
+    given: ./dcx:givenName/text()
+    family: ./dcx:familyName/text()
+    orcid: ./dcx:nameIdentifier[@nameIdentifierScheme="ORCID"]/text()
+    affiliations:
+      path: ./dcx:affiliation
+      name: ./text()
+      ror: ./@affiliationIdentifier
+
+subjects:
+  path: .//dcx:subjects/dcx:subject/text()
+
+relations:
+  path: .//dcx:relatedIdentifiers/dcx:relatedIdentifier
+  type_key: ./@relationType
+  value_key: ./text()
+  skip_url_patterns:
+    - "zenodo\\.org/communities/"
+  map:
+    IsSupplementTo: supplementTo
+    IsDerivedFrom: derivedFrom
+    IsNewVersionOf: newVersionOf
+    IsVersionOf: isVersionOf
+    IsPartOf: isPartOf
+    HasPart: hasPart
+    References: references
+    Cites: references
+    Requires: dependsOn

@@ -1,0 +1,64 @@
+# Crosswalk: OAI-PMH Dublin Core (oai_dc) -> rmkg ontology.
+# Paths are XPath expressions evaluated against the harvested <record> element.
+format: oai_dc
+kind: xml
+doc: >
+  Simple Dublin Core as served by Zenodo's OAI-PMH endpoint. DC is flat and
+  weakly typed: creators are plain names (split heuristically), identifiers
+  are scanned for DOIs, dc:rights URLs are mapped to SPDX where recognised.
+namespaces:
+  oai: http://www.openarchives.org/OAI/2.0/
+  oai_dc: http://www.openarchives.org/OAI/2.0/oai_dc/
+  dc: http://purl.org/dc/elements/1.1/
+
+iri:
+  doi_path: .//dc:identifier/text()
+  fallback_path: ./oai:header/oai:identifier/text()
+
+record_type:
+  path: .//dc:type/text()
+  # Zenodo's oai_dc uses the info:eu-repo/semantics vocabulary. Datasets and
+  # software are exported as "other", so oai_dc alone cannot type them; the
+  # DataCite records for the same DOI supply the precise type.
+  map:
+    Dataset: Dataset
+    Software: Software
+    Text: Publication
+    info:eu-repo/semantics/article: Publication
+    info:eu-repo/semantics/preprint: Publication
+    info:eu-repo/semantics/report: Publication
+    info:eu-repo/semantics/book: Publication
+    info:eu-repo/semantics/bookPart: Publication
+    info:eu-repo/semantics/conferencePaper: Publication
+    info:eu-repo/semantics/conferenceProceedings: Publication
+    info:eu-repo/semantics/doctoralThesis: Publication
+    info:eu-repo/semantics/masterThesis: Publication
+    info:eu-repo/semantics/review: Publication
+    info:eu-repo/semantics/technicalDocumentation: Publication
+    info:eu-repo/semantics/workingPaper: Publication
+  default: OtherOutput
+
+fields:
+  - target: title
+    path: .//dc:title/text()
+    lang_path: .//dc:language/text()
+    transforms: [html]
+  - target: description
+    path: .//dc:description/text()
+    lang_path: .//dc:language/text()
+    transforms: [html]
+  - target: dateIssued
+    path: .//dc:date/text()
+    datatype: date
+  - target: license
+    path: .//dc:rights/text()
+    transforms: [spdx]
+    is_iri: true
+
+agents:
+  creators:
+    path: .//dc:creator
+    name: ./text()
+
+subjects:
+  path: .//dc:subject/text()

@@ -1,0 +1,32 @@
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+dist/
+build/
+
+# Data and caches (raw data stays out of the repo)
+data/
+.cache/
+*.nq.gz
+
+# Node / web
+web/node_modules/
+web/.next/
+web/out/
+web/playwright-report/
+web/test-results/
+web/*.tsbuildinfo
+
+# OS
+.DS_Store
+
+web/.playwright-browsers/
+site/

@@ -1,0 +1,274 @@
+@prefix rmkg:   <https://w3id.org/rmkg/ontology#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <https://schema.org/> .
+@prefix dcat:   <http://www.w3.org/ns/dcat#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix foaf:   <http://xmlns.com/foaf/0.1/> .
+
+#################################################################
+# Ontology header
+#
+# IRI scheme:
+#   Ontology terms:  https://w3id.org/rmkg/ontology#CamelCase (classes)
+#                    https://w3id.org/rmkg/ontology#lowerCamel (properties)
+#   Instances:       https://w3id.org/rmkg/id/{type}/{key}
+#     outputs:  https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.1001
+#     persons:  https://w3id.org/rmkg/id/person/orcid/0000-0002-1825-0097
+#               https://w3id.org/rmkg/id/person/local/{hash} (no ORCID)
+#     orgs:     https://w3id.org/rmkg/id/org/ror/04rrcya72
+#
+# Reuse policy: reuse schema.org, DCAT 3, PROV-O, SKOS and DCMI terms
+# wherever their semantics match; mint only what is missing (typed research
+# outputs with dependency/derivation semantics strong enough for impact
+# analysis). Every minted term carries a label, a definition and, where
+# justified, an equivalence or subclass link into the reused vocabularies.
+#################################################################
+
+<https://w3id.org/rmkg/ontology> a owl:Ontology ;
+    rdfs:label "Research Metadata Knowledge Graph Ontology"@en ;
+    rdfs:comment "A model of open research outputs (datasets, software, publications), the agents behind them, and the links between them, built for cross-source integration, entity resolution, impact analysis and provenance."@en ;
+    owl:versionInfo "0.1.0" ;
+    owl:versionIRI <https://w3id.org/rmkg/ontology/0.1.0> ;
+    dct:license <https://spdx.org/licenses/MIT> .
+
+#################################################################
+# Classes
+#################################################################
+
+rmkg:ResearchOutput a owl:Class ;
+    rdfs:label "Research output"@en ;
+    rdfs:comment "A published research product with a persistent identifier: a dataset, software, publication or other output."@en ;
+    rdfs:subClassOf schema:CreativeWork , prov:Entity .
+
+rmkg:Dataset a owl:Class ;
+    rdfs:label "Dataset"@en ;
+    rdfs:comment "A research output whose primary content is data."@en ;
+    rdfs:subClassOf rmkg:ResearchOutput ;
+    owl:equivalentClass dcat:Dataset ;
+    rdfs:seeAlso schema:Dataset .
+
+rmkg:Software a owl:Class ;
+    rdfs:label "Software"@en ;
+    rdfs:comment "A research output whose primary content is source code or an executable tool."@en ;
+    rdfs:subClassOf rmkg:ResearchOutput ;
+    rdfs:seeAlso schema:SoftwareSourceCode .
+
+rmkg:Publication a owl:Class ;
+    rdfs:label "Publication"@en ;
+    rdfs:comment "A textual research output: article, preprint, report, thesis or book."@en ;
+    rdfs:subClassOf rmkg:ResearchOutput ;
+    rdfs:seeAlso schema:ScholarlyArticle .
+
+rmkg:OtherOutput a owl:Class ;
+    rdfs:label "Other research output"@en ;
+    rdfs:comment "A research output that is none of dataset, software or publication (e.g. images, posters, physical samples)."@en ;
+    rdfs:subClassOf rmkg:ResearchOutput .
+
+rmkg:Person a owl:Class ;
+    rdfs:label "Person"@en ;
+    rdfs:comment "A person who creates or contributes to research outputs."@en ;
+    owl:equivalentClass schema:Person ;
+    rdfs:subClassOf prov:Agent ;
+    rdfs:seeAlso foaf:Person .
+
+rmkg:Organization a owl:Class ;
+    rdfs:label "Organization"@en ;
+    rdfs:comment "An organisation that employs creators, funds or publishes research outputs."@en ;
+    owl:equivalentClass schema:Organization ;
+    rdfs:subClassOf prov:Agent .
+
+rmkg:Subject a owl:Class ;
+    rdfs:label "Subject"@en ;
+    rdfs:comment "A topical concept a research output is about; SKOS concepts from the loaded vocabulary, or source-supplied keywords lifted to concepts."@en ;
+    rdfs:subClassOf skos:Concept .
+
+# Disjointness: an agent is never an output; persons are not organisations.
+rmkg:ResearchOutput owl:disjointWith rmkg:Person , rmkg:Organization .
+rmkg:Person owl:disjointWith rmkg:Organization .
+
+#################################################################
+# Object properties
+#################################################################
+
+rmkg:creator a owl:ObjectProperty ;
+    rdfs:label "creator"@en ;
+    rdfs:comment "A person or organisation that created the output. Order, where known, is kept in rmkg:creatorPosition on a qualified node only when needed; the flat link is what queries use."@en ;
+    rdfs:domain rmkg:ResearchOutput ;
+    rdfs:range prov:Agent ;
+    owl:equivalentProperty schema:creator ;
+    rdfs:subPropertyOf dct:creator .
+
+rmkg:affiliation a owl:ObjectProperty ;
+    rdfs:label "affiliation"@en ;
+    rdfs:comment "The organisation a person was affiliated with when creating an output."@en ;
+    rdfs:domain rmkg:Person ;
+    rdfs:range rmkg:Organization ;
+    owl:equivalentProperty schema:affiliation .
+
+rmkg:about a owl:ObjectProperty ;
+    rdfs:label "about"@en ;
+    rdfs:comment "Links an output to a subject concept."@en ;
+    rdfs:domain rmkg:ResearchOutput ;
+    rdfs:range skos:Concept ;
+    owl:equivalentProperty schema:about ;
+    rdfs:subPropertyOf dct:subject .
+
+rmkg:hasPart a owl:ObjectProperty ;
+    rdfs:label "has part"@en ;
+    rdfs:comment "A compound output (e.g. a collection) and its members."@en ;
+    rdfs:domain rmkg:ResearchOutput ;
+    rdfs:range rmkg:ResearchOutput ;
+    owl:equivalentProperty schema:hasPart ;
+    owl:inverseOf rmkg:isPartOf .
+
+rmkg:isPartOf a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "is part of"@en ;
+    rdfs:comment "Transitive membership: part-of chains roll up to the whole for impact analysis."@en ;
+    rdfs:domain rmkg:ResearchOutput ;
+    rdfs:range rmkg:ResearchOutput ;
+    owl:equivalentProperty schema:isPartOf .
+
+rmkg:dependsOn a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "depends on"@en ;
+    rdfs:comment "Software-to-software (or output-to-output) dependency, e.g. from CodeMeta softwareRequirements or DataCite Requires. Transitive: a change deep in the chain can affect every dependent."@en ;
+    rdfs:domain rmkg:ResearchOutput ;
+    rdfs:range rmkg:ResearchOutput ;
+    rdfs:seeAlso schema:softwareRequirements .
+
+rmkg:derivedFrom a owl:ObjectProperty ;
+    rdfs:label "derived from"@en ;
+    rdfs:comment "This output was produced using the other (DataCite IsDerivedFrom)."@en ;
+    rdfs:domain rmkg:ResearchOutput ;
+    rdfs:range rmkg:ResearchOutput ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+rmkg:supplementTo a owl:ObjectProperty ;
+    rdfs:label "supplement to"@en ;
+    rdfs:comment "This output supplements the other (DataCite IsSupplementTo)."@en ;
+    rdfs:domain rmkg:ResearchOutput ;
+    rdfs:range rmkg:ResearchOutput .
+
+rmkg:newVersionOf a owl:ObjectProperty ;
+    rdfs:label "new version of"@en ;
+    rdfs:comment "Version succession (DataCite IsNewVersionOf). Not transitive by design: version hops are counted in impact analysis."@en ;
+    rdfs:domain rmkg:ResearchOutput ;
+    rdfs:range rmkg:ResearchOutput ;
+    rdfs:subPropertyOf prov:wasRevisionOf .
+
+rmkg:isVersionOf a owl:ObjectProperty ;
+    rdfs:label "is version of"@en ;
+    rdfs:comment "Links a specific version to its version-independent concept record (DataCite IsVersionOf; on Zenodo the concept DOI). Versions sharing a concept are siblings for impact analysis."@en ;
+    rdfs:domain rmkg:ResearchOutput ;
+    rdfs:range rmkg:ResearchOutput .
+
+rmkg:references a owl:ObjectProperty ;
+    rdfs:label "references"@en ;
+    rdfs:comment "Citation or reference between outputs (DataCite References/Cites)."@en ;
+    rdfs:domain rmkg:ResearchOutput ;
+    rdfs:range rmkg:ResearchOutput ;
+    rdfs:seeAlso schema:citation .
+
+rmkg:license a owl:ObjectProperty ;
+    rdfs:label "license"@en ;
+    rdfs:comment "The licence of the output as an SPDX IRI (https://spdx.org/licenses/...)."@en ;
+    rdfs:domain rmkg:ResearchOutput ;
+    owl:equivalentProperty schema:license ;
+    rdfs:subPropertyOf dct:license .
+
+rmkg:publisher a owl:ObjectProperty ;
+    rdfs:label "publisher"@en ;
+    rdfs:comment "The organisation that published or hosts the output."@en ;
+    rdfs:domain rmkg:ResearchOutput ;
+    rdfs:range rmkg:Organization ;
+    owl:equivalentProperty schema:publisher .
+
+# Property chain: the creator of a part also contributed to the whole.
+rmkg:contributedTo a owl:ObjectProperty ;
+    rdfs:label "contributed to"@en ;
+    rdfs:comment "Inferred: an agent who created a part contributed to the whole. Materialised by the property chain creator-of-part."@en ;
+    rdfs:domain prov:Agent ;
+    rdfs:range rmkg:ResearchOutput .
+
+rmkg:creatorOf a owl:ObjectProperty ;
+    rdfs:label "creator of"@en ;
+    owl:inverseOf rmkg:creator .
+
+rmkg:contributedTo owl:propertyChainAxiom ( rmkg:creatorOf rmkg:isPartOf ) .
+
+#################################################################
+# Datatype properties
+#################################################################
+
+rmkg:doi a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "DOI"@en ;
+    rdfs:comment "The output's DOI in lowercase bare form, e.g. 10.5281/zenodo.1001. Functional: one DOI per output node."@en ;
+    rdfs:domain rmkg:ResearchOutput ;
+    rdfs:range xsd:string .
+
+rmkg:orcid a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "ORCID iD"@en ;
+    rdfs:comment "The person's ORCID iD in bare 0000-0000-0000-0000 form."@en ;
+    rdfs:domain rmkg:Person ;
+    rdfs:range xsd:string .
+
+rmkg:ror a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "ROR ID"@en ;
+    rdfs:comment "The organisation's ROR identifier in bare form, e.g. 04rrcya72."@en ;
+    rdfs:domain rmkg:Organization ;
+    rdfs:range xsd:string .
+
+rmkg:title a owl:DatatypeProperty ;
+    rdfs:label "title"@en ;
+    rdfs:comment "Title of the output; language-tagged where the source provides a language."@en ;
+    rdfs:domain rmkg:ResearchOutput ;
+    owl:equivalentProperty schema:name ;
+    rdfs:subPropertyOf dct:title .
+
+rmkg:description a owl:DatatypeProperty ;
+    rdfs:label "description"@en ;
+    rdfs:comment "Abstract or free-text description of the output."@en ;
+    rdfs:domain rmkg:ResearchOutput ;
+    owl:equivalentProperty schema:description .
+
+rmkg:publicationYear a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "publication year"@en ;
+    rdfs:comment "The year the output was published, as xsd:gYear."@en ;
+    rdfs:domain rmkg:ResearchOutput ;
+    rdfs:range xsd:gYear .
+
+rmkg:dateIssued a owl:DatatypeProperty ;
+    rdfs:label "date issued"@en ;
+    rdfs:comment "Normalised to xsd:date where the source gives a full date."@en ;
+    rdfs:domain rmkg:ResearchOutput ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf dct:issued .
+
+rmkg:version a owl:DatatypeProperty ;
+    rdfs:label "version"@en ;
+    rdfs:comment "Version designation of the output, e.g. 2.1.0."@en ;
+    rdfs:domain rmkg:ResearchOutput ;
+    rdfs:range xsd:string ;
+    owl:equivalentProperty schema:version .
+
+rmkg:name a owl:DatatypeProperty ;
+    rdfs:label "name"@en ;
+    rdfs:comment "Display name of a person or organisation."@en ;
+    rdfs:domain prov:Agent ;
+    rdfs:range xsd:string .
+
+rmkg:givenName a owl:DatatypeProperty ;
+    rdfs:label "given name"@en ;
+    rdfs:comment "The person's given name(s)."@en ;
+    rdfs:domain rmkg:Person ;
+    owl:equivalentProperty schema:givenName .
+
+rmkg:familyName a owl:DatatypeProperty ;
+    rdfs:label "family name"@en ;
+    rdfs:comment "The person's family name(s)."@en ;
+    rdfs:domain rmkg:Person ;
+    owl:equivalentProperty schema:familyName .

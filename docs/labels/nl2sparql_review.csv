@@ -1,0 +1,5 @@
+id,level,question,status,rows,note,my_verdict
+m16,medium,What are the 5 most common subjects of software records?,ok,5,ties at rank 5 can make the top-5 set ambiguous,
+h05,hard,Which 5 other organisations most often appear on the same outputs as OpenAIRE Non-Profit Civil Partnership?,ok,5,ties at rank 5 can make the top-5 set ambiguous,
+h07,hard,Which 5 outputs have the most parts?,ok,5,depends on reasoning (hasPart inferred from isPartOf); several collections tie at the top,
+h11,hard,Which 10 keyword subjects linked to a UNESCO Thesaurus concept are used by the most outputs?,ok,10,needs the vocabulary graph (kg map vocab); ties at rank 10 possible,

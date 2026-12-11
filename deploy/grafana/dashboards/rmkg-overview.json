@@ -1,0 +1,286 @@
+{
+  "uid": "rmkg-overview",
+  "title": "Research Metadata KG \u2014 pipeline and API",
+  "schemaVersion": 39,
+  "version": 1,
+  "time": {
+    "from": "now-7d",
+    "to": "now"
+  },
+  "refresh": "1m",
+  "tags": [
+    "rmkg"
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "title": "Harvest records by outcome (latest run)",
+      "type": "barchart",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "rmkg-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (outcome) (rmkg_harvest_records)",
+          "legendFormat": "{{outcome}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "rmkg-prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Stage duration (latest run)",
+      "type": "barchart",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "rmkg-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rmkg_stage_duration_seconds",
+          "legendFormat": "{{stage}} {{source}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "rmkg-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "title": "Mean quality by source",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "rmkg-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rmkg_quality_score",
+          "legendFormat": "{{source}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "rmkg-prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Validation (latest run)",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "rmkg-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rmkg_validation_records",
+          "legendFormat": "{{result}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "rmkg-prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "API requests by status",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "rmkg-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (status) (rate(rmkg_api_requests_total[5m]))",
+          "legendFormat": "{{status}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "rmkg-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 6,
+      "title": "SPARQL latency p50 / p95",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "rmkg-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "B",
+          "expr": "histogram_quantile(0.5, sum by (le) (rate(rmkg_sparql_seconds_bucket[5m])))",
+          "legendFormat": "p50",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "rmkg-prometheus"
+          }
+        },
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(rmkg_sparql_seconds_bucket[5m])))",
+          "legendFormat": "p95",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "rmkg-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 7,
+      "title": "SPARQL rejections by reason",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "rmkg-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (reason) (rate(rmkg_sparql_errors_total[5m]))",
+          "legendFormat": "{{reason}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "rmkg-prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Agent repairs and LLM tokens",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "rmkg-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(rmkg_llm_tokens_total[5m])) by (kind)",
+          "legendFormat": "{{kind}} tokens/s",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "rmkg-prometheus"
+          }
+        },
+        {
+          "refId": "B",
+          "expr": "rate(rmkg_agent_repairs_total[5m])",
+          "legendFormat": "repairs/s",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "rmkg-prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Anomaly flags by source",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "rmkg-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rmkg_anomalies",
+          "legendFormat": "{{source}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "rmkg-prometheus"
+          }
+        }
+      ]
+    }
+  ]
+}

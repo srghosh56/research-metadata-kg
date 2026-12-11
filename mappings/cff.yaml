@@ -1,0 +1,49 @@
+# Crosswalk: CITATION.cff (Citation File Format 1.2) -> rmkg ontology.
+format: cff
+kind: yaml
+doc: >
+  CITATION.cff is YAML. Authors are given/family structured; doi or
+  identifiers[].value carry the DOI; license is an SPDX identifier string.
+
+iri:
+  doi_path: doi
+  fallback_path: repository-code
+
+record_type:
+  path: type
+  map:
+    software: Software
+    dataset: Dataset
+  default: Software
+
+fields:
+  - target: title
+    path: title
+    transforms: [strip]
+  - target: description
+    path: abstract
+    transforms: [strip]
+  - target: version
+    path: version
+    transforms: [strip]
+  - target: license
+    path: license
+    transforms: [spdx]
+    is_iri: true
+  - target: dateIssued
+    path: date-released
+    datatype: date
+
+agents:
+  creators:
+    path: authors.*
+    name: name
+    given: given-names
+    family: family-names
+    orcid: orcid
+    affiliations:
+      path: affiliation
+      name: ""
+
+subjects:
+  path: keywords.*

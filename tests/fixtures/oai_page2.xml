@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/">
+  <responseDate>2024-05-01T10:00:05Z</responseDate>
+  <request verb="ListRecords" resumptionToken="tok-1">https://zenodo.example/oai2d</request>
+  <ListRecords>
+    <record>
+      <header status="deleted">
+        <identifier>oai:zenodo.example:0999</identifier>
+        <datestamp>2024-04-22T12:00:00Z</datestamp>
+      </header>
+    </record>
+    <resumptionToken completeListSize="3" cursor="2"></resumptionToken>
+  </ListRecords>
+</OAI-PMH>

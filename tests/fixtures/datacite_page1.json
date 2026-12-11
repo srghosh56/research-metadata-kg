@@ -1,0 +1,41 @@
+{
+  "data": [
+    {
+      "id": "10.5281/zenodo.1001",
+      "type": "dois",
+      "attributes": {
+        "doi": "10.5281/zenodo.1001",
+        "titles": [{"title": "Ocean temperature dataset 2023"}],
+        "creators": [
+          {
+            "name": "Garcia, Maria",
+            "givenName": "Maria",
+            "familyName": "Garcia",
+            "nameIdentifiers": [
+              {"nameIdentifier": "https://orcid.org/0000-0002-1825-0097", "nameIdentifierScheme": "ORCID"}
+            ],
+            "affiliation": [
+              {"name": "Marine Institute", "affiliationIdentifier": "https://ror.org/04rrcya72", "affiliationIdentifierScheme": "ROR"}
+            ]
+          },
+          {"name": "Chen, Wei", "givenName": "Wei", "familyName": "Chen", "nameIdentifiers": [], "affiliation": [{"name": "Marine Institute"}]}
+        ],
+        "subjects": [{"subject": "oceanography"}, {"subject": "sea surface temperature"}],
+        "types": {"resourceTypeGeneral": "Dataset"},
+        "rightsList": [{"rightsIdentifier": "cc-by-4.0", "rightsIdentifierScheme": "SPDX"}],
+        "relatedIdentifiers": [
+          {"relationType": "IsSupplementTo", "relatedIdentifier": "10.5281/zenodo.1002", "relatedIdentifierType": "DOI"},
+          {"relationType": "References", "relatedIdentifier": "https://github.com/example/wavetool", "relatedIdentifierType": "URL"}
+        ],
+        "publicationYear": 2024,
+        "updated": "2024-04-20T08:00:00Z",
+        "url": "https://zenodo.example/records/1001"
+      }
+    }
+  ],
+  "links": {
+    "self": "https://api.datacite.example/dois?page%5Bcursor%5D=1",
+    "next": "https://api.datacite.example/dois?page%5Bcursor%5D=tok2&page%5Bsize%5D=100"
+  },
+  "meta": {"total": 2}
+}

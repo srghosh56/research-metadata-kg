@@ -1,0 +1,58 @@
+# Crosswalk: schema.org JSON-LD from record landing pages -> rmkg ontology.
+# The harvester stores a JSON array of the ld+json blocks on the page; the
+# record_root picks the first block (Zenodo emits one per page).
+format: schema_jsonld
+kind: json
+doc: >
+  schema.org JSON-LD embedded in landing pages. Types arrive as schema.org
+  class names; creators are Person objects whose @id is often an ORCID URL.
+
+record_root: "*"
+
+iri:
+  doi_path: "@id"
+  fallback_path: url
+
+record_type:
+  path: "@type"
+  map:
+    Dataset: Dataset
+    SoftwareSourceCode: Software
+    SoftwareApplication: Software
+    ScholarlyArticle: Publication
+    Article: Publication
+    CreativeWork: OtherOutput
+  default: OtherOutput
+
+fields:
+  - target: title
+    path: name
+    transforms: [strip]
+  - target: description
+    path: description
+    transforms: [html]
+  - target: dateIssued
+    path: datePublished
+    datatype: date
+  - target: license
+    path: license
+    transforms: [spdx]
+    is_iri: true
+  - target: version
+    path: version
+    transforms: [strip]
+
+agents:
+  creators:
+    path: creator.*
+    name: name
+    given: givenName
+    family: familyName
+    orcid: "@id"
+    affiliations:
+      path: affiliation.*
+      name: name
+      ror: "@id"
+
+subjects:
+  path: keywords

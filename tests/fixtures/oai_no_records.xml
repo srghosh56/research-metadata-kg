@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/">
+  <responseDate>2024-05-02T10:00:00Z</responseDate>
+  <request verb="ListRecords">https://zenodo.example/oai2d</request>
+  <error code="noRecordsMatch">No records match the given criteria</error>
+</OAI-PMH>

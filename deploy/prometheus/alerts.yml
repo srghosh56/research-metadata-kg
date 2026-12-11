@@ -1,0 +1,55 @@
+groups:
+  - name: rmkg-pipeline
+    rules:
+      - alert: PipelineHarvestFailures
+        expr: sum by (source) (rmkg_harvest_records{outcome="failed"}) > 0
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "Harvest of {{ $labels.source }} had failed records"
+          runbook: "docs/RUNBOOK.md#drill-1--a-source-starts-failing"
+      - alert: PipelineStale
+        expr: time() - max by (stage) (rmkg_stage_last_run_timestamp_seconds{stage=~"harvest|load"}) > 2 * 86400
+        for: 15m
+        labels: {severity: critical}
+        annotations:
+          summary: "Stage {{ $labels.stage }} has not completed for more than two days (pipeline failed or stopped)"
+          runbook: "docs/RUNBOOK.md#drill-1--a-source-starts-failing"
+      - alert: QualityDrop
+        expr: (rmkg_quality_score - rmkg_quality_score offset 1d) < -0.05
+        for: 30m
+        labels: {severity: warning}
+        annotations:
+          summary: "Mean quality of {{ $labels.source }} dropped by more than 0.05 within a day"
+          runbook: "docs/RUNBOOK.md#drill-2--quality-drops-after-an-upstream-change"
+      - alert: QuarantineSpike
+        expr: rmkg_validation_records{result="quarantined"} > 100
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "More than 100 records quarantined by SHACL in the latest run"
+          runbook: "docs/RUNBOOK.md#drill-2--quality-drops-after-an-upstream-change"
+      - alert: AnomalyDetected
+        expr: increase(rmkg_anomalies[1d]) > 0
+        labels: {severity: info}
+        annotations:
+          summary: "Anomaly check flagged new weeks for {{ $labels.source }}"
+          runbook: "docs/RUNBOOK.md#drill-2--quality-drops-after-an-upstream-change"
+  - name: rmkg-api
+    rules:
+      - alert: ApiErrorRate
+        expr: |
+          sum(rate(rmkg_api_requests_total{status=~"5.."}[5m]))
+            / clamp_min(sum(rate(rmkg_api_requests_total[5m])), 1e-9) > 0.05
+        for: 10m
+        labels: {severity: critical}
+        annotations:
+          summary: "API 5xx rate above 5% for 10 minutes"
+          runbook: "docs/RUNBOOK.md#drill-3--api-errors-or-slow-sparql"
+      - alert: SparqlRejectionsHigh
+        expr: sum(rate(rmkg_sparql_errors_total{reason=~"timeout|engine"}[10m])) > 0.1
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "SPARQL timeouts/engine errors above 0.1/s"
+          runbook: "docs/RUNBOOK.md#drill-3--api-errors-or-slow-sparql"

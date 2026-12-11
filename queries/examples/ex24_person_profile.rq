@@ -1,0 +1,14 @@
+# Everything about one person (star query + OPTIONALs)
+PREFIX rmkg: <https://w3id.org/rmkg/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX spdx: <https://spdx.org/licenses/>
+SELECT ?name ?orcid ?orgName ?outputTitle WHERE {
+  ?p rmkg:orcid "0000-0002-1825-0097" ; rmkg:name ?name .
+  BIND(?p AS ?person)
+  OPTIONAL { ?p rmkg:orcid ?orcid }
+  OPTIONAL { ?p rmkg:affiliation/rmkg:name ?orgName }
+  OPTIONAL { ?o rmkg:creator ?p ; rmkg:title ?outputTitle }
+}

@@ -1,0 +1,39 @@
+rule_files:
+  - alerts.yml
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'rmkg_harvest_records{source="datacite", outcome="failed"}'
+        values: "0 0 3 3 3 3 3 3 3"
+      - series: 'rmkg_api_requests_total{route="/sparql", status="500"}'
+        values: "0+10x20"
+      - series: 'rmkg_api_requests_total{route="/sparql", status="200"}'
+        values: "0+10x20"
+      - series: 'rmkg_validation_records{result="quarantined"}'
+        values: "1 1 250 250 250 250 250 250 250 250 250 250 250 250"
+    alert_rule_test:
+      - eval_time: 8m
+        alertname: PipelineHarvestFailures
+        exp_alerts:
+          - exp_labels: {severity: warning, source: datacite}
+            exp_annotations:
+              summary: "Harvest of datacite had failed records"
+              runbook: "docs/RUNBOOK.md#drill-1--a-source-starts-failing"
+      - eval_time: 18m
+        alertname: ApiErrorRate
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations:
+              summary: "API 5xx rate above 5% for 10 minutes"
+              runbook: "docs/RUNBOOK.md#drill-3--api-errors-or-slow-sparql"
+      - eval_time: 13m
+        alertname: QuarantineSpike
+        exp_alerts:
+          - exp_labels: {severity: warning, result: quarantined}
+            exp_annotations:
+              summary: "More than 100 records quarantined by SHACL in the latest run"
+              runbook: "docs/RUNBOOK.md#drill-2--quality-drops-after-an-upstream-change"
+      - eval_time: 1m
+        alertname: PipelineHarvestFailures
+        exp_alerts: []

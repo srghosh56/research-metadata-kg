@@ -1,0 +1,28 @@
+# API / CLI image. Non-root, dependencies from uv.lock, no build tools at runtime.
+FROM ghcr.io/astral-sh/uv:0.6.14@sha256:3362a526af7eca2fcd8604e6a07e873fb6e4286d8837cb753503558ce1213664 AS uv
+
+FROM python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c AS build
+COPY --from=uv /uv /usr/local/bin/uv
+ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
+WORKDIR /app
+COPY pyproject.toml uv.lock README.md ./
+RUN uv sync --frozen --no-install-project --extra api --extra agent --extra ml --extra search
+COPY src ./src
+RUN uv sync --frozen --extra api --extra agent --extra ml --extra search
+
+FROM python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+RUN groupadd --system --gid 10001 rmkg && useradd --system --uid 10001 --gid rmkg --home /app rmkg
+WORKDIR /app
+COPY --from=build --chown=rmkg:rmkg /app /app
+COPY --chown=rmkg:rmkg config.yaml alembic.ini ./
+COPY --chown=rmkg:rmkg alembic ./alembic
+COPY --chown=rmkg:rmkg ontology ./ontology
+COPY --chown=rmkg:rmkg mappings ./mappings
+COPY --chown=rmkg:rmkg shapes ./shapes
+COPY --chown=rmkg:rmkg queries ./queries
+ENV PATH="/app/.venv/bin:$PATH" KG_DATA_DIR=/data PYTHONUNBUFFERED=1
+RUN mkdir -p /data && chown rmkg:rmkg /data
+USER 10001
+EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=3s CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"
+CMD ["uvicorn", "kg.api.app:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]

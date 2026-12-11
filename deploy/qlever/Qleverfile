@@ -1,0 +1,25 @@
+# QLever read replica of the knowledge graph, built from the N-Quads dump.
+# Use with qlever-control (https://github.com/ad-freiburg/qlever-control):
+#   cp data/dumps/rmkg_*.nq data/qlever/   &&   cd data/qlever && qlever index && qlever start
+# or the compose `qlever` profile (docker-compose.yml), which runs the same server.
+[data]
+NAME         = rmkg
+DESCRIPTION  = Research Metadata Knowledge Graph (named graphs per source record, PROV-O)
+FORMAT       = nq
+
+[index]
+INPUT_FILES     = rmkg_*.nq
+CAT_INPUT_FILES = cat ${INPUT_FILES}
+SETTINGS_JSON   = { "num-triples-per-batch": 1000000 }
+STXXL_MEMORY    = 2G
+
+[server]
+PORT               = 7001
+ACCESS_TOKEN       = rmkg_local_only
+MEMORY_FOR_QUERIES = 2G
+CACHE_MAX_SIZE     = 1G
+TIMEOUT            = 60s
+
+[runtime]
+SYSTEM = docker
+IMAGE  = docker.io/adfreiburg/qlever@sha256:22bada6032ee54e80aabd94b745143f9e753ecc5921b2e2f3bd0796e75eb8c94

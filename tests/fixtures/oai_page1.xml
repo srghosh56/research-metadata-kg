@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/">
+  <responseDate>2024-05-01T10:00:00Z</responseDate>
+  <request verb="ListRecords" metadataPrefix="oai_dc">https://zenodo.example/oai2d</request>
+  <ListRecords>
+    <record>
+      <header>
+        <identifier>oai:zenodo.example:1001</identifier>
+        <datestamp>2024-04-20T08:00:00Z</datestamp>
+        <setSpec>user-testset</setSpec>
+      </header>
+      <metadata>
+        <oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/"
+                   xmlns:dc="http://purl.org/dc/elements/1.1/">
+          <dc:title>Ocean temperature dataset 2023</dc:title>
+          <dc:creator>Garcia, Maria</dc:creator>
+          <dc:creator>Chen, Wei</dc:creator>
+          <dc:subject>oceanography</dc:subject>
+          <dc:description>Daily sea surface temperatures from moored buoys.</dc:description>
+          <dc:date>2024-04-15</dc:date>
+          <dc:type>Dataset</dc:type>
+          <dc:identifier>https://doi.org/10.5281/zenodo.1001</dc:identifier>
+          <dc:rights>https://creativecommons.org/licenses/by/4.0/legalcode</dc:rights>
+          <dc:language>eng</dc:language>
+        </oai_dc:dc>
+      </metadata>
+    </record>
+    <record>
+      <header>
+        <identifier>oai:zenodo.example:1002</identifier>
+        <datestamp>2024-04-21T09:30:00Z</datestamp>
+      </header>
+      <metadata>
+        <oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/"
+                   xmlns:dc="http://purl.org/dc/elements/1.1/">
+          <dc:title>wavetool: spectral analysis software</dc:title>
+          <dc:creator>Chen, Wei</dc:creator>
+          <dc:type>Software</dc:type>
+          <dc:identifier>https://doi.org/10.5281/zenodo.1002</dc:identifier>
+        </oai_dc:dc>
+      </metadata>
+    </record>
+    <resumptionToken completeListSize="3" cursor="0">tok-1</resumptionToken>
+  </ListRecords>
+</OAI-PMH>

@@ -1,0 +1,122 @@
+id,system,kind,question,answer,judge_verdict,my_label
+t1-00,vector,faithfulness,"Which organisations most often co-create outputs about ""covid 19"", and how many each?"," The organisation that most often co-creates outputs about ""covid 19"" is Imperial College London, with 2 outputs each [https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.3754127, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.3754178, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.3760739, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.3780035, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.3817081, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.3784603, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.3832239, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.3766704, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.3766232]. The other organisation that co-creates outputs about ""covid 19"" is LEIZA - Leibniz-Zentrum für Archäologie, with 8 outputs each [https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.3760739, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.3817081, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.3780035, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.3832239, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.3784603, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.3766704, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.3766232, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.3930723].",1,
+t1-00,graph,faithfulness,"Which organisations most often co-create outputs about ""covid 19"", and how many each?","1. Diamond Light Source - 2 outputs
+2. SGC-Oxford - 2 outputs (co-creating with Diamond Light Source in one of the outputs)
+3. Tehran University of Medical Sciences, Tehran, Iran - 1 output
+4. Universidade Federal de Goiás - UFG; Universidade Federal do Tocantins - UFT - 1 output (co-creating with another organisation)
+5. Department of Molecular Medicine, School of Advanced Technologies in Medicine, Tehran University of Medical Sciences, Tehran, Iran - 1 output
+6. American University of the Caribbean, Cupe Coy, Saint Maarten, Kingdom of the Netherlands - 1 output
+7. Faculty of Medicine, University of Medicine and Pharmacy at Ho Chi Minh City, Ho Chi Minh City 700000, Vietnam - 1 output
+8. R.C.S.M. Government Medical College, Kolhapur 41002, Maharashtra, India - 1 output
+9. Radiology Department, Vinmec International Hospital, Ho Chi Minh City, Vietnam - 1 output
+10. School of Medicine, Sabzevar University of Medical Sciences, Sabzevar, Iran - 1 output
+11. School of Tropical Medicine and Global Health, Nagasaki University, Nagasaki 852-8523, Japan - 1 output
+12. Vietnam National Hospital for Tropical Diseases, Ha Noi 10000, Vietnam - 1 output
+13. Department of Biology, Western University, London, Ontario, Canada. - 1 output
+14. London Health Sciences Centre, London, Ontario, Canada. - 1 output
+15. Utrecht University; utrecht university - 2 outputs (co-creating in one of the outputs)
+16. ISTI-CNR - 1 output
+17. University of Bridgeport - 1 output
+18. Department of Molecular Medi",1,
+t1-05,vector,faithfulness,"Which organisations most often co-create outputs about ""rse"", and how many each?"," The University of Manchester and the Julich Supercomputing Centre, FZJ are the organisations that most often co-create outputs about ""rse"". The University of Manchester has 7 associated outputs, and the Julich Supercomputing Centre, FZJ has 1 associated output. [https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.14290396, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.14290451, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.14290313, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.14290349, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.14290380, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.17967511, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.7231916]",1,
+t1-05,graph,faithfulness,"Which organisations most often co-create outputs about ""rse"", and how many each?"," The organisations that most often co-create outputs about ""rse"" are:
+
+1. Technische Universität Braunschweig (2 times in the year 2023)
+2. Argonne National Laboratory, Lawrence Berkeley National Laboratory, National Institute of Standards and Technology (1 time in the year 2023)
+3. A2A Calore & Servizi, RSE (1 time in the year 2020)
+4. University of Cambridge (1 time in the year 2023)
+
+Each of the first three organizations co-created outputs about ""rse"" twice, while the last one co-created an output once.",1,
+t2-00,vector,faithfulness,Who most often co-creates research outputs with Juan M. Banda?, The context does not contain any information about a person named Juan M. Banda co-creating research outputs.,0,
+t2-00,graph,faithfulness,Who most often co-creates research outputs with Juan M. Banda?," The individuals who most often co-create research outputs with Juan M. Banda, according to the provided dataset, are Gerardo Chowell, Ramya Tekumalla, Guanyu Wang, Jingyuan Yu, and Tuo Liu. Elena Tutubalina also co-creates research outputs with Juan M. Banda, but less frequently.",1,
+t3-00,vector,faithfulness,Which organisations is Juan M. Banda affiliated with?, The context does not contain any information about a person named Juan M. Banda.,0,
+t3-00,graph,faithfulness,Which organisations is Juan M. Banda affiliated with?, Georgia State University,0,
+t2-05,vector,faithfulness,Who most often co-creates research outputs with Amelia Carolina Sparavigna?, The context does not contain information about who Amelia Carolina Sparavigna most often co-creates research outputs with.,0,
+t2-05,graph,faithfulness,Who most often co-creates research outputs with Amelia Carolina Sparavigna?," The records provided show that Amelia Carolina Sparavigna most often co-creates research outputs with herself, as all the records have the same creator field. However, it is possible that there are other co-creators not listed in the provided records.",1,
+t3-05,vector,faithfulness,Which organisations is Amelia Carolina Sparavigna affiliated with?, The context does not contain any information about Amelia Carolina Sparavigna.,0,
+t3-05,graph,faithfulness,Which organisations is Amelia Carolina Sparavigna affiliated with?, The organisation that Amelia Carolina Sparavigna is affiliated with is Politecnico di Torino.,1,
+t4-00,vector,faithfulness,Which subjects does OpenAIRE Non-Profit Civil Partnership produce the most research outputs about?," The context does not provide enough information to determine which subjects OpenAIRE Non-Profit Civil Partnership produces the most research outputs about, as the context only lists outputs associated with OpenAIRE, not the specific organization. However, the subjects mentioned in the context that are related to OpenAIRE include: coara, open science, responsible research assessment, scholarly communication, engagement, liaison, scholarly communication, open researcher and contributor id, open science, openaire, openaire research graph, orcid, orcid de, organization identifier, pid.",1,
+t4-00,graph,faithfulness,Which subjects does OpenAIRE Non-Profit Civil Partnership produce the most research outputs about?," Based on the provided data, OpenAIRE Non-Profit Civil Partnership produces research outputs related to the following subjects:
+
+1. The OpenAIRE Graph (Empowering Research through Open Science)
+2. Open Science Monitoring
+3. Discovery
+4. Bibliometrics
+5. Community Calls
+6. FAIR Research Data Management
+7. Introducing the New OpenAIRE Graph API (Public Training)
+
+These subjects are inferred from the titles of the research outputs associated with OpenAIRE Non-Profit Civil Partnership.",1,
+t4-05,vector,faithfulness,Which subjects does Aristotle University of Thessaloniki produce the most research outputs about?, The context does not contain information about research outputs produced by Aristotle University of Thessaloniki.,0,
+ff-00,vector,correctness,Which research communities in this graph connect COVID-19 data work with research software engineering?," The research communities in the provided context that connect COVID-19 data work with research software engineering are:
+
+1. ATHENA Research Center, ATHENA Research and Innovation Center, ATHENA Research and Innovation Centre, and Bielefeld University [2020, 2021]
+2. IRB, JYU, KTH, MPG, UNIMAN, UU [2021]
+
+The connection is through the OpenAIRE Covid-19 publications, datasets, software and projects metadata, which are created by members of these research communities. The metadata includes COVID-19 data and also mentions research software, as indicated by the presence of the subject ""high performance computing"" in the BioExcel-2 Deliverable 6.3 record.",1,
+ff-00,graph,correctness,Which research communities in this graph connect COVID-19 data work with research software engineering?," From the provided data, there is no direct connection between COVID-19 data work and research software engineering in this graph. However, it's important to note that research software engineering is a broad field and can be applied to various domains, including but not limited to COVID-19 data analysis. For instance, the ""Reproducibility in Software Engineering"" records (2024) might indirectly relate to COVID-19 data analysis if the software engineering practices are being applied to improve the reproducibility and reliability of COVID-19 data analysis tools or workflows. But without more specific context or data, it's challenging to make a definitive connection between these two areas in this particular dataset.",0,
+ff-01,vector,correctness,"Who are the most connected people around the OpenAIRE infrastructure work, and what do they produce?","1. Paolo Manghi and Paolo Manghi from CNR (Consiglio Nazionale delle Ricerche) have produced ""The OpenAIRE Graph: An open infrastructure for and by the community"" [https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.13992888].
+
+2. Androniki Pavlidou and Natalia Manola from ATHENA Research and Innovation Centre have produced ""Business Models fit for Sustainable Growth in Open Infrastructures: The OpenAIRE case"" [https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.13992504].
+
+3. Alessia Bardi from CNR (Consiglio Nazionale delle Ricerche) has produced ""OpenAIRE Strategy 2023-2025 Presentation"" [https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.4670259] and ""OpenAIRE Research Graph Dump: new collected projects"" [https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.6419022].
+
+4. Eloy Rodrigues and Pedro Principe from ATHENA Research and Innovation Centre have produced ""36th OpenAIRE Content Providers Community Call"" [https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.15126063].
+
+5. Androniki Pavlidou from OpenAIRE Non-Profit Civil Partnership has produced ""The added value of Open Science: OpenAIRE services at Business Intelligence and Analytics Athens meetup"" [https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.7866461].
+
+6. Alessia Bardi, Claudio Atzori, Paolo Manghi, and Paolo Manghi from CNR (Consiglio Nazionale delle Ricerche) have produced ""Openaire2020 D8.1 - Openaire Data Model"" [https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.1257314].
+
+These people are connec",1,
+ff-01,graph,correctness,"Who are the most connected people around the OpenAIRE infrastructure work, and what do they produce?"," Based on the provided data, here are some of the most connected people around the OpenAIRE infrastructure work and a brief overview of what they produce:
+
+1. Pey Lian Lim (STScI; Space Telescope Science Institute) - Produces Astropy Infrastructure Flowchart. The work seems to be related to the Astropy project, which is an open-source Python package for astronomy.
+
+2. Ahmad Asmar (Local ID) - Produces Infrastructure in Jerusalem: Policy paper. The work appears to be a policy paper related to urban planning and infrastructure development in Jerusalem.
+
+3. Cristina Díez-Vives, Josep M. Gasol, Silvia G. Acinas - Produce a study on Spatial and temporal variability among marine Bacteroidetes populations in the NW Mediterranean Sea. The study seems to be focused on bacteroidetes populations, card fish, and the structure of these populations in the NW Mediterranean Sea.
+
+4. Aleksandra Efimova, Annett Bartsch, Barbara Widhalm, Bartsch Annett, Clemens von Baeckmann, Georg Pointner, Rodrigue Tanguy - Produce the Sentinel-1/2 derived Arctic Coastal Human Impact dataset (SACHI). The dataset seems to be focused on the Arctic, infrastructure, and settlements.
+
+5. Angela Oberthür, Carole Goble, Dimitris Thanos, Rüdiger Ettrich, Sarah Butcher, Thomas Höfer, Tomas Rolinek - Produce a report on the future needs with respect to storage and hardware for the ISBE (Integrated Strategies for Bedfordia exigua) project. The report seems to be focused on infrastructure, storage of data, and systems bi",1,
+ff-02,vector,correctness,"What kinds of outputs does RWTH Aachen University contribute, and on which topics?"," RWTH Aachen University contributes outputs related to Engineering Sciences, specifically FAIR Metric for Engineering Sciences, as seen in the provided context. The outputs are work results, and they are associated with subjects such as fair, fair metrics, nfdi4ing, rdm, research data management, and sig. The years associated with these outputs are 2025.",1,
+ff-02,graph,correctness,"What kinds of outputs does RWTH Aachen University contribute, and on which topics?"," RWTH Aachen University contributes outputs on various topics related to research data management (RDM), data mesh, decentralised governance, data product, socio-technical aspects, and community-driven RDM. Some specific outputs include:
+
+1. Community-driven RDM Trainings Experiences on community involvement from NFDI4ING (2025) - Christian Langenbach, Janna Neumann, Kerstin Vanessa Wedlich-Zachodin, Kerstin Wedlich-Zachodin, Mario Moser, Ute Trautwein-Bruns
+2. Data Mesh for RDM in the Engineering Sciences (2025) - Anas Abdelrazeq, Mario Moser, Robert H. Schmitt, Robert Schmitt, Tobias Hamann
+3. NFDI4ING - The German national research data infrastructure for engineering sciences (2025) - Annett Schwarz, Dr. rer. nat. Évariste Demandt, Ines Scholten-Strauch, Mario Moser, Rer. Nat. Évariste Demandt, Thorsten Schwetje
+4. Memorandum of Understanding between NFDI4ING and NFDI4Energy (2026) - Astrid Nieße, Dr. rer. nat. Évariste Demandt, Emilie Frost, Gerald Jagusch, Gerald Wolfgang Jagusch, Peter F. Pelz, Peter Pelz, Rer. Nat. Évariste Demandt, Robert H. Schmitt, Robert Schmitt, Stephan Ferenz, Thorsten Schwetje
+5. NFDI4ING Fiona Summer School ""Driving RDM"": 0. Cover (2026) - Dr. rer. nat. Évariste Demandt, Lukas Bossert, Lukas C. Bossert, Mario Moser, Rac Thomas, Rer. Nat. Évariste Demandt, Thomas Rac, Tobias Hamann, Wolf Zinke, wolf zinke
+6. From zero to data hero: teaching research data management through physical phone experiments (2026) - Anas Abdelrazeq, Annett Schwarz, Dr. ",1,
+ff-03,vector,correctness,Which datasets about SARS-CoV-2 were produced by more than one organisation?," The datasets produced by more than one organisation are:
+
+1. [https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.4743829] pha4ge/SARS-CoV-2-Contextual-Data-Specification: Release V 2.0.0 [CDC, Faculty of Computer Science, Dalhousie University, Instituto de Medicina Molecular João Lobo Antunes, Quadram Institute Bioscience]
+2. [https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.4278326] Code and data sharing for manuscript titled ""Transmission heterogeneities, kinetics, and controllability of SARS-CoV-2"" [Department of Epidemiology and Biostatistics, Indiana University School of Public Health, Bloomington, IN, USA, ISI Foundation, Turin, Italy., Department of Epidemiology and Biostatistics, Indiana University School of Public Health, Bloomington, IN, USA, Laboratory for the Modeling of Biological and Socio-technical Systems, Northeastern University, Boston, MA USA., Division of International Epidemiology and Population Studies, Fogarty International Center, National Institutes of Health, Bethesda, MD, USA., Hunan Provincial Center for Disease Control and Prevention, Changsha, China., Laboratory for the Modeling of Biological and Socio-technical Systems, Northeastern University, Boston, MA USA, ISI Foundation, Turin, Italy., Laboratory for the Modeling of Biological and Socio-technical Systems, Northeastern University, Boston, MA USA, ISI Foundation, Turin, Italy., School of Public Health, Fudan University, Key Laboratory of Public Health Safety, Ministry of Education, Sha",1,
+ff-03,graph,correctness,Which datasets about SARS-CoV-2 were produced by more than one organisation?," There are no datasets in the provided list that are specifically about SARS-CoV-2. However, if we consider datasets related to research that might include SARS-CoV-2, the ""DOIBoost Dataset Dump"" was produced by multiple organizations:
+
+- CNR (Consiglio Nazionale delle Ricerche)
+- CNR - ISTI (ISTI - CNR)
+- CNR-ISTI (CNR-ISTI)
+- ISTI - CNR & OpenAIRE AMKE (ISTI - CNR & OpenAIRE AMKE)
+
+These organizations might have contributed to datasets related to SARS-CoV-2 research, but it's not explicitly stated in the provided list.",0,
+ff-04,vector,correctness,How are the multiplexed histology COVID-19 lung datasets related to each other?," The multiplexed histology COVID-19 lung datasets are related to each other as they are all part of the same research project, specifically the ""Multiplexed histology of COVID-19 post-mortem lung samples"" [https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.7473665]. However, they are divided into different Fields of View (FOV) and Case types (Control, Chronic), and they were created by different creators and organisations at different times. For example, CONTROL CASE 1 FOV3 [https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.7447491] was created by Anja E. Hauser, Anna Pascual Reguant, Helena Radbruch, and Ronja Mothes from Charité-Universitätsmedizin Berlin and Deutsches Rheuma-Forschungszentrum & Charité-Universitätsmedizin Berlin in 2022, while CHRONIC CASE 1 FOV3 [https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.7540483] was created by Anna Pascual Reguant from the same organisations in 2023.",1,
+ff-04,graph,correctness,How are the multiplexed histology COVID-19 lung datasets related to each other?," The multiplexed histology COVID-19 lung datasets are not directly related to each other in the provided list. The list contains various research outputs, including articles, datasets, and surveys, but none of them are related to multiplexed histology COVID-19 lung datasets specifically. To find information about the relationship between multiplexed histology COVID-19 lung datasets, one would need to search for relevant studies or datasets that specifically focus on this topic.",0,
+ff-05,vector,correctness,"Which software projects have the most released versions, and who maintains them?"," The software projects with the most released versions are the Newcastle University Research Software Engineering Annual Reports, with a total of 6 versions from 2019 to 2025 [https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.14800195, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.14800242, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.14800255, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.14800267, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.14800275, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.14800289]. The creators of these reports are the Research Software Engineering Team at Newcastle University.",1,
+ff-05,graph,correctness,"Which software projects have the most released versions, and who maintains them?"," To find the software projects with the most released versions, we can look for the records that have the subject ""deliverable"". Here are the software projects that have multiple deliverables (versions) associated with them:
+
+1. GRAVITATE PROJECT: It has two deliverables (versions) associated with it. The creators are Ilan Shimshoni and Stephen Phillips C.
+2. heron: It has two versions created by Mikhail Raskin.
+
+To find out who maintains these software projects, we can look for the creators of the records associated with the software projects. In this case, the creators of the GRAVITATE PROJECT deliverables are Ilan Shimshoni and Stephen Phillips C., and the creator of the heron versions is Mikhail Raskin.",1,
+ff-06,vector,correctness,Which organisations collaborate with the National Research Council most often?," The organisations that collaborate with the National Research Council (CNR) most often, based on the provided context, are:
+
+1. CNR - ISTI (OpenAIRE) [https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.8300745, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.14516812, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.17379812, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.7705095, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.7561801, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.1701895, https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.7119633]
+2. ATHENA Research Centre [https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.8300745, https://w3id.org/rmkg/id/output/doi/10.14516812]
+3. ATHENA Research and Innovation Centre [https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.8300745, https://w3id.org/rmkg/id/output/doi/10.14516812]
+4. Athena Research Centre [https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.14516812]
+5. Athena Research and Innovation Centre [https://w3id.org/rmkg/id/output/doi/10.5281%2Fzenodo.14516812]
+
+These organisations collaborate on various subjects such as monitoring open science practices, open science, open science portal, openaire connect, openaire monitor, services for university alliances, coara, open science, responsible research assessment, community engagement, fair data principles, interoperability, research data alliance, research data infrastructures, research managers, collaboration, open science servic",1,
+ff-06,graph,correctness,Which organisations collaborate with the National Research Council most often?, The organisations that collaborate most often with the National Research Council (CNR) are ARC and CNR-ISTI (OpenAIRE). This is based on the number of projects and datasets associated with both organisations in the provided context.,0,
+ff-07,vector,correctness,"What topics do the outputs of Juan M. Banda cover, and who are the collaborators?", The context does not contain any outputs of Juan M. Banda.,0,

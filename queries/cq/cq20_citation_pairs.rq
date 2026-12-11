@@ -1,0 +1,13 @@
+# CQ: Which outputs cite which, with both titles?
+PREFIX rmkg: <https://w3id.org/rmkg/ontology#>
+PREFIX id:   <https://w3id.org/rmkg/id/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX spdx: <https://spdx.org/licenses/>
+SELECT ?citing ?citingTitle ?cited ?citedTitle WHERE {
+  ?citing rmkg:references ?cited ;
+          rmkg:title ?citingTitle .
+  ?cited rmkg:title ?citedTitle .
+}
