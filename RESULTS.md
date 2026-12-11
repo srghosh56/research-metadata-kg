@@ -538,8 +538,8 @@ docs/labels/graphrag_judge.csv is labelled.
 - Calibrating the judge with the labelled file.
 
 ### QLever read replica
-Not measured: the comparison has only been run against a mock endpoint, not a live QLever server
-(docs/STORES.md).
+Latency has not been measured on the full slice. On the fixture graph, run in CI, 16 of the 25 example queries
+return the same results as Oxigraph; docs/STORES.md has the details.
 
 ### Agent (NL → SPARQL)
 With a local 7B model (`mistral:latest` through Ollama), context is what makes the agent usable: going
@@ -562,5 +562,6 @@ context; few-shot examples that cover aggregates and property paths; a "count" v
 
 - Entity-resolution precision needs human-labelled hard negatives (label file provided).
 - Competency questions should get slice-anchored twins so inference effects are visible on real data.
-- Docker-based profiles (Oxigraph server, PostgreSQL, OpenSearch, Neo4j, QLever, Airflow, monitoring)
-  are defined and covered by CI integration tests, but were not run on the development machine.
+- The QLever replica agrees with Oxigraph on only 16 of 25 queries on the fixture graph.
+- CI starts every Docker profile on the small fixture slice. The full slice has only been run without Docker,
+  and the Airflow DAGs have not been run end to end on a schedule.
