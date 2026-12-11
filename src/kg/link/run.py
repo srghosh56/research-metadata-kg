@@ -193,8 +193,7 @@ def run_link(mapped_dir: Path | None = None) -> dict[str, int]:
 
 
 def link_organisations(graphs: list[Graph]) -> int:
-    """ROR-identified organisations get owl:sameAs links to ror.org (and the
-    Wikidata bridge when the authority cache knows it)."""
+    """ROR-identified organisations get owl:sameAs links to ror.org."""
     g_out = Graph()
     g_out.bind("owl", OWL)
     seen: set[str] = set()

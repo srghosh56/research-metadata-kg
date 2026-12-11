@@ -84,8 +84,8 @@ class LandingPageHarvester(Harvester):
 class CodeRepoHarvester(Harvester):
     """Fetches codemeta.json and CITATION.cff from GitHub repositories.
 
-    Uses the raw-content endpoints; GITHUB_TOKEN (optional) raises the rate
-    limit. Missing files are normal and skipped silently.
+    Uses the raw-content endpoints, which need no credentials. Missing files
+    are normal and skipped silently.
     """
 
     def __init__(
@@ -109,9 +109,8 @@ class CodeRepoHarvester(Harvester):
 
     async def fetch_since(self, high_water_mark: str | None) -> AsyncIterator[RawRecord]:
         self._run_started = dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
-        # Public raw files need no credentials. GITHUB_TOKEN is reserved for
-        # api.github.com calls; sending it to the raw host makes an expired or
-        # narrowly scoped token turn public files into 404s.
+        # No token: sending an expired or narrowly scoped one to the raw host
+        # turns public files into 404s (docs/DECISIONS.md D-006).
         headers: dict[str, str] = {}
         for repo in self.repos:
             for filename in self.files:

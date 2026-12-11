@@ -479,9 +479,8 @@ def replica_section() -> str:
     r = _load("replica_comparison.json")
     if not isinstance(r, dict):
         return (
-            "### QLever read replica\n\nNot measured: QLever needs Docker or a native build, "
-            "neither available on "
-            "the development machine. Run `uv run kg load dump`, index with deploy/qlever/Qleverfile, then "
+            "### QLever read replica\n\nNot measured on the full slice. "
+            "Run `uv run kg load dump`, index with deploy/qlever/Qleverfile, then "
             "`uv run kg load compare-replica`.\n"
         )
     return (

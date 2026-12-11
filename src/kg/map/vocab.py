@@ -4,7 +4,7 @@ The thesaurus is stored as its own named graph with its licence recorded in
 that graph's provenance. Source keywords (lifted to local skos:Concepts by the
 crosswalks) are linked to thesaurus concepts with skos:exactMatch when a
 normalised prefLabel/altLabel matches exactly; fuzzy matching is left to
-enrichment (part 13), which goes through human review.
+enrichment (src/kg/enrich), which goes through human review.
 """
 
 from __future__ import annotations

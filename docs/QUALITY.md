@@ -6,9 +6,9 @@ Two different questions get confused constantly:
   unknown, never false)
 - **SHACL asks:** *does the stored data meet our closed-world rules right now?*
 
-## One real example from this data
+## An example
 
-Zenodo's Dublin Core record for the dataset `10.5281/zenodo.1001` arrives without a recognisable
+Suppose a Dublin Core record for a dataset arrives without a recognisable
 licence IRI (its `dc:rights` was free text the SPDX mapper could not identify).
 
 - The ontology says nothing is wrong: under OWL's open-world assumption the dataset may well have
@@ -21,7 +21,7 @@ licence IRI (its `dc:rights` was free text the SPDX mapper could not identify).
   an otherwise useful record.
 
 Meanwhile OWL earns its keep elsewhere on the same record: `hasPart owl:inverseOf isPartOf` lets
-the collection membership stated one way be queried both ways after reasoning (part 7).
+the collection membership stated one way be queried both ways after reasoning.
 
 ## Severity policy
 
@@ -35,4 +35,4 @@ the collection membership stated one way be queried both ways after reasoning (p
 Per record: `0.4·completeness + 0.3·identifiers + 0.2·licence + 0.1·links`, where completeness
 covers title/description/subject/date, identifiers cover the DOI plus the share of creators with
 ORCIDs, and links is any typed relation to another output. Scores are stored per run in the
-operational store, so per-source quality is a time series (used by anomaly detection in part 16).
+operational store, so per-source quality is a time series (used by anomaly detection).

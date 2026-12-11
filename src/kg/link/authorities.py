@@ -1,4 +1,7 @@
-"""Authority lookups: ROR affiliation matching and the ROR->Wikidata bridge.
+"""Authority lookup clients: ROR affiliation matching and the ROR->Wikidata bridge.
+
+Not called by the pipeline yet: it links organisations through the ROR IDs the
+sources already carry.
 
 All requests go through the PoliteClient (rate limits, retries, caching).
 Responses are cached on disk, so re-runs are free and deterministic.
